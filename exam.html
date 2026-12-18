@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ทำข้อสอบ · ห้องเรียนครูเทร็กซ์</title>
+  <title>ทำข้อสอบ · ห้องเรียนเด็กRex</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -16,8 +16,8 @@
     <svg class="star2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" fill="#f7dccf" stroke="#e2b9a6" stroke-width="1.6" stroke-linejoin="round"/></svg>
   </div>
   <header class="site">
-    <a class="logo" href="index.html">T</a>
-    <div><h1>ห้องเรียนครูเทร็กซ์</h1><small>English Practice &amp; Exams</small></div>
+    <a class="logo" href="index.html">R</a>
+    <div><h1>ห้องเรียนเด็กRex</h1><small>English Practice &amp; Exams</small></div>
   </header>
   <main>
     <div class="loading" id="loading"><i></i><i></i><i></i></div>
@@ -30,11 +30,9 @@
         <h2 id="info-title" style="margin-top:8px"></h2>
         <p class="muted" id="info-meta" style="margin:0"></p>
         <div class="row">
-          <div><label for="room">ห้อง</label><select id="room" required></select></div>
-          <div><label for="no">เลขที่</label><input id="no" type="number" inputmode="numeric" min="1" max="99" placeholder="เช่น 12" required></div>
+          <div><label for="grade">ระดับชั้น</label><select id="grade" required></select></div>
+          <div><label for="nick">ชื่อเล่น</label><input id="nick" maxlength="30" placeholder="เช่น ต้นข้าว" autocomplete="off" required></div>
         </div>
-        <label for="nick">ชื่อเล่น</label>
-        <input id="nick" maxlength="30" placeholder="เช่น ต้นข้าว" required>
         <div class="error" id="info-error" hidden></div>
         <button class="btn block" type="submit">เริ่มทำข้อสอบ →</button>
         <p class="meta center" style="margin-top:10px">เวลาจะเริ่มนับเมื่อกดปุ่ม · เว็บจำข้อมูลนี้ไว้ในเครื่องให้ครั้งหน้า</p>

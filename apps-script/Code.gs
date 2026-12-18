@@ -3,7 +3,7 @@
  * แล้ว Deploy เป็น Web App: Execute as = Me, Who has access = Anyone
  */
 var SHEET_NAME = 'Scores';
-var HEADERS = ['เวลาส่ง', 'ห้อง', 'เลขที่', 'ชื่อเล่น', 'ชุดข้อสอบ', 'พาร์ต', 'คะแนน', 'เต็ม', 'เวลาที่ใช้', 'คำตอบรายข้อ', 'รหัสการส่ง'];
+var HEADERS = ['เวลาส่ง', 'ระดับชั้น', 'ชื่อเล่น', 'ชุดข้อสอบ', 'พาร์ต', 'คะแนน', 'เต็ม', 'เวลาที่ใช้', 'คำตอบรายข้อ', 'รหัสการส่ง'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -22,7 +22,7 @@ function doPost(e) {
     var when = d.sentAt ? new Date(d.sentAt) : new Date();
     if (isNaN(when)) when = new Date();
     var rows = d.parts.map(function (p) {
-      return [when, clean_(d.room), Number(d.no) || clean_(d.no), clean_(d.nick), clean_(d.exam),
+      return [when, clean_(d.grade), clean_(d.nick), clean_(d.exam),
               clean_(p.part), Number(p.score) || 0, Number(p.total) || 0, "'" + clean_(d.timeUsed).replace(/^'/, ''),  // เก็บเป็นข้อความ ไม่ให้ Sheet แปลงเป็นเวลา
               
               clean_(p.answers), clean_(d.id)];

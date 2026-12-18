@@ -34,7 +34,7 @@
 
   /**
    * saveScore(payload)
-   * payload = { room, no, nick, exam, timeUsed,
+   * payload = { grade, nick, exam, timeUsed,
    *             parts: [{ part, score, total, answers }] }
    * ได้ 1 แถวใน Sheet ต่อ 1 พาร์ต
    * ส่งไม่สำเร็จ: เก็บไว้ในเครื่องแล้ว reject เพื่อให้หน้าเว็บแจ้งเด็ก
@@ -43,7 +43,7 @@
     var record = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
       sentAt: new Date().toISOString(),
-      room: payload.room, no: payload.no, nick: payload.nick,
+      grade: payload.grade, nick: payload.nick,
       exam: payload.exam, timeUsed: payload.timeUsed,
       parts: payload.parts
     };

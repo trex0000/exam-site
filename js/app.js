@@ -106,24 +106,25 @@
 
   function setupInfo(idx, ex) {
     exam = ex;
-    document.title = ex.title + ' · ห้องเรียนครูเทร็กซ์';
+    document.title = ex.title + ' · ห้องเรียนเด็กRex';
     $('info-tags').appendChild(tags(ex));
     $('info-title').textContent = ex.title;
     $('info-meta').textContent = examMeta(ex);
 
-    var room = $('room');
-    room.appendChild(new Option('เลือกห้อง', ''));
-    (idx.rooms || []).forEach(function (r) { room.appendChild(new Option(r, r)); });
+    var grade = $('grade');
+    grade.appendChild(new Option('เลือกระดับชั้น', ''));
+    (idx.grades || []).forEach(function (g) { grade.appendChild(new Option(g, g)); });
 
     try {
       var saved = JSON.parse(localStorage.getItem(STUDENT_KEY) || 'null');
-      if (saved) { room.value = saved.room || ''; $('no').value = saved.no || ''; $('nick').value = saved.nick || ''; }
+      if (saved) { grade.value = saved.grade || ''; $('nick').value = saved.nick || ''; }
+      if (!grade.value && ex.level) grade.value = ex.level; // เดาจากระดับของชุดข้อสอบ
     } catch (e) { /* ignore */ }
 
     $('info-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      var s = { room: room.value, no: parseInt($('no').value, 10), nick: $('nick').value.trim() };
-      var err = !s.room ? 'กรุณาเลือกห้อง' : !(s.no >= 1 && s.no <= 99) ? 'กรุณากรอกเลขที่ให้ถูกต้อง' : !s.nick ? 'กรุณากรอกชื่อเล่น' : '';
+      var s = { grade: grade.value, nick: $('nick').value.trim() };
+      var err = !s.grade ? 'กรุณาเลือกระดับชั้น' : !s.nick ? 'กรุณากรอกชื่อเล่น' : '';
       $('info-error').hidden = !err;
       $('info-error').textContent = err;
       if (err) return;
@@ -142,7 +143,7 @@
     answers = flat.map(function () { return null; });
     cur = -1;
     $('exam-title').textContent = exam.title;
-    $('exam-who').textContent = student.room + ' · เลขที่ ' + student.no + ' · ' + student.nick;
+    $('exam-who').textContent = student.grade + ' · ' + student.nick;
 
     var tabs = $('tabs');
     exam.parts.forEach(function (p, pi) {
@@ -292,7 +293,7 @@
 
     var score = partScores.reduce(function (n, p) { return n + p.score; }, 0);
     var pct = Math.round(100 * score / flat.length);
-    $('res-who').textContent = exam.title + ' · ' + student.nick + ' (' + student.room + ' เลขที่ ' + student.no + ')';
+    $('res-who').textContent = exam.title + ' · ' + student.nick + ' (' + student.grade + ')';
     $('res-total').textContent = 'จาก ' + flat.length;
     $('res-cheer').textContent = pct >= 80 ? 'เก่งมาก! 🎉' : pct >= 50 ? 'ดีแล้ว พยายามต่อนะ 💪' : 'ไม่เป็นไร ลองทบทวนแล้วทำใหม่นะ 📚';
     $('res-pct').textContent = pct + '%';
@@ -302,7 +303,7 @@
     celebrate(score, pct);
 
     lastPayload = {
-      room: student.room, no: student.no, nick: student.nick,
+      grade: student.grade, nick: student.nick,
       exam: exam.title, timeUsed: fmtTime(secs),
       parts: partScores.map(function (p, i) {
         return { part: partLabel(p.name, i), score: p.score, total: p.total, answers: p.detail.join(' | ') };

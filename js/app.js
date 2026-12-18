@@ -38,8 +38,18 @@
   }
   function tags(exam) {
     var box = document.createDocumentFragment();
-    [exam.level, exam.topic].forEach(function (t) { if (t) box.appendChild(el('span', 'tag', t)); });
+    if (exam.level) box.appendChild(el('span', 'tag alt', exam.level));
+    if (exam.topic) box.appendChild(el('span', 'tag', exam.topic));
     return box;
+  }
+  function topicEmoji(topic) {
+    var t = String(topic || '').toLowerCase();
+    if (t.indexOf('grammar') > -1) return '🧩';
+    if (t.indexOf('vocab') > -1) return '🍎';
+    if (t.indexOf('reading') > -1) return '📖';
+    if (t.indexOf('listen') > -1) return '🎧';
+    if (t.indexOf('writ') > -1) return '✍️';
+    return '⭐';
   }
 
   // ปรับคำตอบแบบเติมคำให้เทียบกันได้: ไม่สนตัวพิมพ์ ช่องว่างซ้ำ และจุดท้าย
@@ -57,12 +67,18 @@
       }));
     }).then(function (exams) {
       list.textContent = '';
-      exams.filter(Boolean).forEach(function (ex) {
+      list.className = 'grid stagger';
+      exams.filter(Boolean).forEach(function (ex, i) {
         var a = el('a', 'card exam-card');
         a.href = 'exam.html?id=' + encodeURIComponent(ex.id);
+        a.style.animationDelay = (0.1 + i * 0.08) + 's';
+        a.appendChild(el('div', 'badge', ex.emoji || topicEmoji(ex.topic)));
         a.appendChild(tags(ex));
         a.appendChild(el('h3', null, ex.title));
         a.appendChild(el('div', 'meta', examMeta(ex)));
+        var go = el('div', 'go', 'เริ่มทำ ');
+        go.appendChild(el('span', null, '→'));
+        a.appendChild(go);
         list.appendChild(a);
       });
       if (!list.children.length) list.appendChild(el('p', 'muted', 'ยังไม่มีชุดข้อสอบ'));
@@ -157,14 +173,20 @@
 
   function elapsed() { return Math.floor((Date.now() - startAt) / 1000); }
   function tick() {
-    var t = '⏱ ' + fmtTime(elapsed());
+    var sec = elapsed(), t = fmtTime(sec);
     if (exam.timeLimitMin) t += ' / ' + fmtTime(exam.timeLimitMin * 60);
     $('timer').textContent = t;
+    $('timer-box').classList.toggle('late', !!exam.timeLimitMin && sec > exam.timeLimitMin * 60);
   }
 
   function go(i) {
     if (i < 0 || i >= flat.length) return;
+    var back = i < cur;
     cur = i;
+    var body = $('q-body');
+    body.classList.remove('anim-in', 'anim-in-back');
+    void body.offsetWidth; // เริ่มแอนิเมชันใหม่
+    body.classList.add(back ? 'anim-in-back' : 'anim-in');
     var item = flat[i], q = item.q;
     $('part-name').textContent = exam.parts[item.part].name;
     var qn = $('question');
@@ -175,7 +197,7 @@
     var area = $('answer-area');
     area.textContent = '';
     if (q.type === 'fill') {
-      var inp = el('input');
+      var inp = el('input', 'fill-input');
       inp.placeholder = 'พิมพ์คำตอบ';
       inp.autocomplete = 'off';
       inp.setAttribute('autocapitalize', 'off');
@@ -190,7 +212,16 @@
         b.type = 'button';
         b.appendChild(el('span', 'k', String.fromCharCode(65 + ci)));
         b.appendChild(document.createTextNode(c));
-        b.addEventListener('click', function () { answers[i] = ci; go(i); });
+        b.addEventListener('click', function () {
+          answers[i] = ci;
+          Array.prototype.forEach.call(area.children, function (x, xi) {
+            x.classList.toggle('sel', xi === ci);
+            x.classList.remove('just');
+          });
+          void b.offsetWidth;
+          b.classList.add('just');
+          refresh();
+        });
         area.appendChild(b);
       });
     }
@@ -245,13 +276,15 @@
       ps.detail.push((i + 1) + ':' + answerText(f.q, answers[i]) + (ok ? ' ✓' : ' ✗'));
 
       var it = el('div', 'item' + (ok ? '' : ' x'));
+      it.style.animationDelay = Math.min(1 + i * 0.05, 2.5) + 's';
+      it.appendChild(el('span', 'mark', ok ? '✅' : '❌'));
       it.appendChild(el('b', null, (i + 1) + '. '));
       it.appendChild(document.createTextNode(f.q.q));
       it.appendChild(el('br'));
       it.appendChild(document.createTextNode('คำตอบของคุณ: '));
       it.appendChild(el('b', null, answerText(f.q, answers[i])));
-      it.appendChild(document.createTextNode(ok ? ' ✓' : ' ✗ · เฉลย: '));
-      if (!ok) it.appendChild(el('b', null, correctText(f.q)));
+      if (!ok) it.appendChild(document.createTextNode(' · เฉลย: '));
+      if (!ok) it.appendChild(el('b', 'fix', correctText(f.q)));
       if (f.q.explain) it.appendChild(el('div', 'explain', f.q.explain));
       review.appendChild(it);
     });
@@ -259,14 +292,13 @@
     var score = partScores.reduce(function (n, p) { return n + p.score; }, 0);
     var pct = Math.round(100 * score / flat.length);
     $('res-who').textContent = exam.title + ' · ' + student.nick + ' (' + student.room + ' เลขที่ ' + student.no + ')';
-    $('res-score').textContent = score;
     $('res-total').textContent = 'จาก ' + flat.length;
-    $('ring').style.background = 'conic-gradient(var(--ok) 0 ' + pct + '%, var(--line) ' + pct + '% 100%)';
     $('res-cheer').textContent = pct >= 80 ? 'เก่งมาก! 🎉' : pct >= 50 ? 'ดีแล้ว พยายามต่อนะ 💪' : 'ไม่เป็นไร ลองทบทวนแล้วทำใหม่นะ 📚';
     $('res-pct').textContent = pct + '%';
     $('res-time').textContent = fmtTime(secs);
     $('res-parts').textContent = partScores.map(function (p, i) { return partLabel(p.name, i) + ' ' + p.score + '/' + p.total; }).join(' · ');
     show('screen-result');
+    celebrate(score, pct);
 
     lastPayload = {
       room: student.room, no: student.no, nick: student.nick,
@@ -278,6 +310,60 @@
     send();
   }
 
+  /* ---------- แอนิเมชันหน้าผลคะแนน ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function celebrate(score, pct) {
+    var ring = $('ring-val'), C = 2 * Math.PI * 72;
+    ring.style.strokeDasharray = C;
+    ring.style.strokeDashoffset = C;
+    ring.style.stroke = pct >= 80 ? 'var(--mint)' : pct >= 50 ? 'var(--sun)' : 'var(--coral)';
+    setTimeout(function () { ring.style.strokeDashoffset = C * (1 - pct / 100); }, 250);
+
+    var out = $('res-score');
+    if (reduceMotion) { out.textContent = score; }
+    else {
+      var t0 = null, dur = 1300;
+      var step = function (t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur);
+        out.textContent = Math.round(score * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      setTimeout(function () { requestAnimationFrame(step); }, 250);
+    }
+    if (pct >= 50 && !reduceMotion) setTimeout(function () { confetti(pct >= 80 ? 160 : 60); }, 900);
+  }
+
+  function confetti(n) {
+    var cv = document.createElement('canvas');
+    cv.id = 'confetti';
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+    var W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
+    var colors = ['#ff6b4a', '#ffc93c', '#2ecf8f', '#4cb8ff', '#8b6cff', '#ff8fc7'];
+    var ps = [];
+    for (var i = 0; i < n; i++) {
+      ps.push({
+        x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35,
+        vx: (Math.random() - .5) * 18 * dpr, vy: (-Math.random() * 16 - 6) * dpr,
+        w: (6 + Math.random() * 8) * dpr, h: (4 + Math.random() * 6) * dpr,
+        r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colors[i % colors.length]
+      });
+    }
+    var start = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) {
+        p.vy += .45 * dpr; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (t - start < 4000) requestAnimationFrame(frame); else cv.remove();
+    })(start);
+  }
+
   // "Part A: Verb forms" -> "A" ; ถ้าไม่มีรูปแบบนี้ใช้ชื่อเต็ม
   function partLabel(name, i) {
     var m = /^part\s+([\w]+)/i.exec(name || '');
@@ -286,7 +372,9 @@
 
   function send() {
     var st = $('save-status'), retry = $('retry');
-    st.className = 'status'; st.textContent = 'กำลังส่งคะแนนให้ครู...'; retry.hidden = true;
+    st.className = 'status'; st.textContent = ''; retry.hidden = true;
+    st.appendChild(el('i', 'dot'));
+    st.appendChild(document.createTextNode('กำลังส่งคะแนนให้ครู...'));
     window.saveScore(lastPayload).then(function (r) {
       st.className = 'status ok';
       st.textContent = r && r.demo ? '✓ โหมดทดลอง (ยังไม่ได้ตั้งค่า Google Sheet)' : '✓ ส่งคะแนนให้ครูแล้ว';

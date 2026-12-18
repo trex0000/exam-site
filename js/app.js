@@ -74,6 +74,7 @@
         a.href = 'exam.html?id=' + encodeURIComponent(ex.id);
         a.className += ' rise';
         a.style.setProperty('--d', (CARD_DELAYS[i] != null ? CARD_DELAYS[i] : 300) + 'ms');
+        a.appendChild(el('div', 'num-big', (i < 9 ? '0' : '') + (i + 1)));
         a.appendChild(el('div', 'badge', ex.emoji || topicEmoji(ex.topic)));
         a.appendChild(tags(ex));
         a.appendChild(el('h3', null, ex.title));
@@ -233,6 +234,7 @@
   function refresh() {
     var done = answers.filter(function (a) { return a != null; }).length;
     $('bar').style.transform = 'scaleX(' + (done / flat.length) + ')';
+    $('bar').parentNode.style.setProperty('--p', done / flat.length);
     $('answered').textContent = 'ตอบแล้ว ' + done + ' / ' + flat.length + ' ข้อ';
     Array.prototype.forEach.call($('qnav').children, function (b, i) {
       b.className = (answers[i] != null ? 'a' : '') + (i === cur ? ' c' : '');
@@ -316,7 +318,7 @@
     var ring = $('ring-val'), C = 2 * Math.PI * 72;
     ring.style.strokeDasharray = C;
     ring.style.strokeDashoffset = C;
-    ring.style.stroke = pct >= 80 ? 'var(--primary)' : pct >= 50 ? '#d9a93f' : '#d4836f';
+    ring.style.stroke = pct >= 50 ? '' : '#e08a74'; // สีปกติมาจากธีม
     ring.getBoundingClientRect();
     requestAnimationFrame(function () { ring.style.strokeDashoffset = C * (1 - pct / 100); });
 
@@ -342,7 +344,10 @@
     document.body.appendChild(cv);
     var ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
     var W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
-    var colors = ['#357c74', '#e9c46a', '#8fb8de', '#b5a6e0', '#eea98f', '#9cc59a'];
+    var css = getComputedStyle(document.documentElement);
+    var colors = ['--accent', '--deep', '--tint-2', '--c2', '--c3', '--foam'].map(function (v) {
+      return css.getPropertyValue(v).trim();
+    }).filter(Boolean);
     var ps = [];
     for (var i = 0; i < n; i++) {
       ps.push({

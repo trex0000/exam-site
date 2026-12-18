@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="ocean">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ทำข้อสอบ · ห้องเรียนครูเทร็กซ์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="exam">
@@ -43,7 +43,7 @@
 
     <!-- 2) ทำข้อสอบ -->
     <section id="screen-exam" hidden>
-      <div class="card rise">
+      <div class="card exam-head rise">
         <div class="exam-top">
           <div><b id="exam-title"></b><div class="meta" id="exam-who"></div></div>
           <div class="timer" id="timer-box"><span class="clock">⏱</span><span id="timer">00:00</span></div>
@@ -64,7 +64,7 @@
         </div>
       </div>
       <div class="card rise-sm" style="--d:100ms">
-        <div class="meta">กระโดดไปข้อที่ต้องการ (สีเขียว = ตอบแล้ว)</div>
+        <div class="meta">กระโดดไปข้อที่ต้องการ (ข้อที่มีสี = ตอบแล้ว)</div>
         <div class="qnav" id="qnav"></div>
         <button class="btn block" id="submit" type="button">ส่งคำตอบ</button>
       </div>

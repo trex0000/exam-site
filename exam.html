@@ -11,9 +11,9 @@
 <body data-page="exam">
   <div class="doodles" aria-hidden="true">
     <span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span>
-    <svg class="squiggle" viewBox="0 0 90 24"><path d="M3 12 Q 14 0 25 12 T 47 12 T 69 12 T 87 12" fill="none" stroke="#1d1b4c" stroke-width="3" stroke-linecap="round"/></svg>
-    <svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" fill="#ffc93c" stroke="#1d1b4c" stroke-width="1.6" stroke-linejoin="round"/></svg>
-    <svg class="star2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" fill="#ff8fc7" stroke="#1d1b4c" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="squiggle" viewBox="0 0 90 24"><path d="M3 12 Q 14 0 25 12 T 47 12 T 69 12 T 87 12" fill="none" stroke="#a6aeb8" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" fill="#f6e6b4" stroke="#d9c58a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="star2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" fill="#f7dccf" stroke="#e2b9a6" stroke-width="1.6" stroke-linejoin="round"/></svg>
   </div>
   <header class="site">
     <a class="logo" href="index.html">T</a>
@@ -24,8 +24,8 @@
 
     <!-- 1) กรอกข้อมูล -->
     <section id="screen-info" hidden>
-      <form class="card form enter" id="info-form" novalidate>
-        <div class="sticker" aria-hidden="true">✏️</div>
+      <form class="card form rise" id="info-form" novalidate>
+        <div class="sticker fade" style="--d:160ms" aria-hidden="true">✏️</div>
         <div id="info-tags"></div>
         <h2 id="info-title" style="margin-top:8px"></h2>
         <p class="muted" id="info-meta" style="margin:0"></p>
@@ -43,7 +43,7 @@
 
     <!-- 2) ทำข้อสอบ -->
     <section id="screen-exam" hidden>
-      <div class="card">
+      <div class="card rise">
         <div class="exam-top">
           <div><b id="exam-title"></b><div class="meta" id="exam-who"></div></div>
           <div class="timer" id="timer-box"><span class="clock">⏱</span><span id="timer">00:00</span></div>
@@ -52,7 +52,7 @@
         <div class="progress"><i id="bar"></i></div>
         <div class="meta" style="margin-top:6px" id="answered"></div>
       </div>
-      <div class="card q-card">
+      <div class="card q-card rise" style="--d:60ms">
         <div id="q-body">
           <span class="part-chip" id="part-name"></span>
           <div class="q" id="question"></div>
@@ -63,10 +63,10 @@
           <button class="btn" id="next" type="button">ข้อถัดไป →</button>
         </div>
       </div>
-      <div class="card">
+      <div class="card rise-sm" style="--d:100ms">
         <div class="meta">กระโดดไปข้อที่ต้องการ (สีเขียว = ตอบแล้ว)</div>
         <div class="qnav" id="qnav"></div>
-        <button class="btn block sun" id="submit" type="button">ส่งคำตอบ 🚀</button>
+        <button class="btn block" id="submit" type="button">ส่งคำตอบ</button>
       </div>
     </section>
 
@@ -74,24 +74,24 @@
     <section id="screen-result" hidden>
       <div class="card score-hero">
         <div class="muted" id="res-who"></div>
-        <div class="ring">
+        <div class="ring pop">
           <svg viewBox="0 0 170 170"><circle class="track" cx="85" cy="85" r="72"/><circle class="val" id="ring-val" cx="85" cy="85" r="72"/><circle class="border" cx="85" cy="85" r="80"/><circle class="border" cx="85" cy="85" r="64"/></svg>
           <div class="label"><span id="res-score">0</span><small id="res-total"></small></div>
         </div>
-        <h2 id="res-cheer"></h2>
-        <div class="stats">
+        <h2 id="res-cheer" class="rise-sm" style="--d:350ms"></h2>
+        <div class="stats rise-sm" style="--d:430ms">
           <div><b id="res-pct"></b><span class="meta">คะแนน</span></div>
           <div><b id="res-time"></b><span class="meta">เวลาที่ใช้</span></div>
           <div><b id="res-parts"></b><span class="meta">รายพาร์ต</span></div>
         </div>
-        <div class="status" id="save-status"><i class="dot"></i>กำลังส่งคะแนนให้ครู...</div>
+        <div class="status fade" style="--d:520ms" id="save-status"><i class="dot"></i>กำลังส่งคะแนนให้ครู...</div>
         <div><button class="btn ghost" id="retry" type="button" hidden style="margin-top:10px">ลองส่งอีกครั้ง</button></div>
       </div>
-      <div class="card review" id="review"><h2 style="font-size:18px">ดูเฉลย</h2></div>
+      <div class="card review rise" style="--d:560ms" id="review"><h2 style="font-size:18px">ดูเฉลย</h2></div>
       <div class="center"><a class="btn ghost" href="index.html">กลับหน้าแรก</a></div>
     </section>
 
-    <div class="card enter" id="screen-error" hidden><h2>ขออภัย</h2><p class="muted" id="error-text"></p><a class="btn ghost" href="index.html">กลับหน้าแรก</a></div>
+    <div class="card rise" id="screen-error" hidden><h2>ขออภัย</h2><p class="muted" id="error-text"></p><a class="btn ghost" href="index.html">กลับหน้าแรก</a></div>
   </main>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>

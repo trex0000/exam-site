@@ -4,6 +4,8 @@
   'use strict';
 
   var STUDENT_KEY = 'exam.student';
+  // ดีเลย์การ์ดหน้าแรก: ห่างกันน้อยลงเรื่อยๆ และจบภายใน ~300ms
+  var CARD_DELAYS = [140, 200, 245, 275, 295];
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -67,11 +69,11 @@
       }));
     }).then(function (exams) {
       list.textContent = '';
-      list.className = 'grid stagger';
       exams.filter(Boolean).forEach(function (ex, i) {
         var a = el('a', 'card exam-card');
         a.href = 'exam.html?id=' + encodeURIComponent(ex.id);
-        a.style.animationDelay = (0.1 + i * 0.08) + 's';
+        a.className += ' rise';
+        a.style.setProperty('--d', (CARD_DELAYS[i] != null ? CARD_DELAYS[i] : 300) + 'ms');
         a.appendChild(el('div', 'badge', ex.emoji || topicEmoji(ex.topic)));
         a.appendChild(tags(ex));
         a.appendChild(el('h3', null, ex.title));
@@ -137,7 +139,7 @@
       p.questions.forEach(function (q) { flat.push({ part: pi, q: q }); });
     });
     answers = flat.map(function () { return null; });
-    cur = 0;
+    cur = -1;
     $('exam-title').textContent = exam.title;
     $('exam-who').textContent = student.room + ' · เลขที่ ' + student.no + ' · ' + student.nick;
 
@@ -167,6 +169,7 @@
     timerId = setInterval(tick, 1000);
     show('screen-exam');
     go(0);
+    $('q-body').classList.remove('anim-in'); // การ์ดเข้าฉากแล้ว ไม่ต้องเลื่อนซ้อน
   }
 
   function guardLeave(e) { e.preventDefault(); e.returnValue = ''; }
@@ -181,12 +184,14 @@
 
   function go(i) {
     if (i < 0 || i >= flat.length) return;
+    var body = $('q-body'), changed = i !== cur;
     var back = i < cur;
     cur = i;
-    var body = $('q-body');
     body.classList.remove('anim-in', 'anim-in-back');
-    void body.offsetWidth; // เริ่มแอนิเมชันใหม่
-    body.classList.add(back ? 'anim-in-back' : 'anim-in');
+    if (changed) {
+      void body.offsetWidth; // เริ่มแอนิเมชันใหม่ แม้กดติดกันเร็วๆ
+      body.classList.add(back ? 'anim-in-back' : 'anim-in');
+    }
     var item = flat[i], q = item.q;
     $('part-name').textContent = exam.parts[item.part].name;
     var qn = $('question');
@@ -214,12 +219,7 @@
         b.appendChild(document.createTextNode(c));
         b.addEventListener('click', function () {
           answers[i] = ci;
-          Array.prototype.forEach.call(area.children, function (x, xi) {
-            x.classList.toggle('sel', xi === ci);
-            x.classList.remove('just');
-          });
-          void b.offsetWidth;
-          b.classList.add('just');
+          Array.prototype.forEach.call(area.children, function (x, xi) { x.classList.toggle('sel', xi === ci); });
           refresh();
         });
         area.appendChild(b);
@@ -232,7 +232,7 @@
 
   function refresh() {
     var done = answers.filter(function (a) { return a != null; }).length;
-    $('bar').style.width = (100 * done / flat.length) + '%';
+    $('bar').style.transform = 'scaleX(' + (done / flat.length) + ')';
     $('answered').textContent = 'ตอบแล้ว ' + done + ' / ' + flat.length + ' ข้อ';
     Array.prototype.forEach.call($('qnav').children, function (b, i) {
       b.className = (answers[i] != null ? 'a' : '') + (i === cur ? ' c' : '');
@@ -276,7 +276,6 @@
       ps.detail.push((i + 1) + ':' + answerText(f.q, answers[i]) + (ok ? ' ✓' : ' ✗'));
 
       var it = el('div', 'item' + (ok ? '' : ' x'));
-      it.style.animationDelay = Math.min(1 + i * 0.05, 2.5) + 's';
       it.appendChild(el('span', 'mark', ok ? '✅' : '❌'));
       it.appendChild(el('b', null, (i + 1) + '. '));
       it.appendChild(document.createTextNode(f.q.q));
@@ -317,22 +316,24 @@
     var ring = $('ring-val'), C = 2 * Math.PI * 72;
     ring.style.strokeDasharray = C;
     ring.style.strokeDashoffset = C;
-    ring.style.stroke = pct >= 80 ? 'var(--mint)' : pct >= 50 ? 'var(--sun)' : 'var(--coral)';
-    setTimeout(function () { ring.style.strokeDashoffset = C * (1 - pct / 100); }, 250);
+    ring.style.stroke = pct >= 80 ? 'var(--primary)' : pct >= 50 ? '#d9a93f' : '#d4836f';
+    ring.getBoundingClientRect();
+    requestAnimationFrame(function () { ring.style.strokeDashoffset = C * (1 - pct / 100); });
 
     var out = $('res-score');
     if (reduceMotion) { out.textContent = score; }
     else {
-      var t0 = null, dur = 1300;
+      var t0 = null, dur = 1200;
       var step = function (t) {
         if (!t0) t0 = t;
         var k = Math.min(1, (t - t0) / dur);
-        out.textContent = Math.round(score * (1 - Math.pow(1 - k, 3)));
+        out.textContent = Math.round(score * (1 - Math.pow(1 - k, 4)));
         if (k < 1) requestAnimationFrame(step);
       };
-      setTimeout(function () { requestAnimationFrame(step); }, 250);
+      requestAnimationFrame(step);
     }
-    if (pct >= 50 && !reduceMotion) setTimeout(function () { confetti(pct >= 80 ? 160 : 60); }, 900);
+    // พลุออกตอนวงแหวนเติมเกือบเต็ม (ease-out ทำให้ถึง ~90% ราว 600ms)
+    if (pct >= 50 && !reduceMotion) setTimeout(function () { confetti(pct >= 80 ? 110 : 45); }, 600);
   }
 
   function confetti(n) {
@@ -341,7 +342,7 @@
     document.body.appendChild(cv);
     var ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
     var W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
-    var colors = ['#ff6b4a', '#ffc93c', '#2ecf8f', '#4cb8ff', '#8b6cff', '#ff8fc7'];
+    var colors = ['#357c74', '#e9c46a', '#8fb8de', '#b5a6e0', '#eea98f', '#9cc59a'];
     var ps = [];
     for (var i = 0; i < n; i++) {
       ps.push({
@@ -360,7 +361,7 @@
         ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       });
-      if (t - start < 4000) requestAnimationFrame(frame); else cv.remove();
+      if (t - start < 3200) requestAnimationFrame(frame); else cv.remove();
     })(start);
   }
 

@@ -1,0 +1,36 @@
+{
+  "id": "present-simple-1",
+  "title": "Present Simple Test 1",
+  "level": "ม.1",
+  "topic": "Grammar",
+  "timeLimitMin": 15,
+  "parts": [
+    {
+      "name": "Part A: Verb forms",
+      "questions": [
+        { "type": "choice", "q": "I ______ milk every morning.", "choices": ["drink", "drinks", "drinking"], "answer": 0, "explain": "ประธาน I ใช้กริยารูปเดิม" },
+        { "type": "choice", "q": "He ______ a new bike.", "choices": ["have", "has", "haves"], "answer": 1, "explain": "have กับประธานเอกพจน์บุรุษที่ 3 เปลี่ยนเป็น has" },
+        { "type": "choice", "q": "The cat ______ on the sofa.", "choices": ["sleep", "sleeps", "sleepes"], "answer": 1, "explain": "ประธานเอกพจน์ (the cat) กริยาเติม -s" },
+        { "type": "choice", "q": "We ______ English on Monday.", "choices": ["studies", "study", "studys"], "answer": 1, "explain": "ประธานพหูพจน์ (we) ใช้กริยารูปเดิม" }
+      ]
+    },
+    {
+      "name": "Part B: Choose the answer",
+      "questions": [
+        { "type": "choice", "q": "She ______ to school by bus every day.", "choices": ["go", "goes", "going", "is go"], "answer": 1, "explain": "ประธาน she กริยาเติม -es" },
+        { "type": "choice", "q": "______ your brother like football?", "choices": ["Do", "Does", "Is", "Are"], "answer": 1, "explain": "คำถามกับประธานเอกพจน์บุรุษที่ 3 ใช้ Does" },
+        { "type": "choice", "q": "They ______ football on Sundays.", "choices": ["plays", "play", "playing", "is play"], "answer": 1, "explain": "ประธานพหูพจน์ (they) ใช้กริยารูปเดิม" },
+        { "type": "choice", "q": "My mom ______ like spicy food.", "choices": ["don't", "doesn't", "isn't", "not"], "answer": 1, "explain": "ปฏิเสธกับประธานเอกพจน์บุรุษที่ 3 ใช้ doesn't" }
+      ]
+    },
+    {
+      "name": "Part C: Fill in",
+      "questions": [
+        { "type": "fill", "q": "My dad ______ (watch) the news at 8 p.m.", "answer": ["watches"], "explain": "กริยาที่ลงท้ายด้วย -ch เติม -es" },
+        { "type": "fill", "q": "The baby ______ (cry) at night.", "answer": ["cries"], "explain": "พยัญชนะ + y เปลี่ยน y เป็น i แล้วเติม -es" },
+        { "type": "fill", "q": "Tom ______ (not / eat) meat.", "answer": ["doesn't eat", "does not eat"], "explain": "ปฏิเสธ: doesn't + กริยารูปเดิม" },
+        { "type": "fill", "q": "Water ______ (boil) at 100 °C.", "answer": ["boils"], "explain": "ความจริงทั่วไปใช้ Present Simple" }
+      ]
+    }
+  ]
+}

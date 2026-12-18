@@ -1,0 +1,25 @@
+{
+  "id": "food-drinks-1",
+  "title": "Unit 3: Food & Drinks",
+  "level": "ม.2",
+  "topic": "Vocabulary",
+  "timeLimitMin": 10,
+  "parts": [
+    {
+      "name": "Part A: Meaning",
+      "questions": [
+        { "type": "choice", "q": "\"Vegetables\" แปลว่าอะไร", "choices": ["ผลไม้", "ผัก", "เนื้อสัตว์", "ขนม"], "answer": 1 },
+        { "type": "choice", "q": "Which one is a drink?", "choices": ["bread", "rice", "juice", "noodles"], "answer": 2 },
+        { "type": "choice", "q": "Lemons taste ______.", "choices": ["sweet", "sour", "salty", "bitter"], "answer": 1, "explain": "sour = เปรี้ยว" }
+      ]
+    },
+    {
+      "name": "Part B: Spelling",
+      "questions": [
+        { "type": "fill", "q": "ไข่ = ______", "answer": ["egg", "an egg"] },
+        { "type": "fill", "q": "น้ำแข็ง = ______", "answer": ["ice"] },
+        { "type": "fill", "q": "อาหารเช้า = ______", "answer": ["breakfast"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+/* api.js — โค้ดส่งคะแนนทั้งหมดอยู่ในไฟล์นี้ไฟล์เดียว
+   ตอนย้ายไป Supabase ให้แก้แค่ฟังก์ชัน postScore() ข้างล่าง */
+(function () {
+  'use strict';
+
+  // วาง URL ของ Apps Script Web App ตรงนี้ (ลงท้ายด้วย /exec)
+  // ถ้าเว้นว่าง เว็บจะทำงานแบบโหมดทดลอง ไม่ส่งคะแนนจริง
+  var SCRIPT_URL = '';
+
+  var QUEUE_KEY = 'exam.pendingScores';
+
+  function readQueue() {
+    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function writeQueue(q) {
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) { /* ignore */ }
+  }
+
+  // ส่งข้อมูล 1 ครั้งไปยังหลังบ้าน
+  function postScore(record) {
+    // text/plain เพื่อไม่ให้เบราว์เซอร์ส่ง preflight (Apps Script ไม่รองรับ)
+    return fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(record)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'server error');
+      return res;
+    });
+  }
+
+  /**
+   * saveScore(payload)
+   * payload = { room, no, nick, exam, timeUsed,
+   *             parts: [{ part, score, total, answers }] }
+   * ได้ 1 แถวใน Sheet ต่อ 1 พาร์ต
+   * ส่งไม่สำเร็จ: เก็บไว้ในเครื่องแล้ว reject เพื่อให้หน้าเว็บแจ้งเด็ก
+   */
+  function saveScore(payload) {
+    var record = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+      sentAt: new Date().toISOString(),
+      room: payload.room, no: payload.no, nick: payload.nick,
+      exam: payload.exam, timeUsed: payload.timeUsed,
+      parts: payload.parts
+    };
+    if (!SCRIPT_URL) {
+      console.log('[saveScore] โหมดทดลอง ข้อมูลที่จะส่ง:', record);
+      return Promise.resolve({ ok: true, demo: true });
+    }
+    return postScore(record).catch(function (err) {
+      var q = readQueue(); q.push(record); writeQueue(q);
+      throw err;
+    });
+  }
+
+  // ลองส่งคะแนนที่ค้างอยู่ในเครื่องอีกครั้ง คืนค่าจำนวนที่ยังค้าง
+  function retryPendingScores() {
+    var q = readQueue();
+    if (!q.length || !SCRIPT_URL) return Promise.resolve(q.length);
+    return Promise.all(q.map(function (rec) {
+      return postScore(rec).then(function () { return null; }, function () { return rec; });
+    })).then(function (left) {
+      left = left.filter(Boolean);
+      writeQueue(left);
+      return left.length;
+    });
+  }
+
+  window.saveScore = saveScore;
+  window.retryPendingScores = retryPendingScores;
+})();

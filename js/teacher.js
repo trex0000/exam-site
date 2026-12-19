@@ -14,6 +14,8 @@
   var db, page = 'desk';
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // ไอคอนเส้นจาก ui.js นำหน้าข้อความ (text ว่าง = ไอคอนอย่างเดียว)
+  function withIcon(node, name, text) { node.textContent = text || ''; node.insertBefore(window.uiIcon(name), node.firstChild); return node; }
   function uid() { return Math.random().toString(36).slice(2, 9); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -128,7 +130,7 @@
       try { sessionStorage.removeItem('office.pin'); } catch (x) { /* ignore */ }
       $('login').hidden = false; $('app').hidden = true;
       loginError(ERR[err.message] || 'เชื่อมต่อหลังบ้านไม่ได้ ลองใหม่อีกครั้ง (ถ้าเพิ่งอัปเดตโค้ด Apps Script ให้เช็กว่า deploy เป็น New version แล้ว)');
-    }).then(function () { btn.disabled = false; btn.textContent = 'เข้าห้อง →'; });
+    }).then(function () { btn.disabled = false; btn.textContent = 'เข้าห้อง'; });
   }
   // ซ่อนแถว / แก้ชื่อในชีตคะแนน
   function scoreCall(extra) {
@@ -146,7 +148,7 @@
   function go(p) {
     page = p;
     Array.prototype.forEach.call(document.querySelectorAll('.page'), function (s) { s.hidden = s.id !== 'page-' + p; });
-    Array.prototype.forEach.call($('side').children, function (b) { b.classList.toggle('on', b.getAttribute('data-page') === p); });
+    Array.prototype.forEach.call($('side').children, function (b) { var on = b.getAttribute('data-page') === p; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (p === 'board') fitWB();
     if (p === 'bank') loadBank();
     window.scrollTo(0, 0);
@@ -180,7 +182,7 @@
   function renderToday() {
     var box = $('today-classes'); box.textContent = '';
     var list = classesOn(new Date());
-    if (!list.length) { box.appendChild(el('p', 'meta', 'วันนี้ไม่มีคาบสอน พักผ่อนบ้างนะครับ ☕')); return; }
+    if (!list.length) { box.appendChild(el('p', 'meta', 'วันนี้ไม่มีคาบสอน พักผ่อนบ้างนะครับ')); return; }
     list.forEach(function (c) { box.appendChild(classRow(c, true)); });
   }
   function classRow(c, withAtt) {
@@ -188,7 +190,7 @@
     r.appendChild(el('div', 'class-time', c.start + '–' + c.end));
     var mid = el('div', 'class-mid'); mid.appendChild(el('b', null, c.name));
     var tp = topicOf(c, ymd(new Date()));
-    if (tp) mid.appendChild(el('div', 'class-topic', '📖 ' + tp));
+    if (tp) mid.appendChild(withIcon(el('div', 'class-topic'), 'book', tp));
     mid.appendChild(el('div', 'meta', (c.type === 'group' ? 'กลุ่ม · ' : 'รายคน · ') + c.students.length + ' คน'));
     r.appendChild(mid);
     if (withAtt) { var b = el('button', 'btn ghost sm', 'เช็กชื่อ'); b.type = 'button'; b.addEventListener('click', function () { go('timetable'); openAttendance(c); }); r.appendChild(b); }
@@ -210,7 +212,7 @@
         var d = new Date(t.due + 'T00:00');
         li.appendChild(el('span', 'due' + (late ? ' late' : soon ? ' soon' : ''), late ? 'เลยกำหนด' : soon ? 'วันนี้' : d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + '.'));
       }
-      var x = el('button', 'del', '✕'); x.type = 'button'; x.title = 'ลบงาน'; x.setAttribute('aria-label', 'ลบงาน');
+      var x = withIcon(el('button', 'del'), 'x'); x.type = 'button'; x.title = 'ลบงาน'; x.setAttribute('aria-label', 'ลบงาน');
       x.addEventListener('click', function () { db.todos = db.todos.filter(function (y) { return y !== t; }); save(); renderTodos(); renderCal(); renderKpis(); });
       li.appendChild(x);
       list.appendChild(li);
@@ -246,7 +248,7 @@
     var cs = classesOn(sd), ts = db.todos.filter(function (t) { return t.due === calSel; });
     if (!cs.length && !ts.length) day.appendChild(el('div', 'meta', 'ไม่มีคาบหรืองานในวันนี้'));
     cs.forEach(function (c) { var tp = topicOf(c, calSel); day.appendChild(el('div', 'cal-item c', c.start + ' ' + c.name + (tp ? ' · ' + tp : ''))); });
-    ts.forEach(function (t) { day.appendChild(el('div', 'cal-item t' + (t.done ? ' done' : ''), '☐ ' + t.text)); });
+    ts.forEach(function (t) { day.appendChild(withIcon(el('div', 'cal-item t' + (t.done ? ' done' : '')), t.done ? 'boxed' : 'box', t.text)); });
   }
 
   function renderRecent() {
@@ -267,7 +269,7 @@
     var box = $('note-colors');
     NOTE_COLORS.forEach(function (c) {
       var b = el('button', 'note-sw'); b.type = 'button'; b.title = 'แปะโน้ตสี' + c[0]; b.setAttribute('aria-label', 'แปะโน้ตสี' + c[0]);
-      b.style.background = c[1]; b.textContent = '+';
+      b.style.background = c[1]; withIcon(b, 'plus');
       b.addEventListener('click', function () {
         var n = { id: uid(), color: c[1], text: '', x: 16 + (db.notes.length % 5) * 30, y: 16 + (db.notes.length % 4) * 26 };
         db.notes.push(n); save(); renderNotes();
@@ -284,11 +286,11 @@
       var d = el('div', 'note'); d.setAttribute('data-note', n.id);
       d.style.background = n.color; d.style.left = n.x + 'px'; d.style.top = n.y + 'px';
       var bar = el('div', 'note-bar');
-      bar.appendChild(el('span', 'grip', '⋮⋮'));
-      var x = el('button', 'note-x', '✕'); x.type = 'button'; x.title = 'ลบโน้ต'; x.setAttribute('aria-label', 'ลบโน้ต');
+      bar.appendChild(withIcon(el('span', 'grip'), 'grip'));
+      var x = withIcon(el('button', 'note-x'), 'x'); x.type = 'button'; x.title = 'ลบโน้ต'; x.setAttribute('aria-label', 'ลบโน้ต');
       x.addEventListener('click', function () { db.notes = db.notes.filter(function (y) { return y !== n; }); save(); renderNotes(); });
       bar.appendChild(x); d.appendChild(bar);
-      var ta = el('textarea'); ta.value = n.text; ta.placeholder = 'พิมพ์โน้ต...'; ta.maxLength = 400;
+      var ta = el('textarea'); ta.value = n.text; ta.placeholder = 'พิมพ์โน้ต...'; ta.setAttribute('aria-label', 'ข้อความในโน้ต'); ta.maxLength = 400;
       ta.addEventListener('input', function () { n.text = ta.value; save(); });
       d.appendChild(ta);
       dragNote(d, bar, n);
@@ -334,8 +336,8 @@
       tools.appendChild(b);
     });
     tools.appendChild(el('span', 'tool-sep'));
-    [['pen', '✏️ ปากกา'], ['text', 'T ตัวหนังสือ'], ['eraser', '🧽 ยางลบ']].forEach(function (m) {
-      var b = el('button', 'tool', m[1]); b.type = 'button'; b.dataset.mode = m[0];
+    [['pen', 'ปากกา', 'pen'], ['text', 'ตัวหนังสือ', 'text'], ['eraser', 'ยางลบ', 'clear']].forEach(function (m) {
+      var b = withIcon(el('button', 'tool'), m[2], m[1]); b.type = 'button'; b.dataset.mode = m[0];
       b.addEventListener('click', function () { wb.mode = m[0]; paintTools(); });
       tools.appendChild(b);
     });
@@ -453,10 +455,10 @@
     db.topics = db.topics || {};
     var tbox = el('div', 'topic-box');
     tbox.appendChild(el('label', null, 'หัวข้อที่จะสอนคาบนี้'));
-    var ti = el('input'); ti.maxLength = 120; ti.value = db.topics[key] || ''; ti.placeholder = c.topic ? 'หัวข้อประจำ: ' + c.topic : 'เช่น Present Perfect, Reading บทที่ 3';
+    var ti = el('input'); ti.setAttribute('aria-label', 'หัวข้อที่จะสอนคาบนี้'); ti.maxLength = 120; ti.value = db.topics[key] || ''; ti.placeholder = c.topic ? 'หัวข้อประจำ: ' + c.topic : 'เช่น Present Perfect, Reading บทที่ 3';
     ti.addEventListener('change', function () { var v = ti.value.trim(); if (v) db.topics[key] = v; else delete db.topics[key]; save(); renderTT(); renderDesk(); toast('บันทึกหัวข้อแล้ว'); });
     tbox.appendChild(ti);
-    var nt = el('textarea'); nt.rows = 2; nt.maxLength = 500; nt.placeholder = 'บันทึกหลังสอน เช่น สอนถึงไหน การบ้านที่สั่ง'; nt.value = (db.lessonNotes || {})[key] || '';
+    var nt = el('textarea'); nt.setAttribute('aria-label', 'บันทึกการสอน'); nt.rows = 2; nt.maxLength = 500; nt.placeholder = 'บันทึกหลังสอน เช่น สอนถึงไหน การบ้านที่สั่ง'; nt.value = (db.lessonNotes || {})[key] || '';
     nt.addEventListener('change', function () { db.lessonNotes = db.lessonNotes || {}; db.lessonNotes[key] = nt.value.trim(); save(); toast('บันทึกแล้ว'); });
     tbox.appendChild(el('label', null, 'บันทึกการสอน')); tbox.appendChild(nt);
     box.appendChild(tbox);
@@ -467,7 +469,7 @@
       var row = el('div', 'att-row'); row.appendChild(el('span', null, s.nick + ' (' + s.grade + ')'));
       var opts = el('div', 'seg');
       [['มา', 'p'], ['สาย', 'l'], ['ลา', 'x']].forEach(function (o) {
-        var b = el('button', att[sid] === o[1] ? 'on ' + o[1] : o[1], o[0]); b.type = 'button';
+        var b = el('button', att[sid] === o[1] ? 'on ' + o[1] : o[1], o[0]); b.type = 'button'; b.setAttribute('aria-pressed', att[sid] === o[1]);
         b.addEventListener('click', function () { att[sid] = o[1]; save(); openAttendance(c); });
         opts.appendChild(b);
       });
@@ -483,10 +485,10 @@
   function classForm(c) {
     var isNew = !c; c = c || { id: uid(), name: '', type: 'group', day: 0, start: '17:00', end: '18:30', grade: 'ม.2', students: [] };
     var f = el('form', 'mform');
-    f.innerHTML = '<label>ชื่อคาบ</label><input name="name" required maxlength="60" placeholder="เช่น ม.2 กลุ่ม A">' +
+    f.innerHTML = '<label>ชื่อคาบ</label><input name="name" aria-label="ชื่อคาบ" required maxlength="60" placeholder="เช่น ม.2 กลุ่ม A">' +
       '<label>รูปแบบ</label><div class="seg wide" id="type-seg"><button type="button" data-v="group">กลุ่ม</button><button type="button" data-v="one">รายคน</button></div>' +
-      '<div class="row3"><div><label>วัน</label><select name="day"></select></div><div><label>เริ่ม</label><input name="start" type="time" required></div><div><label>จบ</label><input name="end" type="time" required></div></div>' +
-      '<label>หัวข้อประจำ / บทเรียนที่กำลังสอน</label><input name="topic" maxlength="120" placeholder="เช่น Tenses ทบทวน (เปลี่ยนรายคาบได้ตอนเช็กชื่อ)">' +
+      '<div class="row3"><div><label>วัน</label><select name="day" aria-label="วัน"></select></div><div><label>เริ่ม</label><input name="start" aria-label="เริ่ม" type="time" required></div><div><label>จบ</label><input name="end" aria-label="จบ" type="time" required></div></div>' +
+      '<label>หัวข้อประจำ / บทเรียนที่กำลังสอน</label><input name="topic" aria-label="หัวข้อประจำ" maxlength="120" placeholder="เช่น Tenses ทบทวน (เปลี่ยนรายคาบได้ตอนเช็กชื่อ)">' +
       '<label>นักเรียนในคาบ</label><div class="pick" id="pick"></div>' +
       '<label class="check-inline"><input type="checkbox" name="repeat" checked disabled> ทำซ้ำทุกสัปดาห์</label>' +
       '<div class="mactions"></div>';
@@ -560,16 +562,16 @@
       var sc = el('td', 'num'); var pill = el('span', 'pill' + (pct >= .8 ? ' hi' : pct < .5 ? ' low' : ''), s.score + '/' + s.total); sc.appendChild(pill); r.appendChild(sc);
       r.appendChild(el('td', 'meta', s.timeUsed));
       var act = el('td', 'acts');
-      act.appendChild(actBtn('👁', 'ดูคำตอบรายข้อ', function () { showAnswers(s); }));
-      act.appendChild(actBtn('✎', 'แก้ชื่อเล่น', function () { renameScore(s); }));
-      act.appendChild(actBtn(s.hidden ? '↺' : '🙈', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); scoreCall({ id: s.id, hidden: s.hidden }); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
+      act.appendChild(actBtn('eye', 'ดูคำตอบรายข้อ', function () { showAnswers(s); }));
+      act.appendChild(actBtn('pen', 'แก้ชื่อเล่น', function () { renameScore(s); }));
+      act.appendChild(actBtn(s.hidden ? 'undo' : 'eyeoff', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); scoreCall({ id: s.id, hidden: s.hidden }); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
       r.appendChild(act); tb.appendChild(r);
     });
     t.appendChild(tb);
     var foot = el('caption', 'meta', 'แสดง ' + rows.length + ' รายการ · คะแนนเฉลี่ย ' + (rows.length ? Math.round(100 * rows.reduce(function (a, s) { return a + s.score / s.total; }, 0) / rows.length) : 0) + '%');
     t.appendChild(foot);
   }
-  function actBtn(icon, title, fn) { var b = el('button', 'act', icon); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.addEventListener('click', fn); return b; }
+  function actBtn(icon, title, fn) { var b = withIcon(el('button', 'act'), icon); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.addEventListener('click', fn); return b; }
   function showAnswers(s) {
     var box = el('div');
     box.appendChild(el('p', 'meta', s.exam + ' · ' + s.nick + ' · ' + shortDate(s.sentAt)));
@@ -588,7 +590,7 @@
   }
   function renameScore(s) {
     var f = el('form', 'mform');
-    f.innerHTML = '<label>ชื่อเล่นที่ถูกต้อง</label><input name="nick" required maxlength="40"><label class="check-inline"><input type="checkbox" name="all" checked> แก้ทุกแถวที่ใช้ชื่อนี้</label><div class="mactions"><button class="btn" type="submit">บันทึก</button></div>';
+    f.innerHTML = '<label>ชื่อเล่นที่ถูกต้อง</label><input name="nick" aria-label="ชื่อเล่น" required maxlength="40"><label class="check-inline"><input type="checkbox" name="all" checked> แก้ทุกแถวที่ใช้ชื่อนี้</label><div class="mactions"><button class="btn" type="submit">บันทึก</button></div>';
     f.nick.value = s.nick;
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var old = s.nick, v = f.nick.value.trim(); if (!v) return;
@@ -668,7 +670,7 @@
       });
     box.appendChild(bars);
     var weak = bars.querySelector('.weak');
-    if (weak) box.appendChild(el('p', 'tip', '💡 พาร์ตที่ควรฝึกเพิ่ม: ' + weak.firstChild.textContent));
+    if (weak) box.appendChild(el('p', 'tip', 'พาร์ตที่ควรฝึกเพิ่ม: ' + weak.firstChild.textContent));
   }
   function lineChart(rows) {
     var W = 560, H = 190, L = 34, R = 12, T = 12, B = 26, ns = 'http://www.w3.org/2000/svg';
@@ -704,7 +706,7 @@
   }
   function studentForm() {
     var f = el('form', 'mform');
-    f.innerHTML = '<div class="row2"><div><label>ชื่อเล่น</label><input name="nick" required maxlength="40"></div><div><label>ระดับชั้น</label><select name="grade"></select></div></div><p class="meta">นักเรียนจะเลือกชื่อตัวเองจากรายการตอนเริ่มทำข้อสอบ ไม่ต้องพิมพ์เอง</p><div class="mactions"><button class="btn" type="submit">เพิ่ม</button></div>';
+    f.innerHTML = '<div class="row2"><div><label>ชื่อเล่น</label><input name="nick" aria-label="ชื่อเล่น" required maxlength="40"></div><div><label>ระดับชั้น</label><select name="grade" aria-label="ระดับชั้น"></select></div></div><p class="meta">นักเรียนจะเลือกชื่อตัวเองจากรายการตอนเริ่มทำข้อสอบ ไม่ต้องพิมพ์เอง</p><div class="mactions"><button class="btn" type="submit">เพิ่ม</button></div>';
     ['ป.4', 'ป.5', 'ป.6', 'ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'].forEach(function (g) { f.grade.appendChild(new Option(g, g)); });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var s = { id: uid(), nick: f.nick.value.trim(), grade: f.grade.value }; if (!s.nick) return;
@@ -813,7 +815,7 @@
       q.choices.forEach(function (x, k) { ch.appendChild(el('li', k === q.answer ? 'ans' : null, x)); });
       c.appendChild(ch);
       var acts = el('div', 'q-acts');
-      var e = el('button', 'btn ghost sm', '✎ แก้ไข'); e.type = 'button'; e.addEventListener('click', function () { questionForm(q); });
+      var e = withIcon(el('button', 'btn ghost sm'), 'pen', 'แก้ไข'); e.type = 'button'; e.addEventListener('click', function () { questionForm(q); });
       var h = el('button', 'btn ghost sm', q.hidden ? 'เลิกซ่อน' : 'ซ่อนข้อนี้'); h.type = 'button';
       h.addEventListener('click', function () { db.edits[q.id] = Object.assign(db.edits[q.id] || {}, { hidden: !q.hidden }); save(); renderBank(); });
       acts.appendChild(e); acts.appendChild(h); c.appendChild(acts);
@@ -825,8 +827,8 @@
     var isNew = !q;
     q = q || { id: 'new-' + uid(), part: $('b-part').value || 'vocabulary', question: '', choices: ['', '', '', ''], answer: 0, explanation_th: '' };
     var f = el('form', 'mform');
-    f.innerHTML = '<label>พาร์ต</label><select name="part"></select><label>โจทย์</label><textarea name="question" rows="3" required></textarea>' +
-      '<label>ตัวเลือก (กดวงกลมเพื่อเลือกข้อที่ถูก)</label><div class="ch-edit"></div><label>คำอธิบายเฉลย (ภาษาไทย)</label><textarea name="exp" rows="2"></textarea>' +
+    f.innerHTML = '<label>พาร์ต</label><select name="part" aria-label="พาร์ต"></select><label>โจทย์</label><textarea name="question" aria-label="โจทย์" rows="3" required></textarea>' +
+      '<label>ตัวเลือก (กดวงกลมเพื่อเลือกข้อที่ถูก)</label><div class="ch-edit"></div><label>คำอธิบายเฉลย (ภาษาไทย)</label><textarea name="exp" aria-label="คำอธิบายเฉลย" rows="2"></textarea>' +
       '<div class="mactions"><button class="btn" type="submit">บันทึก</button></div>';
     Object.keys(PART_NAMES).forEach(function (p) { f.part.appendChild(new Option(PART_NAMES[p], p)); });
     f.part.value = q.part; f.question.value = q.question; f.exp.value = q.explanation_th || '';

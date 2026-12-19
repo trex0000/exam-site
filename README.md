@@ -7,7 +7,12 @@
 ```
 index.html            หน้าแรก: เลือกระดับชั้น แล้วเลือกพาร์ตที่จะฝึก
 exam.html             หน้าทำข้อสอบ (exam.html?bank=p6&part=vocabulary)
-css/style.css         ธีม (ค่าเริ่มต้น Classic Scholar: <html data-theme="navy">)
+css/student.css       หน้าตาฝั่งนักเรียน (หน้าแรก ห้องสอบ ผลคะแนน)
+css/teacher.css       หน้าตาห้องพักครู (ครบในไฟล์เดียว ธีมเดียวกับฝั่งนักเรียน)
+css/style.css         ไฟล์ธีมเก่า ไม่มีหน้าไหนโหลดแล้ว
+teacher.html          ห้องพักครู (teacher.html?demo=1 คือโหมดตัวอย่าง)
+js/teacher.js         ตรรกะห้องพักครู
+js/ui.js              โหมดมืด ขนาดตัวอักษร ไอคอน และคำคม
 js/app.js             โหลดคลังโจทย์, แสดงข้อสอบ/บทความ, จับเวลา, ตรวจคำตอบ
 js/api.js             saveScore() ฟังก์ชันเดียวที่ส่งคะแนน
 exams/index.json      รายชื่อระดับชั้นในฟอร์ม และรายชื่อคลังโจทย์แต่ละชั้น

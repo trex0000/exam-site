@@ -74,8 +74,69 @@
       wb: { pages: [''], cur: 0 }, gcal: false, announce: '', edits: {}
     };
   }
-  function load() { try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; } if (!db) { db = seed(); save(); } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('บันทึกไม่สำเร็จ (พื้นที่เต็ม)'); } }
+  /* ---------- ที่เก็บข้อมูล: Google Sheet (ของจริง) หรือ localStorage (โหมดตัวอย่าง) ---------- */
+  var api = window.examApi;
+  var LIVE = !!(api && api.hasBackend) && !window.__officeDemo && !/[?&]demo=1/.test(location.search);
+  var pin = '', sent = {}, saveTimer = null;
+  var SAVE_KEYS = ['students', 'classes', 'todos', 'notes', 'topics', 'attendance', 'lessonNotes', 'settings', 'edits', 'wb'];
+  function blank() {
+    return { students: [], scores: [], classes: [], attendance: {}, todos: [], notes: [], topics: {}, lessonNotes: {},
+      wb: { pages: [''], cur: 0 }, gcal: false, announce: '', extraLimit: 'ไม่จำกัด', edits: {} };
+  }
+  function load() {
+    if (LIVE) { db = blank(); return; }
+    try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
+    if (!db) { db = seed(); save(); }
+  }
+  function snapshot(k) {
+    if (k === 'settings') return JSON.stringify({ gcal: !!db.gcal, announce: db.announce || '', extraLimit: db.extraLimit || 'ไม่จำกัด' });
+    return JSON.stringify(db[k] == null ? null : db[k]);
+  }
+  function save() {
+    if (!LIVE) { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('บันทึกไม่สำเร็จ (พื้นที่เต็ม)'); } return; }
+    status('กำลังบันทึก…', 'busy');
+    clearTimeout(saveTimer); saveTimer = setTimeout(flush, 800);
+  }
+  function flush() {
+    var data = {}, any = false;
+    SAVE_KEYS.forEach(function (k) { var v = snapshot(k); if (v !== sent[k]) { data[k] = JSON.parse(v); any = true; } });
+    if (!any) { status('บันทึกลง Google Sheet แล้ว ✓', 'ok'); return; }
+    api.office(pin, 'save', { data: data }).then(function () {
+      Object.keys(data).forEach(function (k) { sent[k] = JSON.stringify(data[k]); });
+      status('บันทึกลง Google Sheet แล้ว ✓', 'ok');
+    }).catch(function () { status('บันทึกไม่สำเร็จ จะลองใหม่อัตโนมัติ', 'bad'); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 8000); });
+  }
+  function status(text, cls) { var b = $('demo-banner'); b.textContent = text; b.className = 'demo-banner live ' + (cls || ''); }
+  window.addEventListener('beforeunload', function (e) { if (LIVE && saveTimer && $('demo-banner').classList.contains('busy')) { flush(); e.preventDefault(); e.returnValue = ''; } });
+  function loginError(msg) { var er = $('login-error'); er.textContent = msg; er.hidden = false; }
+  var ERR = { 'bad-pin': 'รหัสไม่ถูกต้อง', 'no-pin': 'ยังไม่ได้ตั้งรหัสครู: เปิด Google Sheet > เมนู "ห้องพักครู" > "ตั้งรหัสครู"', 'locked': 'ใส่รหัสผิดหลายครั้ง ระบบล็อกไว้ 15 นาที' };
+  function liveLogin(p) {
+    var btn = $('login-form').querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'กำลังเปิดห้อง…';
+    return api.office(p, 'load').then(function (res) {
+      pin = p;
+      try { sessionStorage.setItem('office.pin', p); } catch (x) { /* ignore */ }
+      db = blank();
+      SAVE_KEYS.forEach(function (k) { if (res[k] != null && k !== 'settings') db[k] = res[k]; });
+      var st = res.settings || {}; db.gcal = !!st.gcal; db.announce = st.announce || ''; db.extraLimit = st.extraLimit || 'ไม่จำกัด';
+      if (!db.wb || !Array.isArray(db.wb.pages) || !db.wb.pages.length) db.wb = { pages: [''], cur: 0 };
+      db.scores = (res.scores || []).sort(function (a, b) { return b.sentAt < a.sentAt ? -1 : 1; });
+      SAVE_KEYS.forEach(function (k) { sent[k] = snapshot(k); });
+      status('เชื่อมกับ Google Sheet แล้ว · บันทึกอัตโนมัติ', 'ok');
+      enter();
+    }).catch(function (err) {
+      try { sessionStorage.removeItem('office.pin'); } catch (x) { /* ignore */ }
+      $('login').hidden = false; $('app').hidden = true;
+      loginError(ERR[err.message] || 'เชื่อมต่อหลังบ้านไม่ได้ ลองใหม่อีกครั้ง (ถ้าเพิ่งอัปเดตโค้ด Apps Script ให้เช็กว่า deploy เป็น New version แล้ว)');
+    }).then(function () { btn.disabled = false; btn.textContent = 'เข้าห้อง →'; });
+  }
+  // ซ่อนแถว / แก้ชื่อในชีตคะแนน
+  function scoreCall(extra) {
+    if (!LIVE) return Promise.resolve();
+    status('กำลังบันทึก…', 'busy');
+    return api.office(pin, 'score', extra).then(function () { status('บันทึกลง Google Sheet แล้ว ✓', 'ok'); })
+      .catch(function () { status('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', 'bad'); toast('บันทึกไม่สำเร็จ'); });
+  }
 
   /* ---------- เข้าสู่ระบบ / สลับหน้า ---------- */
   function enter() {
@@ -501,7 +562,7 @@
       var act = el('td', 'acts');
       act.appendChild(actBtn('👁', 'ดูคำตอบรายข้อ', function () { showAnswers(s); }));
       act.appendChild(actBtn('✎', 'แก้ชื่อเล่น', function () { renameScore(s); }));
-      act.appendChild(actBtn(s.hidden ? '↺' : '🙈', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
+      act.appendChild(actBtn(s.hidden ? '↺' : '🙈', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); scoreCall({ id: s.id, hidden: s.hidden }); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
       r.appendChild(act); tb.appendChild(r);
     });
     t.appendChild(tb);
@@ -532,6 +593,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var old = s.nick, v = f.nick.value.trim(); if (!v) return;
       db.scores.forEach(function (x) { if (x === s || (f.all.checked && x.nick === old && x.grade === s.grade)) x.nick = v; });
+      scoreCall({ id: s.id, nick: v, all: f.all.checked });
       save(); closeModal(); renderScores(); renderDesk(); renderRoster(); toast('แก้ชื่อแล้ว');
     });
     openModal('แก้ชื่อเล่น', f);
@@ -546,8 +608,24 @@
 
   /* =============== นักเรียน =============== */
   var selStudent = null;
+  // สร้างรายชื่อจากชื่อที่เคยส่งคะแนนมาแล้ว (ใช้ตอนเริ่มต้น)
+  function importRoster() {
+    var have = {}, added = 0;
+    db.students.forEach(function (s) { have[s.grade + '|' + s.nick] = true; });
+    db.scores.forEach(function (x) {
+      var k = x.grade + '|' + x.nick;
+      if (!have[k] && x.nick) { have[k] = true; db.students.push({ id: uid(), nick: x.nick, grade: x.grade }); added++; }
+    });
+    save(); renderRoster(); toast(added ? 'เพิ่ม ' + added + ' คนจากประวัติการส่งคะแนน' : 'ไม่มีชื่อใหม่ให้เพิ่ม');
+  }
   function renderRoster() {
     var box = $('roster'); box.textContent = '';
+    if (!db.students.length) {
+      box.appendChild(el('p', 'meta', 'ยังไม่มีรายชื่อนักเรียน กด "+ เพิ่มนักเรียน" หรือ "ดึงชื่อจากคะแนน" ด้านบน'));
+      $('student-detail').textContent = '';
+      $('student-detail').appendChild(el('p', 'meta', 'เพิ่มรายชื่อแล้ว นักเรียนจะเลือกชื่อตัวเองได้ตอนเริ่มทำข้อสอบ และครูดูพัฒนาการรายคนได้ที่นี่'));
+      return;
+    }
     var grades = uniq(db.students.map(function (s) { return s.grade; })).sort();
     grades.forEach(function (g) {
       box.appendChild(el('div', 'roster-g', g));
@@ -646,7 +724,10 @@
     }
     if (bankCache[bankLevel]) return renderBank();
     $('q-list').textContent = 'กำลังโหลด...';
-    fetch('data/' + bankLevel + '.json').then(function (r) { return r.json(); }).then(function (d) { bankCache[bankLevel] = d; renderBank(); })
+    fetch('data/' + bankLevel + '.json').then(function (r) { return r.json(); }).then(function (d) {
+      Object.keys(db.edits).forEach(function (id) { var e = db.edits[id]; if (e.level === bankLevel && !d.questions.some(function (q) { return q.id === id; })) d.questions.unshift(Object.assign({ id: id }, e)); });
+      bankCache[bankLevel] = d; renderBank();
+    })
       .catch(function () { $('q-list').textContent = 'โหลดคลังโจทย์ไม่สำเร็จ'; });
   }
   function qData(q) { return Object.assign({}, q, db.edits[q.id] || {}); }
@@ -702,16 +783,16 @@
       e.preventDefault();
       var choices = Array.prototype.map.call(ce.querySelectorAll('input[data-k]'), function (x) { return x.value.trim(); });
       var data = { part: f.part.value, question: f.question.value.trim(), choices: choices, answer: ans, explanation_th: f.exp.value.trim() };
-      if (isNew) { bankCache[bankLevel].questions.unshift(Object.assign({ id: q.id, level: bankLevel }, data)); }
+      if (isNew) { data.level = bankLevel; bankCache[bankLevel].questions.unshift(Object.assign({ id: q.id }, data)); }
       db.edits[q.id] = Object.assign(db.edits[q.id] || {}, data);
-      save(); closeModal(); renderBank(); toast(isNew ? 'เพิ่มโจทย์แล้ว (ตัวอย่าง: ยังไม่ส่งถึงนักเรียน)' : 'บันทึกการแก้ไขแล้ว');
+      save(); closeModal(); renderBank(); toast(LIVE ? (isNew ? 'เพิ่มโจทย์แล้ว นักเรียนเห็นทันที' : 'บันทึกแล้ว นักเรียนเห็นทันที') : (isNew ? 'เพิ่มโจทย์แล้ว (ตัวอย่าง)' : 'บันทึกการแก้ไขแล้ว (ตัวอย่าง)'));
     });
     openModal(isNew ? 'เพิ่มโจทย์' : 'แก้ไขโจทย์', f);
   }
 
   /* =============== ตั้งค่า =============== */
   function renderSettings() {
-    $('gcal').checked = !!db.gcal; $('announce').value = db.announce || '';
+    $('gcal').checked = !!db.gcal; $('announce').value = db.announce || ''; $('extra-limit').value = db.extraLimit || 'ไม่จำกัด';
   }
 
   /* ---------- หน้าต่างลอย ---------- */
@@ -729,11 +810,30 @@
     load();
     $('login-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!$('pin').value.trim()) { var er = $('login-error'); er.textContent = 'กรุณาใส่รหัสครู'; er.hidden = false; return; }
+      var p = $('pin').value.trim();
+      if (!p) { loginError('กรุณาใส่รหัสครู'); return; }
+      $('login-error').hidden = true;
+      if (LIVE) { liveLogin(p); return; }
       try { sessionStorage.setItem('office.in', '1'); } catch (x) { /* ignore */ }
       enter();
     });
-    $('logout').addEventListener('click', function () { try { sessionStorage.removeItem('office.in'); } catch (x) { /* ignore */ } location.reload(); });
+    $('logout').addEventListener('click', function () {
+      if (LIVE) flush();
+      try { sessionStorage.removeItem('office.in'); sessionStorage.removeItem('office.pin'); } catch (x) { /* ignore */ }
+      setTimeout(function () { location.reload(); }, LIVE ? 600 : 0);
+    });
+    $('backup').addEventListener('click', function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: 'application/json' }));
+      a.download = 'สำรองห้องพักครู-' + ymd(new Date()) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    });
+    $('extra-limit').addEventListener('change', function () { db.extraLimit = $('extra-limit').value; save(); toast('บันทึกแล้ว'); });
+    $('import-roster').addEventListener('click', importRoster);
+    if (LIVE) {
+      $('demo-note').textContent = 'ลืมรหัส? ตั้งใหม่ได้ที่ Google Sheet > เมนู "ห้องพักครู" > "ตั้งรหัสครู"';
+      $('gcal').disabled = true; $('gcal-row').classList.add('soon');
+      $('change-pin').setAttribute('data-toast', 'เปลี่ยนรหัสได้ที่ Google Sheet > เมนู "ห้องพักครู" > "ตั้งรหัสครู"');
+    }
     $('side').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(b.getAttribute('data-page')); });
     document.addEventListener('click', function (e) {
       var g = e.target.closest && e.target.closest('[data-go]'); if (g) go(g.getAttribute('data-go'));
@@ -757,7 +857,9 @@
     $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
     renderNoteColors(); setupWB();
-    var inside = false; try { inside = sessionStorage.getItem('office.in') === '1'; } catch (x) { /* ignore */ }
+    var inside = false, savedPin = '';
+    try { inside = sessionStorage.getItem('office.in') === '1'; savedPin = sessionStorage.getItem('office.pin') || ''; } catch (x) { /* ignore */ }
+    if (LIVE) { inside = false; if (savedPin) liveLogin(savedPin); }
     if (inside) enter();
   }
   window.__officeInit = init;

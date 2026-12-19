@@ -696,3 +696,8 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28); --shadow-hover: 0 2px 6px rgba(0,0,0,.35), 0 16px 36px rgba(0,0,0,.4);
 }
 [data-theme="earth"][data-mode="dark"] body { background: radial-gradient(1100px 480px at 90% -10%, #2a221b 0%, transparent 60%), var(--paper); }
+
+/* ประกาศจากครู (ตั้งในห้องพักครู) */
+.announce { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 14px 20px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.announce b { color: var(--accent-ink); white-space: nowrap; }
+.extra-btn:disabled { opacity: .5; cursor: default; }

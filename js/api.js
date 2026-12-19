@@ -70,6 +70,35 @@
     });
   }
 
+  // ข้อมูลสาธารณะจากหลังบ้าน: รายชื่อนักเรียน + โจทย์ที่ครูแก้/ซ่อน/เพิ่ม
+  // ถ้าโหลดไม่ได้ภายใน 5 วินาที เว็บยังใช้งานได้ด้วยโจทย์จากไฟล์ JSON ตามปกติ
+  var publicCache = null;
+  function getPublic() {
+    if (!SCRIPT_URL) return Promise.resolve({ roster: [], edits: {} });
+    if (publicCache) return publicCache;
+    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 5000); });
+    var req = fetch(SCRIPT_URL + '?action=public', { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return d && d.ok ? d : null; })
+      .catch(function () { return null; });
+    publicCache = Promise.race([req, timeout]).then(function (d) {
+      if (!d) publicCache = null; // ครั้งหน้าลองใหม่
+      return d || { roster: [], edits: {} };
+    });
+    return publicCache;
+  }
+
+  // ห้องพักครู: ทุกคำขอต้องแนบรหัสครู
+  function officeCall(pin, op, extra) {
+    var body = { action: 'office', pin: pin, op: op };
+    for (var k in extra || {}) body[k] = extra[k];
+    return fetch(SCRIPT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (res) { if (!res || !res.ok) throw new Error((res && res.error) || 'server error'); return res; });
+  }
+
+  window.examApi = { hasBackend: !!SCRIPT_URL, getPublic: getPublic, office: officeCall };
   window.saveScore = saveScore;
   window.retryPendingScores = retryPendingScores;
 })();

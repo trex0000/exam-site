@@ -56,6 +56,28 @@
   }
 
   // แบ่งคลังโจทย์ของชั้นหนึ่งเป็นชุดฝึก: 1 พาร์ต = 1 ชุด (ตามลำดับในไฟล์)
+  // รวมโจทย์ที่ครูแก้/ซ่อน/เพิ่มในห้องพักครู เข้ากับคลังจากไฟล์ JSON
+  function withEdits(bank, level) {
+    var api = window.examApi;
+    if (!api || !api.hasBackend) return Promise.resolve(bank);
+    return api.getPublic().then(function (pub) { return applyEdits(bank, level, (pub && pub.edits) || {}); });
+  }
+  function applyEdits(bank, level, edits) {
+    var seen = {}, qs = [];
+    bank.questions.forEach(function (q) {
+      seen[q.id] = true;
+      var e = edits[q.id];
+      if (e && e.hidden) return;
+      qs.push(e ? Object.assign({}, q, e) : q);
+    });
+    Object.keys(edits).forEach(function (id) {
+      var e = edits[id];
+      if (seen[id] || e.hidden || e.level !== level || !e.question || !Array.isArray(e.choices)) return;
+      qs.push(Object.assign({ id: id, level: level, exam: 'practice' }, e));
+    });
+    return { passages: bank.passages || [], questions: qs };
+  }
+
   function setsOf(bank) {
     var order = [], by = {};
     bank.questions.forEach(function (q) {
@@ -69,6 +91,13 @@
   /* ---------------- หน้าแรก ---------------- */
   function initHome() {
     var tabs = $('level-tabs'), list = $('exam-list'), note = $('level-note');
+    if (window.examApi && window.examApi.hasBackend) window.examApi.getPublic().then(function (pub) {
+      if (!pub || !pub.announce) return;
+      var bar = el('div', 'announce card rise-sm');
+      bar.appendChild(el('b', null, '📣 ประกาศจากครู'));
+      bar.appendChild(el('span', null, pub.announce));
+      var hero = $('quote'); if (hero) hero.parentNode.insertBefore(bar, hero.nextSibling);
+    });
     getJSON('exams/index.json').then(function (idx) {
       var banks = idx.banks || [];
       var saved = localStorage.getItem(LEVEL_KEY);
@@ -88,7 +117,7 @@
         note.textContent = b.note || '';
         list.textContent = '';
         list.appendChild(loadingDots());
-        getJSON(b.file).then(function (bank) {
+        getJSON(b.file).then(function (bank) { return withEdits(bank, b.level); }).then(function (bank) {
           list.textContent = '';
           setsOf(bank).forEach(function (s, i) {
             var info = partInfo(s.part);
@@ -140,7 +169,7 @@
     getJSON('exams/index.json').then(function (idx) {
       var b = (idx.banks || []).filter(function (x) { return x.level === level; })[0];
       if (!b) throw new Error('no bank');
-      return getJSON(b.file).then(function (bank) {
+      return getJSON(b.file).then(function (bank) { return withEdits(bank, b.level); }).then(function (bank) {
         var set = setsOf(bank).filter(function (s) { return s.part === part; })[0];
         if (!set) throw new Error('no part');
         setupInfo(idx, buildExam(b, bank, set));
@@ -195,6 +224,18 @@
       if (!grade.value && ex.level) grade.value = ex.level; // เดาจากระดับของชุดข้อสอบ
     } catch (e) { /* ignore */ }
 
+    // รายชื่อนักเรียนจากห้องพักครู: แนะนำชื่อตามระดับชั้นที่เลือก (ยังพิมพ์เองได้)
+    var nick = $('nick'), list = document.createElement('datalist');
+    list.id = 'nick-list'; nick.parentNode.appendChild(list); nick.setAttribute('list', 'nick-list');
+    var roster = [];
+    function fillRoster() {
+      list.textContent = '';
+      roster.filter(function (r) { return !grade.value || r.grade === grade.value; })
+        .forEach(function (r) { list.appendChild(new Option(r.nick)); });
+    }
+    grade.addEventListener('change', fillRoster);
+    if (window.examApi && window.examApi.hasBackend) window.examApi.getPublic().then(function (pub) { roster = (pub && pub.roster) || []; fillRoster(); });
+
     $('info-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var s = { grade: grade.value, nick: $('nick').value.trim() };
@@ -240,9 +281,18 @@
     $('prev').addEventListener('click', function () { go(cur - 1); });
     $('next').addEventListener('click', function () { go(cur + 1); });
     $('submit').addEventListener('click', submit);
+    // จำนวนครั้งที่ขอเพิ่มเวลาได้ (ครูตั้งในห้องพักครู)
+    var extraMax = Infinity;
+    if (window.examApi && window.examApi.hasBackend) window.examApi.getPublic().then(function (pub) {
+      var lim = (pub && pub.extraLimit) || 'ไม่จำกัด';
+      if (lim === 'ปิด') { $('extra').hidden = true; extraMax = 0; }
+      else if (/^\d+/.test(lim)) extraMax = parseInt(lim, 10);
+    });
     $('extra').addEventListener('click', function () {
       // เพิ่มเวลาครั้งละ 5 นาที (ครูเห็นในชีตว่าเพิ่มไปเท่าไร)
+      if (extraMin / 5 >= extraMax) return;
       extraMin += 5;
+      if (extraMin / 5 >= extraMax) { $('extra').disabled = true; }
       exam.timeLimitMin = (exam.timeLimitMin || 0) + 5;
       $('extra').textContent = '+5 นาที';
       $('extra').title = 'เพิ่มเวลาแล้ว ' + extraMin + ' นาที · กดเพื่อเพิ่มอีก 5 นาที';

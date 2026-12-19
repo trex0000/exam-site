@@ -32,7 +32,7 @@
       <input id="pin" type="password" inputmode="numeric" placeholder="••••">
       <div class="error" id="login-error" hidden></div>
       <button class="btn block" type="submit">เข้าห้อง →</button>
-      <p class="meta center demo-note">ตัวอย่างนี้ใช้ข้อมูลสมมติ ใส่รหัสอะไรก็ได้</p>
+      <p class="meta center demo-note" id="demo-note">ตัวอย่างนี้ใช้ข้อมูลสมมติ ใส่รหัสอะไรก็ได้</p>
     </form>
   </section>
 
@@ -136,7 +136,7 @@
       <section class="page" id="page-students" hidden>
         <div class="page-head">
           <div><div class="eyebrow">นักเรียน</div><h2>รายชื่อและพัฒนาการ</h2></div>
-          <button class="btn" type="button" id="add-student">+ เพิ่มนักเรียน</button>
+          <div class="head-btns"><button class="btn ghost" type="button" id="import-roster" title="สร้างรายชื่อจากชื่อที่เคยส่งคะแนนมา">ดึงชื่อจากคะแนน</button><button class="btn" type="button" id="add-student">+ เพิ่มนักเรียน</button></div>
         </div>
         <div class="students-grid">
           <div class="card panel"><div class="roster" id="roster"></div></div>
@@ -175,11 +175,11 @@
       <section class="page" id="page-settings" hidden>
         <div class="page-head"><div><div class="eyebrow">ตั้งค่า</div><h2>ตั้งค่าห้องพักครู</h2></div></div>
         <div class="card panel settings">
-          <div class="set-row"><div><b>รหัสครู</b><div class="meta">ใช้เข้าห้องพักครู เก็บไว้ใน Apps Script ไม่ได้อยู่ในโค้ดบน GitHub</div></div><button class="btn ghost" type="button" data-toast="ตัวอย่าง: จะเปิดฟอร์มเปลี่ยนรหัส">เปลี่ยนรหัส</button></div>
-          <div class="set-row"><div><b>ส่งตารางสอนเข้า Google Calendar</b><div class="meta">คาบประจำจะขึ้นในปฏิทินของครู และมือถือแจ้งเตือนก่อนคาบ 15 นาที</div></div><label class="switch"><input type="checkbox" id="gcal"><i></i></label></div>
+          <div class="set-row"><div><b>รหัสครู</b><div class="meta">ใช้เข้าห้องพักครู เก็บไว้ใน Apps Script ไม่ได้อยู่ในโค้ดบน GitHub</div></div><button class="btn ghost" type="button" id="change-pin" data-toast="ตัวอย่าง: ของจริงเปลี่ยนรหัสได้ที่เมนูในชีต">เปลี่ยนรหัส</button></div>
+          <div class="set-row" id="gcal-row"><div><b>ส่งตารางสอนเข้า Google Calendar <span class="soon-tag">เร็วๆ นี้</span></b><div class="meta">คาบประจำจะขึ้นในปฏิทินของครู และมือถือแจ้งเตือนก่อนคาบ 15 นาที</div></div><label class="switch"><input type="checkbox" id="gcal"><i></i></label></div>
           <div class="set-row"><div><b>ข้อความประกาศหน้าแรกนักเรียน</b><div class="meta">เช่น "สัปดาห์นี้ทำ Cloze Test ให้เสร็จก่อนวันศุกร์"</div></div><input id="announce" placeholder="ไม่มีประกาศ" maxlength="140"></div>
-          <div class="set-row"><div><b>ขอเพิ่มเวลา (+5 นาที)</b><div class="meta">จำนวนครั้งที่นักเรียนกดได้ต่อการสอบ 1 ครั้ง</div></div><select id="extra-limit"><option>ไม่จำกัด</option><option>1 ครั้ง</option><option>2 ครั้ง</option><option>ปิด</option></select></div>
-          <div class="set-row"><div><b>สำรองข้อมูล</b><div class="meta">ดาวน์โหลดข้อมูลทั้งหมด (คะแนน นักเรียน โจทย์ ตารางสอน โน้ต)</div></div><button class="btn ghost" type="button" data-toast="ตัวอย่าง: จะดาวน์โหลดไฟล์สำรอง">ดาวน์โหลด</button></div>
+          <div class="set-row"><div><b>ขอเพิ่มเวลา (+5 นาที)</b><div class="meta">จำนวนครั้งที่นักเรียนกดได้ต่อการสอบ 1 ครั้ง</div></div><select id="extra-limit"><option>ไม่จำกัด</option><option>1 ครั้ง</option><option>2 ครั้ง</option><option>3 ครั้ง</option><option>ปิด</option></select></div>
+          <div class="set-row"><div><b>สำรองข้อมูล</b><div class="meta">ดาวน์โหลดข้อมูลทั้งหมด (คะแนน นักเรียน โจทย์ ตารางสอน โน้ต)</div></div><button class="btn ghost" type="button" id="backup">ดาวน์โหลด</button></div>
           <div class="set-row"><div><b>ออกจากระบบ</b></div><button class="btn ghost" type="button" id="logout">ออกจากระบบ</button></div>
         </div>
       </section>
@@ -196,6 +196,7 @@
   <div class="toast" id="toast" hidden></div>
 
   <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/teacher.js"></script>
 </body>
 </html>

@@ -313,3 +313,14 @@
 [data-theme="earth"] .chip-sw.i { background: var(--sage); }
 [data-theme="earth"] .class-row.i { border-left-color: var(--sage); }
 [data-theme="earth"] .tt-class.g span { color: #f3cfae; }
+
+/* สถานะการบันทึก (ของจริง) */
+.demo-banner.live { border-style: solid; background: var(--card); color: var(--ink-soft); }
+.demo-banner.live.ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+.demo-banner.live.busy { color: var(--ink-soft); }
+.demo-banner.live.bad { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+.head-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.soon-tag { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); vertical-align: 2px; }
+#gcal-row .soon-tag { display: none; }
+#gcal-row.soon .soon-tag { display: inline-block; }
+#gcal-row.soon .switch { opacity: .45; }

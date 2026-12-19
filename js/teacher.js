@@ -736,6 +736,12 @@
     var partSel = $('b-part');
     if (partSel.options.length === 1) uniq(d.questions.map(function (q) { return q.part; })).forEach(function (p) { partSel.appendChild(new Option(PART_NAMES[p] || p, p)); });
     var part = partSel.value, term = $('b-q').value.trim().toLowerCase();
+    // ลิงก์ไปห้องสอบ: เปิดชุดของพาร์ตที่เลือก (ยังไม่เลือกพาร์ต = หน้าแรกห้องสอบ)
+    var ox = $('open-exam');
+    if (ox) {
+      ox.href = part ? 'exam.html?bank=' + encodeURIComponent(bankLevel) + '&part=' + encodeURIComponent(part) : 'index.html';
+      ox.title = part ? 'เปิดชุดนี้แบบที่นักเรียนเห็น (รวมโจทย์ที่แก้แล้ว)' : 'เปิดหน้าห้องสอบ';
+    }
     var qs = d.questions.map(qData).filter(function (q) { return (!part || q.part === part) && (!term || (q.question + ' ' + q.choices.join(' ')).toLowerCase().indexOf(term) >= 0); });
     $('bank-title').textContent = 'โจทย์ ' + BANKS.filter(function (b) { return b[0] === bankLevel; })[0][1] + ' · ' + qs.length + ' ข้อ';
     var box = $('q-list'); box.textContent = '';

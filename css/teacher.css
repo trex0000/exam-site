@@ -20,6 +20,7 @@
 .demo-banner { font-size: 14px; color: var(--accent-ink); background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px; padding: 6px 12px; margin-bottom: 16px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .page-head h2 { margin: 0; font-size: 30px; }
+.head-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .eyebrow { font-size: 15px; font-style: italic; color: var(--accent-ink); }
 .page { animation: fade 200ms ease both; }
 

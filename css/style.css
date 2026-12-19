@@ -529,8 +529,9 @@ u.ul { text-decoration: none; border-bottom: 2px solid var(--deep); padding: 0 1
   transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
 }
 .tool-btn:active { transform: scale(.94); }
+a.tool-btn.room-link { display: inline-flex; align-items: center; text-decoration: none; padding: 0 12px; white-space: nowrap; margin-right: 4px; }
 @media (hover: hover) and (pointer: fine) { .tool-btn:hover { border-color: var(--accent); background: rgba(255,255,255,.12); } }
-@media (max-width: 560px) { .tool-btn { min-width: 34px; height: 32px; padding: 0 7px; font-size: 14px; } header.site small { display: none; } }
+@media (max-width: 560px) { .tool-btn { min-width: 34px; height: 32px; padding: 0 7px; font-size: 14px; } header.site small { display: none; } a.tool-btn.room-link { padding: 0 8px; font-size: 13px; } header.site h1 { white-space: nowrap; } }
 
 /* =====================================================================
    เครื่องมือระหว่างทำข้อสอบ

@@ -73,17 +73,23 @@
   // ข้อมูลสาธารณะจากหลังบ้าน: รายชื่อนักเรียน + โจทย์ที่ครูแก้/ซ่อน/เพิ่ม
   // ถ้าโหลดไม่ได้ภายใน 5 วินาที เว็บยังใช้งานได้ด้วยโจทย์จากไฟล์ JSON ตามปกติ
   var publicCache = null;
+  // ข้อมูลสาธารณะจากห้องพักครู (โจทย์ที่ครูแก้/เพิ่ม, รายชื่อ, ประกาศ)
+  // Apps Script ตื่นช้าได้ถึง ~10 วินาที จึงรอนานขึ้น และจำชุดล่าสุดไว้ใช้สำรอง
+  var PUB_KEY = 'pub.cache';
   function getPublic() {
     if (!SCRIPT_URL) return Promise.resolve({ roster: [], edits: {} });
     if (publicCache) return publicCache;
-    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 5000); });
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(PUB_KEY) || 'null'); } catch (e) { saved = null; }
+    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 15000); });
     var req = fetch(SCRIPT_URL + '?action=public', { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
-      .then(function (d) { return d && d.ok ? d : null; })
+      .then(function (d) { return d && d.ok && d.edits ? d : null; })
       .catch(function () { return null; });
     publicCache = Promise.race([req, timeout]).then(function (d) {
-      if (!d) publicCache = null; // ครั้งหน้าลองใหม่
-      return d || { roster: [], edits: {} };
+      if (d) { try { localStorage.setItem(PUB_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } return d; }
+      publicCache = null; // ครั้งหน้าลองใหม่
+      return saved || { roster: [], edits: {} };
     });
     return publicCache;
   }

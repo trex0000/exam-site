@@ -19,6 +19,15 @@
     if (!head) return;
     var box = document.createElement('div');
     box.className = 'head-tools';
+    // ลิงก์ไปมาระหว่างห้องเรียน (ห้องสอบ) กับห้องพักครู
+    var office = document.body.classList.contains('office');
+    var link = document.createElement('a');
+    link.className = 'tool-btn room-link';
+    link.href = office ? 'index.html' : 'teacher.html';
+    link.textContent = office ? '📝 ห้องสอบ' : '🍵 ห้องพักครู';
+    link.title = office ? 'ไปหน้าห้องสอบของนักเรียน' : 'ไปห้องพักครู (ครูเท่านั้น)';
+    if (office) link.target = '_blank';
+    box.appendChild(link);
     var scale = parseFloat(get('ui.fscale', '1')) || 1;
     function applyScale() { root.style.setProperty('--fscale', scale); set('ui.fscale', scale); }
     function step(d) {

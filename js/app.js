@@ -603,6 +603,17 @@
     if (a == null) return '(ไม่ได้ตอบ)';
     return q.type === 'fill' ? String(a).trim() : q.choices[a];
   }
+  // ตัวอักษรของตัวเลือก (A–D หรือ 1–4 สำหรับเรียงประโยค) ใช้ในชีตให้สั้นอ่านง่าย
+  function choiceKey(q, a) { return q.part === 'paragraph-organization' ? String(a + 1) : String.fromCharCode(65 + a); }
+  function answerKey(q, a) {
+    if (a == null) return '-';
+    return q.type === 'fill' ? String(a).trim() : choiceKey(q, a);
+  }
+  function answerLabel(q, a, isKey) {
+    if (a == null) return '(ไม่ได้ตอบ)';
+    if (q.type === 'fill') return isKey ? (Array.isArray(a) ? a[0] : a) : String(a).trim();
+    return choiceKey(q, a) + ') ' + q.choices[a];
+  }
   function correctText(q) {
     return q.type === 'fill' ? (Array.isArray(q.answer) ? q.answer[0] : q.answer) : q.choices[q.answer];
   }
@@ -618,12 +629,13 @@
     var secs = elapsed();
 
     var groupScores = exam.parts.map(function (p) { return { name: p.name, score: 0, total: 0 }; });
-    var detail = [], score = 0, review = $('review'), lastPassage = null;
+    var detail = [], wrong = [], score = 0, review = $('review'), lastPassage = null;
     flat.forEach(function (f, i) {
       var ok = isCorrect(f.q, answers[i]);
       var gs = groupScores[f.part];
       gs.total++; if (ok) { gs.score++; score++; }
-      detail.push((i + 1) + ':' + answerText(f.q, answers[i]) + (ok ? ' ✓' : ' ✗'));
+      detail.push((i + 1) + ':' + answerKey(f.q, answers[i]) + (ok ? ' ✓' : ' ✗'));
+      if (!ok) wrong.push('ข้อ ' + (i + 1) + ' ตอบ ' + answerLabel(f.q, answers[i]) + ' → เฉลย ' + answerLabel(f.q, f.q.answer, true));
 
       if (f.q.passage && f.q.passage.id !== lastPassage) {
         review.appendChild(el('div', 'review-passage', exam.parts[f.part].name + (f.q.passage.title ? ' · ' + f.q.passage.title : '')));
@@ -658,7 +670,7 @@
     lastPayload = {
       grade: student.grade, nick: student.nick,
       exam: exam.level + ' ' + exam.partName, timeUsed: fmtTime(secs) + (extraMin ? ' (ขอเพิ่ม +' + extraMin + ' นาที)' : ''),
-      parts: [{ part: exam.partName, score: score, total: flat.length, answers: detail.join(' | ') }]
+      parts: [{ part: exam.partName, score: score, total: flat.length, answers: detail.join(' | '), wrong: wrong.join(' ; ') || '-' }]
     };
     send();
   }

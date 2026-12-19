@@ -3,7 +3,8 @@
  * แล้ว Deploy เป็น Web App: Execute as = Me, Who has access = Anyone
  */
 var SHEET_NAME = 'Scores';
-var HEADERS = ['เวลาส่ง', 'ระดับชั้น', 'ชื่อเล่น', 'ชุดข้อสอบ', 'พาร์ต', 'คะแนน', 'เต็ม', 'เวลาที่ใช้', 'คำตอบรายข้อ', 'รหัสการส่ง'];
+var HEADERS = ['เวลาส่ง', 'ระดับชั้น', 'ชื่อเล่น', 'ชุดข้อสอบ', 'พาร์ต', 'คะแนน', 'เต็ม', 'เวลาที่ใช้', 'คำตอบรายข้อ', 'รหัสการส่ง', 'ข้อที่ผิด (คำตอบเด็ก → เฉลย)'];
+var ID_COL = 10; // คอลัมน์รหัสการส่ง
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -15,7 +16,7 @@ function doPost(e) {
     var sh = getSheet_();
     // กันส่งซ้ำ: ถ้ารหัสการส่งนี้มีแล้ว ไม่ต้องเขียนอีก
     if (d.id && sh.getLastRow() > 1) {
-      var ids = sh.getRange(2, HEADERS.length, sh.getLastRow() - 1, 1).getValues();
+      var ids = sh.getRange(2, ID_COL, sh.getLastRow() - 1, 1).getValues();
       for (var i = 0; i < ids.length; i++) if (ids[i][0] === d.id) return json_({ ok: true, duplicate: true });
     }
 
@@ -24,8 +25,7 @@ function doPost(e) {
     var rows = d.parts.map(function (p) {
       return [when, clean_(d.grade), clean_(d.nick), clean_(d.exam),
               clean_(p.part), Number(p.score) || 0, Number(p.total) || 0, "'" + clean_(d.timeUsed).replace(/^'/, ''),  // เก็บเป็นข้อความ ไม่ให้ Sheet แปลงเป็นเวลา
-              
-              clean_(p.answers), clean_(d.id)];
+              clean_(p.answers), clean_(d.id), clean_(p.wrong || '')];
     });
     sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
     return json_({ ok: true });
@@ -47,14 +47,16 @@ function getSheet_() {
   if (sh.getLastRow() === 0) {
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   }
+  // ชีตเก่าที่มี 10 คอลัมน์: เติมหัวคอลัมน์ใหม่ให้อัตโนมัติ
+  if (sh.getLastColumn() < HEADERS.length) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   return sh;
 }
 
 // ตัดความยาว และกันข้อความที่ขึ้นต้นด้วย = + - @ ไม่ให้กลายเป็นสูตร
 function clean_(v) {
-  var s = String(v == null ? '' : v).slice(0, 2000);
+  var s = String(v == null ? '' : v).slice(0, 45000);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 

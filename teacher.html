@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="navy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ห้องพักครู · ห้องเรียนเด็กRex</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f3a5c'/%3E%3Ctext x='32' y='44' font-family='Times New Roman,serif' font-size='36' font-style='italic' font-weight='700' fill='%23c9a24b' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <script>try{var d=document.documentElement,m=localStorage.getItem('ui.mode')||'light';d.setAttribute('data-mode',m);d.style.setProperty('--fscale',localStorage.getItem('ui.fscale')||1)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/teacher.css">
+</head>
+<body class="office">
+  <header class="site">
+    <a class="logo" href="index.html">R</a>
+    <div>
+      <h1>ห้องพักครู</h1>
+      <small>ห้องเรียนเด็กRex · Teacher's Office</small>
+    </div>
+  </header>
+
+  <!-- เข้าสู่ระบบด้วยรหัสครู -->
+  <section id="login" class="login-wrap">
+    <form class="card form rise" id="login-form" autocomplete="off">
+      <div class="sticker">🔑</div>
+      <h2>เข้าห้องพักครู</h2>
+      <p class="muted">ใส่รหัสครูเพื่อดูคะแนนและจัดการข้อมูล</p>
+      <label for="pin">รหัสครู</label>
+      <input id="pin" type="password" inputmode="numeric" placeholder="••••">
+      <div class="error" id="login-error" hidden></div>
+      <button class="btn block" type="submit">เข้าห้อง →</button>
+      <p class="meta center demo-note">ตัวอย่างนี้ใช้ข้อมูลสมมติ ใส่รหัสอะไรก็ได้</p>
+    </form>
+  </section>
+
+  <div id="app" class="office-app" hidden>
+    <nav class="side" id="side" aria-label="เมนูห้องพักครู">
+      <button type="button" data-page="desk" class="on"><span>🗂️</span>โต๊ะทำงาน</button>
+      <button type="button" data-page="timetable"><span>🗓️</span>ตารางสอน</button>
+      <button type="button" data-page="scores"><span>📊</span>คะแนน</button>
+      <button type="button" data-page="students"><span>👥</span>นักเรียน</button>
+      <button type="button" data-page="bank"><span>📚</span>คลังโจทย์</button>
+      <button type="button" data-page="settings"><span>⚙️</span>ตั้งค่า</button>
+    </nav>
+
+    <main class="office-main">
+      <div class="demo-banner" id="demo-banner">ตัวอย่างหน้าตา · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ และเก็บไว้ในเครื่องนี้เท่านั้น</div>
+
+      <!-- ============ โต๊ะทำงาน ============ -->
+      <section class="page" id="page-desk">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow" id="today-label"></div>
+            <h2 id="desk-greet">โต๊ะทำงานของครู</h2>
+          </div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+
+        <div class="desk-grid">
+          <div class="card panel" id="today-card">
+            <div class="panel-head"><h3>คาบวันนี้</h3><button class="link-btn" data-go="timetable" type="button">ดูตารางสอน →</button></div>
+            <div id="today-classes"></div>
+          </div>
+
+          <div class="card panel" id="todo-card">
+            <div class="panel-head"><h3>เช็กลิสต์</h3><span class="meta" id="todo-count"></span></div>
+            <form class="todo-add" id="todo-form">
+              <input id="todo-text" placeholder="เพิ่มงาน เช่น ตรวจการบ้าน ม.2" maxlength="120">
+              <input id="todo-due" type="date" title="วันครบกำหนด">
+              <button class="btn" type="submit" aria-label="เพิ่มงาน">+</button>
+            </form>
+            <ul class="todo-list" id="todo-list"></ul>
+          </div>
+
+          <div class="card panel" id="cal-card">
+            <div class="panel-head">
+              <h3 id="cal-title"></h3>
+              <div class="cal-nav"><button type="button" id="cal-prev" aria-label="เดือนก่อน">‹</button><button type="button" id="cal-today">วันนี้</button><button type="button" id="cal-next" aria-label="เดือนถัดไป">›</button></div>
+            </div>
+            <div class="cal" id="cal"></div>
+            <div class="cal-day" id="cal-day"></div>
+            <div class="cal-legend meta"><span><i class="dot d-class"></i>คาบสอน</span><span><i class="dot d-todo"></i>งานครบกำหนด</span></div>
+          </div>
+
+          <div class="card panel" id="recent-card">
+            <div class="panel-head"><h3>ส่งข้อสอบล่าสุด</h3><button class="link-btn" data-go="scores" type="button">ดูทั้งหมด →</button></div>
+            <ul class="recent" id="recent"></ul>
+          </div>
+        </div>
+
+        <div class="card panel board-card">
+          <div class="panel-head">
+            <h3>โน้ต</h3>
+            <div class="note-colors" id="note-colors"></div>
+          </div>
+          <div class="board" id="board"><p class="board-empty meta">กดสีด้านบนเพื่อแปะโน้ตใหม่ ลากหัวโน้ตเพื่อย้ายตำแหน่ง</p></div>
+        </div>
+
+        <div class="card panel wb-card">
+          <div class="panel-head">
+            <h3>ไวต์บอร์ด</h3>
+            <div class="wb-pages" id="wb-pages"></div>
+          </div>
+          <div class="wb-tools" id="wb-tools"></div>
+          <div class="wb-wrap"><canvas id="wb"></canvas><div class="wb-text-layer" id="wb-text"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ ตารางสอน ============ -->
+      <section class="page" id="page-timetable" hidden>
+        <div class="page-head">
+          <div><div class="eyebrow">ตารางสอนพิเศษ</div><h2>ตารางประจำสัปดาห์</h2></div>
+          <button class="btn" type="button" id="add-class">+ เพิ่มคาบ</button>
+        </div>
+        <div class="tt-legend meta"><span><i class="chip-sw g"></i>กลุ่ม</span><span><i class="chip-sw i"></i>รายคน</span><span class="gcal-state" id="gcal-state"></span></div>
+        <div class="card tt-card"><div class="tt" id="tt"></div></div>
+        <div class="card panel">
+          <div class="panel-head"><h3>เช็กชื่อ</h3><span class="meta" id="att-label">เลือกคาบในตารางเพื่อเช็กชื่อ</span></div>
+          <div id="attendance"></div>
+        </div>
+      </section>
+
+      <!-- ============ คะแนน ============ -->
+      <section class="page" id="page-scores" hidden>
+        <div class="page-head">
+          <div><div class="eyebrow">คะแนน</div><h2>ผลสอบทั้งหมด</h2></div>
+          <button class="btn ghost" type="button" id="csv">⬇ ดาวน์โหลด CSV</button>
+        </div>
+        <div class="filters">
+          <select id="f-grade"><option value="">ทุกระดับชั้น</option></select>
+          <select id="f-set"><option value="">ทุกชุดข้อสอบ</option></select>
+          <select id="f-range"><option value="7">7 วันล่าสุด</option><option value="30" selected>30 วันล่าสุด</option><option value="0">ทั้งหมด</option></select>
+          <input id="f-q" placeholder="ค้นชื่อเล่น">
+          <label class="check-inline"><input type="checkbox" id="f-hidden"> แสดงแถวที่ซ่อน</label>
+        </div>
+        <div class="card table-card"><table class="tbl" id="score-table"></table></div>
+      </section>
+
+      <!-- ============ นักเรียน ============ -->
+      <section class="page" id="page-students" hidden>
+        <div class="page-head">
+          <div><div class="eyebrow">นักเรียน</div><h2>รายชื่อและพัฒนาการ</h2></div>
+          <button class="btn" type="button" id="add-student">+ เพิ่มนักเรียน</button>
+        </div>
+        <div class="students-grid">
+          <div class="card panel"><div class="roster" id="roster"></div></div>
+          <div class="card panel" id="student-detail"></div>
+        </div>
+      </section>
+
+      <!-- ============ คลังโจทย์ ============ -->
+      <section class="page" id="page-bank" hidden>
+        <div class="page-head">
+          <div><div class="eyebrow">คลังโจทย์</div><h2 id="bank-title">โจทย์ทั้งหมด</h2></div>
+          <button class="btn" type="button" id="add-q">+ เพิ่มโจทย์</button>
+        </div>
+        <div class="filters">
+          <select id="b-level"></select>
+          <select id="b-part"><option value="">ทุกพาร์ต</option></select>
+          <input id="b-q" placeholder="ค้นจากคำในโจทย์">
+        </div>
+        <div class="q-list" id="q-list"></div>
+      </section>
+
+      <!-- ============ ตั้งค่า ============ -->
+      <section class="page" id="page-settings" hidden>
+        <div class="page-head"><div><div class="eyebrow">ตั้งค่า</div><h2>ตั้งค่าห้องพักครู</h2></div></div>
+        <div class="card panel settings">
+          <div class="set-row"><div><b>รหัสครู</b><div class="meta">ใช้เข้าห้องพักครู เก็บไว้ใน Apps Script ไม่ได้อยู่ในโค้ดบน GitHub</div></div><button class="btn ghost" type="button" data-toast="ตัวอย่าง: จะเปิดฟอร์มเปลี่ยนรหัส">เปลี่ยนรหัส</button></div>
+          <div class="set-row"><div><b>ส่งตารางสอนเข้า Google Calendar</b><div class="meta">คาบประจำจะขึ้นในปฏิทินของครู และมือถือแจ้งเตือนก่อนคาบ 15 นาที</div></div><label class="switch"><input type="checkbox" id="gcal"><i></i></label></div>
+          <div class="set-row"><div><b>ข้อความประกาศหน้าแรกนักเรียน</b><div class="meta">เช่น "สัปดาห์นี้ทำ Cloze Test ให้เสร็จก่อนวันศุกร์"</div></div><input id="announce" placeholder="ไม่มีประกาศ" maxlength="140"></div>
+          <div class="set-row"><div><b>ขอเพิ่มเวลา (+5 นาที)</b><div class="meta">จำนวนครั้งที่นักเรียนกดได้ต่อการสอบ 1 ครั้ง</div></div><select id="extra-limit"><option>ไม่จำกัด</option><option>1 ครั้ง</option><option>2 ครั้ง</option><option>ปิด</option></select></div>
+          <div class="set-row"><div><b>สำรองข้อมูล</b><div class="meta">ดาวน์โหลดข้อมูลทั้งหมด (คะแนน นักเรียน โจทย์ ตารางสอน โน้ต)</div></div><button class="btn ghost" type="button" data-toast="ตัวอย่าง: จะดาวน์โหลดไฟล์สำรอง">ดาวน์โหลด</button></div>
+          <div class="set-row"><div><b>ออกจากระบบ</b></div><button class="btn ghost" type="button" id="logout">ออกจากระบบ</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- หน้าต่างลอย (ฟอร์มเพิ่มคาบ / โจทย์ / นักเรียน / ดูคำตอบ) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><h3 id="modal-title"></h3><button type="button" class="x" id="modal-x" aria-label="ปิด">✕</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

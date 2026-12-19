@@ -5,7 +5,7 @@
 
   // วาง URL ของ Apps Script Web App ตรงนี้ (ลงท้ายด้วย /exec)
   // ถ้าเว้นว่าง เว็บจะทำงานแบบโหมดทดลอง ไม่ส่งคะแนนจริง
-  var SCRIPT_URL = '';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyag6XmGfKVjoy9tesZcuUGTYlRDhTI-TqmkAT4GCKANrH6O5TkQzN4BOHljueqcYux/exec';
 
   var QUEUE_KEY = 'exam.pendingScores';
 

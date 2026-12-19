@@ -2,7 +2,7 @@
    เวอร์ชันจริงจะอ่าน/เขียนผ่าน Apps Script แทนฟังก์ชัน load()/save() */
 (function () {
   'use strict';
-  var KEY = 'office.demo.v1';
+  var KEY = 'office.demo.v2';
   var DAYS = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์'];
   var DAYS_S = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'];
   var MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -39,9 +39,9 @@
         var part = sets[s.grade][Math.floor(rnd() * sets[s.grade].length)];
         var sc = Math.max(6, Math.min(30, Math.round(base + k * 1.6 + (rnd() - .5) * 6)));
         var mins = 12 + Math.floor(rnd() * 25);
-        var ans = []; for (var q = 1; q <= 30; q++) ans.push(q + ':' + (q <= sc ? '✓' : '✗'));
+        var ans = []; var wr = []; for (var q = 1; q <= 30; q++) { var ok = rnd() < sc / 30; var ch = 'ABCD'[Math.floor(rnd() * 4)]; ans.push(q + ':' + ch + (ok ? ' ✓' : ' ✗')); if (!ok) wr.push('ข้อ ' + q + ' ตอบ ' + ch + ') ตัวเลือกที่เด็กเลือก → เฉลย ' + 'ABCD'[('ABCD'.indexOf(ch) + 1) % 4] + ') คำตอบที่ถูก'); }
         scores.push({ id: uid(), sentAt: new Date(now - ((n - k) * 3.2 + si * .3) * 86400000 - rnd() * 36e5).toISOString(), grade: s.grade, nick: s.nick,
-          exam: s.grade + ' ' + PART_NAMES[part], part: PART_NAMES[part], score: sc, total: 30, timeUsed: pad(mins) + ':' + pad(Math.floor(rnd() * 60)) + (rnd() > .85 ? ' (ขอเพิ่ม +5 นาที)' : ''), answers: ans.join(' | '), hidden: false });
+          exam: s.grade + ' ' + PART_NAMES[part], part: PART_NAMES[part], score: sc, total: 30, timeUsed: pad(mins) + ':' + pad(Math.floor(rnd() * 60)) + (rnd() > .85 ? ' (ขอเพิ่ม +5 นาที)' : ''), answers: ans.join(' | '), wrong: wr.join(' ; '), hidden: false });
       }
     });
     scores.push({ id: uid(), sentAt: new Date(now - 2 * 36e5).toISOString(), grade: 'ม.2', nick: 'ทดสอบ', exam: 'ม.2 Reading Comprehension', part: 'Reading Comprehension', score: 29, total: 30, timeUsed: '03:12', answers: '', hidden: false });
@@ -52,12 +52,12 @@
     return {
       students: students, scores: scores,
       classes: [
-        { id: uid(), name: 'ม.2 กลุ่ม A', type: 'group', day: 1, start: '17:00', end: '18:30', grade: 'ม.2', students: byGrade('ม.2') },
-        { id: uid(), name: 'ป.6 เตรียมสอบเข้า ม.1', type: 'group', day: 3, start: '17:00', end: '18:30', grade: 'ป.6', students: byGrade('ป.6') },
-        { id: uid(), name: 'ม.6 TGAT', type: 'group', day: 5, start: '09:00', end: '11:00', grade: 'ม.6', students: byGrade('ม.6') },
+        { id: uid(), name: 'ม.2 กลุ่ม A', topic: 'Present Perfect vs Past Simple', type: 'group', day: 1, start: '17:00', end: '18:30', grade: 'ม.2', students: byGrade('ม.2') },
+        { id: uid(), name: 'ป.6 เตรียมสอบเข้า ม.1', topic: 'Cloze Test เทคนิคเดาคำ', type: 'group', day: 3, start: '17:00', end: '18:30', grade: 'ป.6', students: byGrade('ป.6') },
+        { id: uid(), name: 'ม.6 TGAT', topic: 'Text Completion', type: 'group', day: 5, start: '09:00', end: '11:00', grade: 'ม.6', students: byGrade('ม.6') },
         { id: uid(), name: 'บีม (ม.4)', type: 'one', day: 2, start: '18:00', end: '19:00', grade: 'ม.4', students: byGrade('ม.4') },
         { id: uid(), name: 'น้ำหวาน (ม.5)', type: 'one', day: 5, start: '13:00', end: '14:30', grade: 'ม.5', students: byGrade('ม.5') },
-        { id: uid(), name: 'ฟ้า (ม.6) ติวเข้ม', type: 'one', day: dayIdx(today), start: '16:00', end: '17:00', grade: 'ม.6', students: byGrade('ม.6').slice(0, 1) }
+        { id: uid(), name: 'ฟ้า (ม.6) ติวเข้ม', topic: 'Reading: main idea', type: 'one', day: dayIdx(today), start: '16:00', end: '17:00', grade: 'ม.6', students: byGrade('ม.6').slice(0, 1) }
       ],
       attendance: {},
       todos: [
@@ -86,7 +86,7 @@
     page = p;
     Array.prototype.forEach.call(document.querySelectorAll('.page'), function (s) { s.hidden = s.id !== 'page-' + p; });
     Array.prototype.forEach.call($('side').children, function (b) { b.classList.toggle('on', b.getAttribute('data-page') === p); });
-    if (p === 'desk') fitWB();
+    if (p === 'board') fitWB();
     if (p === 'bank') loadBank();
     window.scrollTo(0, 0);
   }
@@ -113,6 +113,8 @@
       var d = el('div', 'kpi card'); d.appendChild(el('div', 'kpi-label', k[0])); d.appendChild(el('div', 'kpi-val', String(k[1]))); d.appendChild(el('div', 'meta', k[2])); box.appendChild(d);
     });
   }
+  // หัวข้อที่จะสอน: ใส่รายวันได้ ถ้าไม่ใส่ใช้หัวข้อประจำของคาบ
+  function topicOf(c, date) { var t = (db.topics || {})[c.id + '|' + date]; return t || c.topic || ''; }
   function classesOn(d) { var i = dayIdx(d); return db.classes.filter(function (c) { return c.day === i; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }); }
   function renderToday() {
     var box = $('today-classes'); box.textContent = '';
@@ -124,6 +126,8 @@
     var r = el('div', 'class-row ' + (c.type === 'group' ? 'g' : 'i'));
     r.appendChild(el('div', 'class-time', c.start + '–' + c.end));
     var mid = el('div', 'class-mid'); mid.appendChild(el('b', null, c.name));
+    var tp = topicOf(c, ymd(new Date()));
+    if (tp) mid.appendChild(el('div', 'class-topic', '📖 ' + tp));
     mid.appendChild(el('div', 'meta', (c.type === 'group' ? 'กลุ่ม · ' : 'รายคน · ') + c.students.length + ' คน'));
     r.appendChild(mid);
     if (withAtt) { var b = el('button', 'btn ghost sm', 'เช็กชื่อ'); b.type = 'button'; b.addEventListener('click', function () { go('timetable'); openAttendance(c); }); r.appendChild(b); }
@@ -180,7 +184,7 @@
     day.appendChild(el('div', 'cal-day-h', thDate(sd)));
     var cs = classesOn(sd), ts = db.todos.filter(function (t) { return t.due === calSel; });
     if (!cs.length && !ts.length) day.appendChild(el('div', 'meta', 'ไม่มีคาบหรืองานในวันนี้'));
-    cs.forEach(function (c) { day.appendChild(el('div', 'cal-item c', c.start + ' ' + c.name)); });
+    cs.forEach(function (c) { var tp = topicOf(c, calSel); day.appendChild(el('div', 'cal-item c', c.start + ' ' + c.name + (tp ? ' · ' + tp : ''))); });
     ts.forEach(function (t) { day.appendChild(el('div', 'cal-item t' + (t.done ? ' done' : ''), '☐ ' + t.text)); });
   }
 
@@ -368,6 +372,8 @@
         var b = el('button', 'tt-class ' + (c.type === 'group' ? 'g' : 'i')); b.type = 'button';
         b.style.top = 'calc(' + top + ' * var(--hr))'; b.style.height = 'calc(' + len + ' * var(--hr) - 4px)';
         b.appendChild(el('b', null, c.name)); b.appendChild(el('span', null, c.start + '–' + c.end));
+        var tp = topicOf(c, nextDateOf(c)); if (tp) b.appendChild(el('em', 'tt-topic', tp));
+        b.title = c.name + (tp ? ' · หัวข้อ: ' + tp : '') + ' (กดเพื่อใส่หัวข้อ/เช็กชื่อ, ดับเบิลคลิกเพื่อแก้คาบ)';
         b.addEventListener('click', function () { openAttendance(c); });
         b.addEventListener('dblclick', function () { classForm(c); });
         col.appendChild(b);
@@ -383,6 +389,17 @@
     $('att-label').textContent = c.name + ' · ' + thDate(new Date(date + 'T00:00')) + ' ' + c.start + '–' + c.end;
     var box = $('attendance'); box.textContent = '';
     var att = db.attendance[key] || (db.attendance[key] = {});
+    db.topics = db.topics || {};
+    var tbox = el('div', 'topic-box');
+    tbox.appendChild(el('label', null, 'หัวข้อที่จะสอนคาบนี้'));
+    var ti = el('input'); ti.maxLength = 120; ti.value = db.topics[key] || ''; ti.placeholder = c.topic ? 'หัวข้อประจำ: ' + c.topic : 'เช่น Present Perfect, Reading บทที่ 3';
+    ti.addEventListener('change', function () { var v = ti.value.trim(); if (v) db.topics[key] = v; else delete db.topics[key]; save(); renderTT(); renderDesk(); toast('บันทึกหัวข้อแล้ว'); });
+    tbox.appendChild(ti);
+    var nt = el('textarea'); nt.rows = 2; nt.maxLength = 500; nt.placeholder = 'บันทึกหลังสอน เช่น สอนถึงไหน การบ้านที่สั่ง'; nt.value = (db.lessonNotes || {})[key] || '';
+    nt.addEventListener('change', function () { db.lessonNotes = db.lessonNotes || {}; db.lessonNotes[key] = nt.value.trim(); save(); toast('บันทึกแล้ว'); });
+    tbox.appendChild(el('label', null, 'บันทึกการสอน')); tbox.appendChild(nt);
+    box.appendChild(tbox);
+    box.appendChild(el('div', 'att-h', 'เช็กชื่อ'));
     var list = el('div', 'att-list');
     c.students.forEach(function (sid) {
       var s = db.students.filter(function (x) { return x.id === sid; })[0]; if (!s) return;
@@ -408,11 +425,12 @@
     f.innerHTML = '<label>ชื่อคาบ</label><input name="name" required maxlength="60" placeholder="เช่น ม.2 กลุ่ม A">' +
       '<label>รูปแบบ</label><div class="seg wide" id="type-seg"><button type="button" data-v="group">กลุ่ม</button><button type="button" data-v="one">รายคน</button></div>' +
       '<div class="row3"><div><label>วัน</label><select name="day"></select></div><div><label>เริ่ม</label><input name="start" type="time" required></div><div><label>จบ</label><input name="end" type="time" required></div></div>' +
+      '<label>หัวข้อประจำ / บทเรียนที่กำลังสอน</label><input name="topic" maxlength="120" placeholder="เช่น Tenses ทบทวน (เปลี่ยนรายคาบได้ตอนเช็กชื่อ)">' +
       '<label>นักเรียนในคาบ</label><div class="pick" id="pick"></div>' +
       '<label class="check-inline"><input type="checkbox" name="repeat" checked disabled> ทำซ้ำทุกสัปดาห์</label>' +
       '<div class="mactions"></div>';
     var days = f.querySelector('[name=day]'); DAYS.forEach(function (d, i) { days.appendChild(new Option(d, i)); });
-    f.name.value = c.name; days.value = c.day; f.start.value = c.start; f.end.value = c.end;
+    f.name.value = c.name; f.topic.value = c.topic || ''; days.value = c.day; f.start.value = c.start; f.end.value = c.end;
     var type = c.type, seg = f.querySelector('#type-seg');
     function paintSeg() { Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.dataset.v === type); }); }
     seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { type = b.dataset.v; paintSeg(); } }); paintSeg();
@@ -428,7 +446,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (mins(f.end.value) <= mins(f.start.value)) { toast('เวลาจบต้องหลังเวลาเริ่ม'); return; }
-      c.name = f.name.value.trim(); c.type = type; c.day = +days.value; c.start = f.start.value; c.end = f.end.value; c.students = chosen;
+      c.name = f.name.value.trim(); c.topic = f.topic.value.trim(); c.type = type; c.day = +days.value; c.start = f.start.value; c.end = f.end.value; c.students = chosen;
       if (isNew) db.classes.push(c);
       save(); closeModal(); renderTT(); renderDesk();
       toast(db.gcal ? 'บันทึกแล้ว · ส่งเข้า Google Calendar ด้วย' : 'บันทึกคาบแล้ว');
@@ -495,10 +513,16 @@
     var box = el('div');
     box.appendChild(el('p', 'meta', s.exam + ' · ' + s.nick + ' · ' + shortDate(s.sentAt)));
     var g = el('div', 'ans-grid');
-    (s.answers ? s.answers.split(' | ') : []).forEach(function (a) { var ok = /✓$/.test(a); g.appendChild(el('span', ok ? 'ok' : 'bad', a.split(':')[0])); });
+    (s.answers ? s.answers.split(' | ') : []).forEach(function (a) { var ok = /✓$/.test(a); var sp = el('span', ok ? 'ok' : 'bad', a.split(':')[0]); sp.title = a; g.appendChild(sp); });
     if (!s.answers) g.appendChild(el('p', 'meta', 'ไม่มีข้อมูลคำตอบรายข้อ'));
     box.appendChild(g);
-    box.appendChild(el('p', 'meta', 'เขียว = ถูก · แดง = ผิด (เวอร์ชันจริงจะแสดงคำตอบที่นักเรียนเลือกด้วย)'));
+    box.appendChild(el('p', 'meta', 'เขียว = ถูก · แดง = ผิด (ชี้ที่ข้อเพื่อดูตัวเลือกที่ตอบ)'));
+    if (s.wrong) {
+      box.appendChild(el('div', 'chart-title', 'ข้อที่ผิด: เด็กตอบอะไร และเฉลยคืออะไร'));
+      var ul = el('ul', 'wrong-list');
+      s.wrong.split(' ; ').forEach(function (w) { ul.appendChild(el('li', null, w)); });
+      box.appendChild(ul);
+    }
     openModal('คำตอบรายข้อ', box);
   }
   function renameScore(s) {

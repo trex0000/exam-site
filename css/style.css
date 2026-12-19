@@ -601,19 +601,19 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 [data-mode="dark"] body { background: radial-gradient(1200px 500px at 85% -10%, #17243a 0%, transparent 60%), var(--paper); }
 [data-mode="dark"] .q-en, [data-mode="dark"] .exam-card .num-big, [data-mode="dark"] .exam-card .go,
 [data-mode="dark"] .passage .p-title, [data-mode="dark"] .review-passage, [data-mode="dark"] .btn.ghost,
-[data-mode="dark"] .qnav button.a { color: #c9d8ec; }
+[data-mode="dark"] .qnav button.a { color: var(--dk-text, #c9d8ec); }
 [data-mode="dark"] u.ul { border-bottom-color: var(--accent); }
 [data-mode="dark"] .exam-card::before { background: radial-gradient(circle at 85% 120%, rgba(255,255,255,.06) 0 38px, transparent 39px), var(--c); }
 [data-mode="dark"] .q .num, [data-mode="dark"] .qnav button.c, [data-mode="dark"] .tabs button.on,
-[data-mode="dark"] .level-tabs button.on, [data-mode="dark"] .tool.on, [data-mode="dark"] .timer { background: #2a4a73; border-color: #2a4a73; }
-[data-mode="dark"] .choice.sel { border-color: #5d7fa8; }
-[data-mode="dark"] .choice.sel .k { background: #2a4a73; border-color: #2a4a73; }
+[data-mode="dark"] .level-tabs button.on, [data-mode="dark"] .tool.on, [data-mode="dark"] .timer { background: var(--dk-fill, #2a4a73); border-color: var(--dk-fill, #2a4a73); }
+[data-mode="dark"] .choice.sel { border-color: var(--dk-line, #5d7fa8); }
+[data-mode="dark"] .choice.sel .k { background: var(--dk-fill, #2a4a73); border-color: var(--dk-fill, #2a4a73); }
 [data-mode="dark"] .doodles span { opacity: .18; }
 [data-mode="dark"] input::placeholder { color: #6d7783; }
 [data-mode="dark"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23a2abb6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 [data-mode="dark"] .hero::after { opacity: .12; }
 @media (hover: hover) and (pointer: fine) {
-  [data-mode="dark"] .tabs button:hover:not(.on), [data-mode="dark"] .level-tabs button:hover:not(.on) { color: #c9d8ec; border-color: #5d7fa8; }
+  [data-mode="dark"] .tabs button:hover:not(.on), [data-mode="dark"] .level-tabs button:hover:not(.on) { color: var(--dk-text, #c9d8ec); border-color: var(--dk-line, #5d7fa8); }
 }
 @media (prefers-reduced-motion: reduce) { .hero.swap blockquote, .hero.swap .q-th, .hero.swap .q-by { filter: none; } }
 
@@ -629,7 +629,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 .swatch { background: var(--sw); }
 .swatch:active, .size-btn:active { transform: scale(.92); }
 .swatch.on, .size-btn.on { border-color: var(--surface); box-shadow: 0 0 0 2px var(--deep); }
-[data-mode="dark"] .swatch.on, [data-mode="dark"] .size-btn.on { box-shadow: 0 0 0 2px #c9d8ec; }
+[data-mode="dark"] .swatch.on, [data-mode="dark"] .size-btn.on { box-shadow: 0 0 0 2px var(--dk-text, #c9d8ec); }
 .size-dot { display: block; border-radius: 50%; }
 .size-bar { display: block; width: 18px; align-self: end; margin-bottom: 7px; border-radius: 2px; max-height: 16px; }
 
@@ -648,3 +648,51 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   .swatch, .size-btn { width: 28px; height: 28px; }
   .opt-label { margin-left: 2px; }
 }
+
+/* =====================================================================
+   ธีม "Cozy Earth" — โทนดิน อบอุ่น ชิลๆ (ใช้กับห้องพักครู: <html data-theme="earth">)
+   ===================================================================== */
+[data-theme="earth"] {
+  --deep: #6b4f3a;        /* น้ำตาลโกโก้ */
+  --deep-2: #523b2b;
+  --accent: #c8875a;      /* ดินเผา */
+  --accent-ink: #9a5a32;
+  --accent-soft: #f4e3d3;
+  --tint: #eef0e4;        /* เขียวเสจอ่อน */
+  --tint-2: #d9dfc6;
+  --paper: #f4eee4;       /* กระดาษลินิน */
+  --surface: #fbf8f2;
+  --card: #fffdf9; --card-hover: #fbf5ec; --card-bad: #fdf5f0;
+  --ink: #3d342c; --ink-soft: #7a6d60;
+  --line: #e6dccd; --line-strong: #d3c5b0;
+  --ok: #5f7f45; --ok-soft: #e7eedc; --ok-line: #c3d3ad;
+  --bad: #b3593f; --bad-soft: #f6e1d8;
+  --warn: #a8701a; --warn-soft: #f8ecd2;
+  --c1: #e9e1d2; --c2: #f1dfcc; --c3: #e1e6d3; --c4: #eadfd9;
+  --sage: #8f9d72;
+  --shadow: 0 1px 2px rgba(70, 50, 30, .06), 0 8px 24px rgba(70, 50, 30, .08);
+  --shadow-hover: 0 2px 6px rgba(70, 50, 30, .08), 0 16px 36px rgba(70, 50, 30, .12);
+}
+[data-theme="earth"] body {
+  background:
+    radial-gradient(1100px 480px at 90% -10%, #efe3cf 0%, transparent 60%),
+    radial-gradient(900px 420px at -10% 40%, #e6ead8 0%, transparent 55%),
+    var(--paper);
+}
+[data-theme="earth"] header.site {
+  background:
+    radial-gradient(600px 160px at 85% 0%, rgba(200, 135, 90, .28), transparent 70%),
+    linear-gradient(120deg, #6b4f3a 0%, #4f3a2b 100%);
+  border-bottom-color: var(--accent);
+}
+[data-theme="earth"] .logo { box-shadow: inset 0 0 0 4px var(--deep), inset 0 0 0 5px rgba(200, 135, 90, .45); }
+[data-theme="earth"][data-mode="dark"] {
+  --paper: #1b1714; --surface: #24201b; --card: #29241f; --card-hover: #2f2923; --card-bad: #2e2320;
+  --ink: #ece4d8; --ink-soft: #b2a594; --line: #3a332b; --line-strong: #4b4238;
+  --tint: #2d3125; --tint-2: #3d4431; --accent-soft: #3d2e22; --accent-ink: #e2a77c;
+  --ok: #a8c48a; --ok-soft: #26301e; --ok-line: #43573a; --bad: #e79a80; --bad-soft: #3a2620;
+  --c1: #332c24; --c2: #3a2e24; --c3: #2c3125; --c4: #352a28;
+  --dk-fill: #6b4f3a; --dk-text: #ead9c4; --dk-line: #a07c5f; --dk-chart: #d9a27a;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28); --shadow-hover: 0 2px 6px rgba(0,0,0,.35), 0 16px 36px rgba(0,0,0,.4);
+}
+[data-theme="earth"][data-mode="dark"] body { background: radial-gradient(1100px 480px at 90% -10%, #2a221b 0%, transparent 60%), var(--paper); }

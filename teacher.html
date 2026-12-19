@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="navy">
+<html lang="th" data-theme="earth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,6 +43,7 @@
       <button type="button" data-page="scores"><span>📊</span>คะแนน</button>
       <button type="button" data-page="students"><span>👥</span>นักเรียน</button>
       <button type="button" data-page="bank"><span>📚</span>คลังโจทย์</button>
+      <button type="button" data-page="board"><span>🖍️</span>ไวต์บอร์ด</button>
       <button type="button" data-page="settings"><span>⚙️</span>ตั้งค่า</button>
     </nav>
 
@@ -99,14 +100,6 @@
           <div class="board" id="board"><p class="board-empty meta">กดสีด้านบนเพื่อแปะโน้ตใหม่ ลากหัวโน้ตเพื่อย้ายตำแหน่ง</p></div>
         </div>
 
-        <div class="card panel wb-card">
-          <div class="panel-head">
-            <h3>ไวต์บอร์ด</h3>
-            <div class="wb-pages" id="wb-pages"></div>
-          </div>
-          <div class="wb-tools" id="wb-tools"></div>
-          <div class="wb-wrap"><canvas id="wb"></canvas><div class="wb-text-layer" id="wb-text"></div></div>
-        </div>
       </section>
 
       <!-- ============ ตารางสอน ============ -->
@@ -118,7 +111,7 @@
         <div class="tt-legend meta"><span><i class="chip-sw g"></i>กลุ่ม</span><span><i class="chip-sw i"></i>รายคน</span><span class="gcal-state" id="gcal-state"></span></div>
         <div class="card tt-card"><div class="tt" id="tt"></div></div>
         <div class="card panel">
-          <div class="panel-head"><h3>เช็กชื่อ</h3><span class="meta" id="att-label">เลือกคาบในตารางเพื่อเช็กชื่อ</span></div>
+          <div class="panel-head"><h3>คาบที่เลือก: หัวข้อและเช็กชื่อ</h3><span class="meta" id="att-label">กดคาบในตารางเพื่อใส่หัวข้อที่จะสอนและเช็กชื่อ</span></div>
           <div id="attendance"></div>
         </div>
       </section>
@@ -163,6 +156,19 @@
           <input id="b-q" placeholder="ค้นจากคำในโจทย์">
         </div>
         <div class="q-list" id="q-list"></div>
+      </section>
+
+      <!-- ============ ไวต์บอร์ด ============ -->
+      <section class="page" id="page-board" hidden>
+        <div class="page-head"><div><div class="eyebrow">ไวต์บอร์ด</div><h2>กระดานร่างไอเดีย</h2></div></div>
+        <div class="card panel wb-card">
+          <div class="panel-head">
+            <h3>กระดาน</h3>
+            <div class="wb-pages" id="wb-pages"></div>
+          </div>
+          <div class="wb-tools" id="wb-tools"></div>
+          <div class="wb-wrap"><canvas id="wb"></canvas><div class="wb-text-layer" id="wb-text"></div></div>
+        </div>
       </section>
 
       <!-- ============ ตั้งค่า ============ -->

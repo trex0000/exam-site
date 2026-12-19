@@ -121,6 +121,8 @@
 
   /* ---------------- หน้าข้อสอบ ---------------- */
   var exam, flat = [], answers = [], cur = 0, startAt = 0, timerId = null, student = null, lastPayload = null, shownPassage = null;
+  // เครื่องมือระหว่างทำข้อสอบ: ไฮไลต์ ปากกา ตัดตัวเลือก ปักธง
+  var tool = null, flags = [], outs = [], passageNodes = {}, qNodes = [], penNodes = [], docBound = false;
 
   function fail(msg) { $('error-text').textContent = msg; show('screen-error'); }
 
@@ -206,6 +208,7 @@
       p.questions.forEach(function (q) { flat.push({ part: pi, q: q }); });
     });
     answers = flat.map(function () { return null; });
+    flags = []; outs = []; qNodes = []; penNodes = []; passageNodes = {}; tool = null; shownPassage = null;
     cur = -1;
     $('exam-title').textContent = exam.title;
     $('exam-who').textContent = student.grade + ' · ' + student.nick;
@@ -229,6 +232,7 @@
     $('prev').addEventListener('click', function () { go(cur - 1); });
     $('next').addEventListener('click', function () { go(cur + 1); });
     $('submit').addEventListener('click', submit);
+    setupTools();
     window.addEventListener('beforeunload', guardLeave);
 
     startAt = Date.now();
@@ -269,20 +273,173 @@
     if (!p) { shownPassage = null; return; }
     var isNew = shownPassage !== p.id;
     shownPassage = p.id;
-    box.textContent = '';
-    if (p.title) box.appendChild(el('div', 'p-title', p.title));
-    var body = el('div', 'p-text');
-    richText(body, p.text, activeBlank);
-    box.appendChild(body);
+    // สร้างบทความครั้งเดียวแล้วเก็บไว้ ไฮไลต์และลายปากกาจึงยังอยู่เมื่อกลับมาข้อเดิม
+    var inner = passageNodes[p.id];
+    if (!inner) {
+      inner = passageNodes[p.id] = el('div', 'p-inner mark-zone');
+      if (p.title) inner.appendChild(el('div', 'p-title', p.title));
+      var t = el('div', 'p-text');
+      richText(t, p.text);
+      inner.appendChild(t);
+      inner.appendChild(makePen());
+    }
+    if (box.firstChild !== inner) { box.textContent = ''; box.appendChild(inner); }
+    Array.prototype.forEach.call(inner.querySelectorAll('.blank'), function (b) {
+      b.classList.toggle('on', b.textContent === '(' + activeBlank + ')');
+    });
     if (isNew) {
       box.scrollTop = 0;
       box.classList.remove('anim-fade'); void box.offsetWidth; box.classList.add('anim-fade');
     }
-    var on = body.querySelector('.blank.on');
+    fitPen(inner.querySelector('canvas.pen'));
+    var on = inner.querySelector('.blank.on');
     if (on && window.innerWidth > 900) {
       var top = on.offsetTop - box.clientHeight / 3;
       if (on.offsetTop < box.scrollTop || on.offsetTop > box.scrollTop + box.clientHeight - 30) box.scrollTop = top;
     }
+  }
+
+  /* ---------- ปากกา: canvas ซ้อนบนเนื้อหา เลื่อนไปพร้อมกับข้อความ ---------- */
+  function makePen() {
+    var c = el('canvas', 'pen'), drawing = false, lastX = 0, lastY = 0;
+    c.setAttribute('aria-hidden', 'true');
+    function pos(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    c.addEventListener('pointerdown', function (e) {
+      if (tool !== 'pen') return;
+      e.preventDefault();
+      fitPen(c);
+      drawing = true; c.setPointerCapture(e.pointerId);
+      var p = pos(e); lastX = p[0]; lastY = p[1];
+      var g = c.getContext('2d'); g.beginPath(); g.arc(lastX, lastY, 1.2, 0, 7); g.fillStyle = penColor(); g.fill();
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!drawing) return;
+      var p = pos(e), g = c.getContext('2d');
+      g.strokeStyle = penColor(); g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(lastX, lastY); g.lineTo(p[0], p[1]); g.stroke();
+      lastX = p[0]; lastY = p[1]; c.dataset.ink = '1';
+    });
+    function end() { drawing = false; }
+    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    return c;
+  }
+  function penColor() { return getComputedStyle(document.documentElement).getPropertyValue('--pen').trim() || '#c4463a'; }
+  // ปรับขนาด canvas ให้เท่าเนื้อหา โดยไม่ลบลายเส้นเดิม
+  function fitPen(c) {
+    if (!c || !c.parentNode) return;
+    var dpr = window.devicePixelRatio || 1, w = c.parentNode.offsetWidth, h = c.parentNode.offsetHeight;
+    if (!w || !h || (c._w === w && c._h === h)) return;
+    var old = null;
+    if (c.width && c.dataset.ink) { old = document.createElement('canvas'); old.width = c.width; old.height = c.height; old.getContext('2d').drawImage(c, 0, 0); }
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c._w = w; c._h = h;
+    c.style.width = w + 'px'; c.style.height = h + 'px';
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (old) g.drawImage(old, 0, 0, old.width / dpr, old.height / dpr);
+  }
+  function clearPen(c) { if (c) { c.getContext('2d').clearRect(0, 0, c.width, c.height); delete c.dataset.ink; } }
+
+  /* ---------- ไฮไลต์: ห่อข้อความที่เลือกด้วย <mark> ---------- */
+  function zoneOf(node) {
+    while (node && node !== document.body) {
+      if (node.classList && node.classList.contains('mark-zone')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function highlightSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return false;
+    var range = sel.getRangeAt(0), zone = zoneOf(range.commonAncestorContainer);
+    if (!zone) return false;
+    var walker = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walker.nextNode())) if (range.intersectsNode(n) && n.nodeValue.trim()) nodes.push(n);
+    nodes.forEach(function (t) {
+      if (t.parentNode.closest && t.parentNode.closest('mark.hl')) return;
+      var start = t === range.startContainer ? range.startOffset : 0;
+      var end = t === range.endContainer ? range.endOffset : t.nodeValue.length;
+      if (end <= start) return;
+      if (end < t.nodeValue.length) t.splitText(end);
+      if (start > 0) t = t.splitText(start);
+      var m = document.createElement('mark'); m.className = 'hl';
+      t.parentNode.insertBefore(m, t); m.appendChild(t);
+    });
+    sel.removeAllRanges();
+    return nodes.length > 0;
+  }
+  function unmark(m) {
+    var parent = m.parentNode;
+    while (m.firstChild) parent.insertBefore(m.firstChild, m);
+    parent.removeChild(m); parent.normalize();
+  }
+
+  function setTool(t) {
+    tool = tool === t ? null : t;
+    ['hl', 'pen'].forEach(function (k) {
+      var b = $('t-' + k), on = tool === k;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    });
+    $('q-card').setAttribute('data-tool', tool || '');
+    if (tool === 'pen') Array.prototype.forEach.call(document.querySelectorAll('#q-card canvas.pen'), fitPen);
+    $('t-hint').textContent = tool === 'hl' ? 'ลากคลุมข้อความเพื่อไฮไลต์ · กดที่ไฮไลต์เพื่อลบ'
+      : tool === 'pen' ? 'ขีดเขียนบนบทความหรือโจทย์ได้เลย · กดปากกาอีกครั้งเพื่อกลับไปเลือกคำตอบ'
+      : 'ปุ่มลัด: 1–4 เลือกคำตอบ · ← → เปลี่ยนข้อ';
+  }
+
+  function setupTools() {
+    var bar = $('toolbar');
+    // กันปุ่มแย่งโฟกัส จะได้ไม่ทำให้ข้อความที่ลากเลือกไว้หายก่อนไฮไลต์
+    bar.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
+    $('t-hl').addEventListener('click', function () {
+      if (highlightSelection()) { if (tool !== 'hl') setTool('hl'); return; }
+      setTool('hl');
+    });
+    $('t-pen').addEventListener('click', function () { setTool('pen'); });
+    $('t-clear').addEventListener('click', function () {
+      var card = $('q-card');
+      Array.prototype.forEach.call(card.querySelectorAll('mark.hl'), unmark);
+      Array.prototype.forEach.call(card.querySelectorAll('canvas.pen'), clearPen);
+    });
+    $('t-flag').addEventListener('click', function () { flags[cur] = !flags[cur]; refresh(); });
+    var card = $('q-card');
+    function afterSelect() { if (tool === 'hl') setTimeout(highlightSelection, 0); }
+    card.addEventListener('mouseup', afterSelect);
+    card.addEventListener('touchend', afterSelect);
+    card.addEventListener('click', function (e) {
+      var m = e.target.closest && e.target.closest('mark.hl');
+      if (m && tool === 'hl' && window.getSelection().isCollapsed) unmark(m);
+    });
+    if (docBound) return; // ผูกกับ document ครั้งเดียวพอ
+    docBound = true;
+    window.addEventListener('resize', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('#q-card canvas.pen'), fitPen);
+    });
+    document.addEventListener('keydown', onKey);
+    var selTimer = null;
+    document.addEventListener('selectionchange', function () {
+      // มือถือ: ลากเลือกด้วยนิ้วแล้วปล่อย จะไฮไลต์ให้หลังหยุดลากครู่หนึ่ง
+      if (tool !== 'hl' || !('ontouchstart' in window)) return;
+      clearTimeout(selTimer); selTimer = setTimeout(highlightSelection, 700);
+    });
+  }
+
+  function onKey(e) {
+    if ($('screen-exam').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    var q = flat[cur] && flat[cur].q, k = e.key;
+    if (k === 'ArrowRight') { go(cur + 1); e.preventDefault(); return; }
+    if (k === 'ArrowLeft') { go(cur - 1); e.preventDefault(); return; }
+    if (k === 'f' || k === 'F') { flags[cur] = !flags[cur]; refresh(); return; }
+    if (!q || q.type === 'fill') return;
+    var idx = '1234'.indexOf(k);
+    if (idx < 0 && q.part !== 'paragraph-organization') idx = 'abcd'.indexOf(k.toLowerCase());
+    if (idx >= 0 && idx < q.choices.length) { pick(idx); e.preventDefault(); }
+  }
+
+  function pick(ci) {
+    answers[cur] = ci;
+    Array.prototype.forEach.call($('answer-area').children, function (x, xi) { x.classList.toggle('sel', xi === ci); });
+    refresh();
   }
 
   function go(i) {
@@ -303,13 +460,16 @@
     var qn = $('question');
     qn.textContent = '';
     qn.appendChild(el('span', 'num', String(i + 1)));
-    var qt = el('span', 'q-text');
-    var instr = /^(Which underlined part is incorrect\?)\s*/i.exec(q.q || '');
-    if (blankNo) qt.textContent = 'เลือกคำที่เหมาะสมสำหรับช่องที่ (' + blankNo + ')';
-    else if (instr) {
-      qt.appendChild(el('span', 'q-instr', 'ส่วนที่ขีดเส้นใต้ส่วนใดผิด'));
-      richText(qt, q.q.slice(instr[0].length));
-    } else richText(qt, q.q);
+    var qt = qNodes[i];
+    if (!qt) {
+      qt = qNodes[i] = el('span', 'q-text mark-zone');
+      var instr = /^(Which underlined part is incorrect\?)\s*/i.exec(q.q || '');
+      if (blankNo) qt.textContent = 'เลือกคำที่เหมาะสมสำหรับช่องที่ (' + blankNo + ')';
+      else if (instr) {
+        qt.appendChild(el('span', 'q-instr', 'ส่วนที่ขีดเส้นใต้ส่วนใดผิด'));
+        richText(qt, q.q.slice(instr[0].length));
+      } else richText(qt, q.q);
+    }
     qn.appendChild(qt);
     var letterChoices = q.part === 'paragraph-organization';
 
@@ -332,14 +492,25 @@
         // เรียงย่อหน้า: ตัวเลือกเป็นตัวอักษรประโยคอยู่แล้ว จึงใช้เลข 1–4 แทน A–D กันสับสน
         b.appendChild(el('span', 'k', letterChoices ? String(ci + 1) : String.fromCharCode(65 + ci)));
         b.appendChild(el('span', 'c-text', letterChoices ? 'ประโยค ' + c : c));
-        b.addEventListener('click', function () {
-          answers[i] = ci;
-          Array.prototype.forEach.call(area.children, function (x, xi) { x.classList.toggle('sel', xi === ci); });
-          refresh();
+        // ตัดตัวเลือกที่มั่นใจว่าผิดออก (ขีดฆ่า) — ช่วยคิดแบบตัดช้อยส์
+        var x = el('span', 'strike', '✕');
+        x.title = 'ตัดตัวเลือกนี้ออก'; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'ตัดตัวเลือกนี้ออก');
+        if (outs[i] && outs[i][ci]) b.classList.add('out');
+        x.addEventListener('click', function (e) {
+          e.stopPropagation();
+          outs[i] = outs[i] || {};
+          outs[i][ci] = !outs[i][ci];
+          b.classList.toggle('out', outs[i][ci]);
         });
+        b.appendChild(x);
+        b.addEventListener('click', function () { pick(ci); });
         area.appendChild(b);
       });
     }
+    var body2 = $('q-body'), oldPen = body2.querySelector(':scope > canvas.pen');
+    var pen = penNodes[i] || (penNodes[i] = makePen());
+    if (oldPen !== pen) { if (oldPen) body2.removeChild(oldPen); body2.appendChild(pen); }
+    pen._w = 0; fitPen(pen);
     $('prev').disabled = i === 0;
     $('next').disabled = i === flat.length - 1;
     refresh();
@@ -351,8 +522,11 @@
     $('bar').parentNode.style.setProperty('--p', done / flat.length);
     $('answered').textContent = 'ตอบแล้ว ' + done + ' / ' + flat.length + ' ข้อ';
     Array.prototype.forEach.call($('qnav').children, function (b, i) {
-      b.className = (answers[i] != null ? 'a' : '') + (i === cur ? ' c' : '');
+      b.className = (answers[i] != null ? 'a' : '') + (i === cur ? ' c' : '') + (flags[i] ? ' f' : '');
     });
+    var fb = $('t-flag');
+    fb.classList.toggle('on', !!flags[cur]); fb.setAttribute('aria-pressed', !!flags[cur]);
+    fb.textContent = flags[cur] ? '⚑ ปักธงแล้ว' : '⚑ ปักธง';
     Array.prototype.forEach.call($('tabs').children, function (b, pi) {
       var all = true;
       flat.forEach(function (f, i) { if (f.part === pi && answers[i] == null) all = false; });
@@ -378,7 +552,10 @@
 
   function submit() {
     var blank = answers.filter(function (a) { return a == null; }).length;
-    if (blank && !confirm('ยังไม่ได้ตอบ ' + blank + ' ข้อ ต้องการส่งเลยไหม?')) return;
+    var flagged = flags.filter(Boolean).length, warn = [];
+    if (blank) warn.push('ยังไม่ได้ตอบ ' + blank + ' ข้อ');
+    if (flagged) warn.push('ปักธงไว้ ' + flagged + ' ข้อ');
+    if (warn.length && !confirm(warn.join(' และ ') + ' ต้องการส่งเลยไหม?')) return;
     clearInterval(timerId);
     window.removeEventListener('beforeunload', guardLeave);
     var secs = elapsed();

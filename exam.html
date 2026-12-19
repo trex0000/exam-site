@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%231f3a5c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Times New Roman%27 font-style=%27italic%27 font-weight=%27700%27 font-size=%2736%27 fill=%27%23c9a24b%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E">
 </head>
 <body data-page="exam">
   <div class="doodles" aria-hidden="true">
@@ -50,15 +51,18 @@
         <div class="progress"><i id="bar"></i></div>
         <div class="meta" style="margin-top:6px" id="answered"></div>
       </div>
-      <div class="card q-card rise" style="--d:60ms">
-        <div id="q-body">
-          <span class="part-chip" id="part-name"></span>
-          <div class="q" id="question"></div>
-          <div id="answer-area"></div>
-        </div>
-        <div class="nav">
-          <button class="btn ghost" id="prev" type="button">← ข้อก่อน</button>
-          <button class="btn" id="next" type="button">ข้อถัดไป →</button>
+      <div class="card q-card rise" style="--d:60ms" id="q-card">
+        <div class="passage" id="passage" hidden></div>
+        <div class="q-side">
+          <div id="q-body">
+            <span class="part-chip" id="part-name"></span>
+            <div class="q" id="question"></div>
+            <div id="answer-area"></div>
+          </div>
+          <div class="nav">
+            <button class="btn ghost" id="prev" type="button">← ข้อก่อน</button>
+            <button class="btn" id="next" type="button">ข้อถัดไป →</button>
+          </div>
         </div>
       </div>
       <div class="card rise-sm" style="--d:100ms">

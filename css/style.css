@@ -446,3 +446,45 @@ input:focus, select:focus { outline: none; border-color: var(--deep); box-shadow
   [data-theme="ocean"] .hero::after { animation: none; }
   [data-theme="ocean"] .progress::after { transition: none; }
 }
+
+/* =====================================================================
+   คลังโจทย์: แท็บระดับชั้น, บทความ, ช่องว่าง, ส่วนขีดเส้นใต้
+   ===================================================================== */
+.level-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 4px; }
+.level-tabs button {
+  min-width: 76px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface);
+  font-size: 19px; font-weight: 700; color: var(--ink-soft); cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+}
+.level-tabs button:active { transform: scale(.96); }
+.level-tabs button.on { background: var(--deep); border-color: var(--deep); color: #fff; box-shadow: inset 0 -3px 0 var(--accent); }
+@media (hover: hover) and (pointer: fine) { .level-tabs button:hover:not(.on) { border-color: var(--deep); color: var(--deep); } }
+.level-note { margin: 10px 6px 18px; font-style: italic; min-height: 1.6em; }
+#exam-list .loading { grid-column: 1 / -1; }
+.exam-card .tag.alt { margin-bottom: 2px; }
+
+/* บทความในหน้าทำข้อสอบ */
+.passage {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;
+  max-height: 46vh; overflow: auto; line-height: 1.75; font-size: 18px; white-space: pre-line;
+  scrollbar-width: thin;
+}
+.passage .p-title { font-weight: 700; font-size: 20px; margin-bottom: 6px; white-space: normal; color: var(--deep); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.passage.anim-fade { animation: fade 250ms ease both; }
+.blank { display: inline-block; min-width: 54px; padding: 0 8px; margin: 0 2px; border-bottom: 2px solid var(--line-strong); text-align: center; font-weight: 700; color: var(--ink-soft); border-radius: 4px 4px 0 0; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.blank.on { background: var(--accent-soft); border-bottom-color: var(--accent); color: var(--accent-ink); }
+u.ul { text-decoration: none; border-bottom: 2px solid var(--deep); padding: 0 1px; font-weight: 700; }
+.q-text { white-space: pre-line; }
+.q { display: flex; align-items: flex-start; gap: 0; }
+.q .num { flex: none; }
+
+@media (min-width: 960px) {
+  main:has(.q-card.has-passage) { max-width: 1180px; }
+  .q-card.has-passage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+  .q-card.has-passage .passage { margin: 0; max-height: 70vh; position: sticky; top: 16px; }
+}
+
+.review-passage { margin: 18px 0 8px; font-weight: 700; color: var(--deep); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.review-passage:first-of-type { margin-top: 4px; }
+#res-parts { font-size: 16px; line-height: 1.4; }
+.q-instr { display: block; font-size: 16px; color: var(--ink-soft); font-style: italic; margin-bottom: 4px; }

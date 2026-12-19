@@ -5,13 +5,13 @@
 ## โครงสร้างไฟล์
 
 ```
-index.html            หน้าแรก: รายการชุดข้อสอบ
-exam.html             หน้าทำข้อสอบ (exam.html?id=ชื่อไฟล์)
-css/style.css
-js/app.js             โหลดโจทย์, แสดงข้อสอบ, จับเวลา, ตรวจคำตอบ
+index.html            หน้าแรก: เลือกระดับชั้น แล้วเลือกพาร์ตที่จะฝึก
+exam.html             หน้าทำข้อสอบ (exam.html?bank=p6&part=vocabulary)
+css/style.css         ธีม (ค่าเริ่มต้น Classic Scholar: <html data-theme="navy">)
+js/app.js             โหลดคลังโจทย์, แสดงข้อสอบ/บทความ, จับเวลา, ตรวจคำตอบ
 js/api.js             saveScore() ฟังก์ชันเดียวที่ส่งคะแนน
-exams/index.json      รายชื่อระดับชั้น และรายชื่อชุดข้อสอบที่แสดงหน้าแรก
-exams/*.json          ไฟล์โจทย์ 1 ไฟล์ต่อ 1 ชุด
+exams/index.json      รายชื่อระดับชั้นในฟอร์ม และรายชื่อคลังโจทย์แต่ละชั้น
+data/p6.json ...      คลังโจทย์ 1 ไฟล์ต่อ 1 ชั้น ({ passages, questions })
 apps-script/Code.gs   โค้ดหลังบ้าน วางใน Apps Script ของ Sheet
 ```
 
@@ -30,20 +30,26 @@ apps-script/Code.gs   โค้ดหลังบ้าน วางใน Apps 
 
 ถ้าแก้ Code.gs ภายหลัง ต้องกด **Deploy > Manage deployments > แก้ไข > New version** URL เดิมจะใช้ต่อได้
 
-## เพิ่มชุดข้อสอบใหม่
+## คลังโจทย์และการเพิ่มข้อสอบ
 
-1. คัดลอก `exams/present-simple-1.json` เป็นไฟล์ใหม่ เช่น `exams/past-simple-1.json`
-2. แก้ `id` ให้ตรงกับชื่อไฟล์ (ไม่ต้องมี .json) แล้วแก้ชื่อ โจทย์ และเฉลย
-3. เติม `"past-simple-1"` ลงใน `exams` ของ `exams/index.json`
+แต่ละชั้นมีไฟล์ `data/<ชั้น>.json` หน้าแรกจะแบ่งโจทย์เป็นชุดฝึกตามค่า `part` อัตโนมัติ (1 พาร์ต = 1 ชุด)
 
-รูปแบบโจทย์
+```json
+{
+  "passages": [ { "id": "p6-read-P01", "type": "reading", "title": "...", "text": "..." } ],
+  "questions": [
+    { "id": "p6-voc-0001", "level": "p6", "exam": "entrance-m1", "part": "vocabulary",
+      "topic": "family", "cefr": "A1", "difficulty": 1, "passageId": null,
+      "question": "My father's sister is my ___.", "choices": ["cousin","niece","aunt","uncle"],
+      "answer": 2, "explanation_th": "..." }
+  ]
+}
+```
 
-- เลือกตอบ: `{ "type": "choice", "q": "...", "choices": ["a","b","c"], "answer": 1, "explain": "..." }`
-  `answer` คือลำดับตัวเลือกที่ถูก เริ่มนับจาก 0 (0 = A, 1 = B, ...)
-- เติมคำ: `{ "type": "fill", "q": "...", "answer": ["คำตอบ1", "คำตอบที่รับได้อีกแบบ"], "explain": "..." }`
-  ตรวจโดยไม่สนตัวพิมพ์เล็กใหญ่ ช่องว่างซ้ำ และจุดท้ายประโยค
-- `explain` ใส่หรือไม่ใส่ก็ได้ จะแสดงตอนดูเฉลย
-- ชื่อพาร์ตแบบ `Part A: ...` จะบันทึกลง Sheet เป็น `A`
+- `answer` คือลำดับตัวเลือกที่ถูก เริ่มนับจาก 0
+- `passageId` ผูกคำถามกับบทความ (cloze, reading, conversation ฯลฯ) ใน cloze คำถามคือ `(1)` และในบทความเขียนช่องว่างเป็น `(1) ___`
+- ในพาร์ต error ใส่ `[คำ]` เพื่อขีดเส้นใต้
+- เพิ่มชั้นใหม่: วางไฟล์ใน `data/` แล้วเพิ่มบรรทัดใน `banks` ของ `exams/index.json`
 
 ## ลองบนเครื่อง
 

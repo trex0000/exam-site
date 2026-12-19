@@ -1,4 +1,10 @@
 {
   "grades": ["ป.4", "ป.5", "ป.6", "ม.1", "ม.2", "ม.3", "ม.4", "ม.5", "ม.6"],
-  "exams": ["present-simple-1", "food-drinks-1"]
+  "banks": [
+    { "level": "p6", "label": "ป.6", "file": "data/p6.json", "note": "เตรียมสอบเข้า ม.1 · ระดับ A1–A2" },
+    { "level": "m2", "label": "ม.2", "file": "data/m2.json", "note": "ฝึกเสริม · ระดับ A2" },
+    { "level": "m4", "label": "ม.4", "file": "data/m4.json", "note": "ฝึกเสริม · ระดับ A2–B1" },
+    { "level": "m5", "label": "ม.5", "file": "data/m5.json", "note": "ฝึกเสริม · ระดับ B1–B2" },
+    { "level": "m6", "label": "ม.6", "file": "data/m6.json", "note": "เตรียม TGAT1 และ A-Level · ระดับ B1–B2" }
+  ]
 }

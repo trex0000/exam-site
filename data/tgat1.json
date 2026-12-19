@@ -1,0 +1,808 @@
+{
+ "passages": [
+  {
+   "id": "uni-conv-P01",
+   "type": "dialogue",
+   "exam": "tgat1",
+   "title": "Choosing a Faculty",
+   "text": "Ploy: Excuse me, Dr. Wilson. Do you have a few minutes?\nDr. Wilson: Of course, Ploy. (1) ___\nPloy: I can't decide between engineering and architecture for my TCAS application.\nDr. Wilson: (2) ___\nPloy: I like maths, but I also love drawing and designing buildings.\nDr. Wilson: Then architecture might suit you. (3) ___\nPloy: No, I haven't. Is there one this year?\nDr. Wilson: Yes, the university holds one in January. (4) ___\nPloy: That's a great idea. I'll register tonight.\nDr. Wilson: Good. And don't forget to check the score requirements. (5) ___\nPloy: Thank you so much. That's really helpful."
+  },
+  {
+   "id": "uni-conv-P02",
+   "type": "dialogue",
+   "exam": "tgat1",
+   "title": "Booking a Dental Appointment",
+   "text": "Receptionist: Good morning, Smile Dental Clinic. How may I help you?\nMike: (1) ___\nReceptionist: Certainly. Is this your first visit?\nMike: (2) ___\nReceptionist: Since you're a new patient, could I have your full name and phone number?\nMike: It's Mike Chen, 081-234-5678.\nReceptionist: Thank you. We have a slot on Thursday at 10 a.m. or Friday at 4 p.m.\nMike: (3) ___ I have classes in the morning.\nReceptionist: No problem. (4) ___\nMike: Yes, I do. I'll bring my student ID too.\nReceptionist: Great. (5) ___\nMike: Thanks. See you on Friday."
+  },
+  {
+   "id": "uni-tc-P01",
+   "type": "text-completion",
+   "exam": "tgat1",
+   "title": "Farming on City Rooftops",
+   "text": "Rooftop farming is becoming popular in crowded cities such as Bangkok and Singapore. Instead of leaving roofs empty, building owners are (1) ___ them into vegetable gardens. These gardens provide fresh food for local restaurants. (2) ___, they help keep buildings cool, which reduces the need for air-conditioning. (3) ___ Some owners have even opened rooftop farms (4) ___ schoolchildren can learn how their food is grown. Although setting up a rooftop farm can be expensive, many owners believe the long-term benefits are (5) ___ the cost."
+  },
+  {
+   "id": "uni-tc-P02",
+   "type": "text-completion",
+   "exam": "tgat1",
+   "title": "The Digital Detox",
+   "text": "Many young people check their phones more than a hundred times a day. A 'digital detox' means taking a break from screens for a period of time. Supporters say it can (1) ___ stress and improve sleep. In one study, students who stopped using social media for a week reported feeling calmer and more focused. (2) ___, critics argue that phones are now necessary for school and work, (3) ___ a complete detox is unrealistic. (4) ___ For example, young people might turn off notifications during homework or keep phones out of the bedroom. Small changes like these are easier to (5) ___ than giving up technology completely."
+  },
+  {
+   "id": "uni-read-P01",
+   "type": "reading",
+   "exam": "tgat1",
+   "title": "Email: First-Year Orientation",
+   "text": "From: Student Affairs Office\nTo: All new first-year students\nSubject: Orientation Week, 4–8 August\n\nDear new students,\n\nWelcome to the university! Orientation Week will help you settle into campus life. On Monday, all students must attend the opening ceremony in the Main Auditorium at 8:30 a.m. Please bring your student ID card, which you can collect from the Registrar's Office from 28 July. From Tuesday to Thursday, each faculty will run its own activities, including campus tours and meetings with academic advisers. Friday is Club Day, when more than 80 student clubs will set up booths on the central lawn.\n\nStudents who cannot attend Monday's ceremony for medical reasons must email us a doctor's certificate by 1 August. Free shuttle buses will run between the dormitories and the auditorium every 15 minutes.\n\nWe look forward to meeting you.\nStudent Affairs Office"
+  },
+  {
+   "id": "uni-read-P02",
+   "type": "reading",
+   "exam": "tgat1",
+   "title": "Tiny Plastics, Big Problem",
+   "text": "Microplastics are pieces of plastic smaller than five millimetres. Some are made small on purpose, such as the beads once used in face scrubs, but most come from larger items that break down over time. Washing synthetic clothes, for instance, releases thousands of tiny fibres into the water. Wastewater treatment plants can remove most of these particles, but some are so small that they still pass through and end up in rivers and seas. Fish and shellfish swallow them, and they can then enter the human food chain. Researchers have found microplastics in drinking water, salt and even the air we breathe. Scientists do not yet fully understand how they affect human health, but early studies suggest they may cause inflammation in the body. Several countries have banned microbeads in cosmetics, and some washing machine makers are now developing filters to catch fibres before they leave our homes."
+  }
+ ],
+ "questions": [
+  {
+   "id": "uni-qr-0001",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "requests",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: Would you mind closing the window? It's getting cold.\nB: ___",
+   "choices": [
+    "No, it isn't cold.",
+    "Yes, I'd love to.",
+    "Not at all. I'll do it now.",
+    "I don't mind the weather."
+   ],
+   "answer": 2,
+   "explanation_th": "Would you mind...? ถ้ายินดีทำให้ ตอบ Not at all (ไม่รังเกียจเลย) mind แปลว่ารังเกียจ ตอบ Yes จึงแปลว่ารังเกียจ ไม่ใช่ยินดีทำ"
+  },
+  {
+   "id": "uni-qr-0002",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "suggestions",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: I've got a terrible toothache.\nB: ___",
+   "choices": [
+    "That's a good idea.",
+    "I'm glad to hear that.",
+    "Why don't you see a dentist?",
+    "Lucky you!"
+   ],
+   "answer": 2,
+   "explanation_th": "ให้คำแนะนำเมื่ออีกฝ่ายปวดฟัน Why don't you...?"
+  },
+  {
+   "id": "uni-qr-0003",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "sympathy",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: My cat died last week.\nB: ___",
+   "choices": [
+    "I'm so sorry to hear that.",
+    "Never mind, it's just a cat.",
+    "I hope it gets well soon.",
+    "Thank you for your kind words."
+   ],
+   "answer": 0,
+   "explanation_th": "แสดงความเสียใจเมื่ออีกฝ่ายสูญเสีย ใช้ I'm so sorry to hear that. ส่วน I hope it gets well soon ใช้กับสัตว์หรือคนที่ป่วย แต่แมวตายแล้ว และ Never mind, it's just a cat ฟังดูไม่เห็นใจ"
+  },
+  {
+   "id": "uni-qr-0004",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "clarifying",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: The meeting has been moved to Room 5B.\nB: ___",
+   "choices": [
+    "Sorry, did you say 5B or 5D?",
+    "It's my pleasure.",
+    "No, I don't have a room.",
+    "Yes, I moved it."
+   ],
+   "answer": 0,
+   "explanation_th": "ขอให้ยืนยันข้อมูลที่ได้ยินไม่ชัด"
+  },
+  {
+   "id": "uni-qr-0005",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "permission",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: Is it all right if I use your charger for a moment?\nB: ___",
+   "choices": [
+    "No, you aren't.",
+    "Go ahead. It's on my desk.",
+    "Yes, you're right.",
+    "It charges quickly."
+   ],
+   "answer": 1,
+   "explanation_th": "อนุญาตอย่างเป็นธรรมชาติ Go ahead พร้อมบอกว่าอยู่ที่ไหน"
+  },
+  {
+   "id": "uni-qr-0006",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "opinions",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: Online classes are just as good as face-to-face ones.\nB: ___",
+   "choices": [
+    "Yes, they are online.",
+    "I take online classes on Monday.",
+    "That's very kind of you.",
+    "I see your point, but I think we miss real interaction."
+   ],
+   "answer": 3,
+   "explanation_th": "แสดงความเห็นแย้งอย่างสุภาพ I see your point, but..."
+  },
+  {
+   "id": "uni-qr-0007",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "offers",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: Shall I get you something to drink?\nB: ___",
+   "choices": [
+    "No, I'm not drinking.",
+    "Yes, I shall.",
+    "You're welcome.",
+    "An iced tea would be great, thanks."
+   ],
+   "answer": 3,
+   "explanation_th": "ตอบรับข้อเสนอพร้อมบอกสิ่งที่ต้องการ"
+  },
+  {
+   "id": "uni-qr-0008",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "complaints",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A (customer): Excuse me, I ordered this soup twenty minutes ago and it's cold.\nB (waiter): ___",
+   "choices": [
+    "Please order again tomorrow.",
+    "I'm terribly sorry. I'll bring you a fresh one right away.",
+    "That's not my problem.",
+    "Yes, it takes twenty minutes to cook."
+   ],
+   "answer": 1,
+   "explanation_th": "ลูกค้าร้องเรียนว่าซุปเย็น พนักงานควรขอโทษและเสนอแก้ปัญหา ส่วนการบอกว่าใช้เวลาปรุงยี่สิบนาทีไม่ได้แก้เรื่องซุปเย็น"
+  },
+  {
+   "id": "uni-qr-0009",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "time-arrangement",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: Are you free on Saturday afternoon?\nB: ___",
+   "choices": [
+    "Yes, it's free of charge.",
+    "I was free yesterday morning.",
+    "It depends. What do you have in mind?",
+    "Saturday was very busy for me."
+   ],
+   "answer": 2,
+   "explanation_th": "ยังไม่ตอบรับ ถามรายละเอียดก่อน It depends. What do you have in mind? ส่วน free of charge แปลว่าไม่คิดเงิน ไม่ใช่ว่าง และอีกสองข้อพูดถึงอดีต"
+  },
+  {
+   "id": "uni-qr-0010",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "question-response",
+   "topic": "compliments",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: Your presentation was excellent!\nB: ___",
+   "choices": [
+    "Don't worry about it.",
+    "Yes, you are excellent.",
+    "Excuse me?",
+    "Thanks. I practised a lot."
+   ],
+   "answer": 3,
+   "explanation_th": "ตอบรับคำชมด้วยการขอบคุณ"
+  },
+  {
+   "id": "uni-conv-0001",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "offering-help",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P01",
+   "question": "(1)",
+   "choices": [
+    "Who is your adviser?",
+    "Why are you late?",
+    "What can I do for you?",
+    "Where have you been?"
+   ],
+   "answer": 2,
+   "explanation_th": "อาจารย์ตอบรับแล้วถามว่าจะให้ช่วยอะไร"
+  },
+  {
+   "id": "uni-conv-0002",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "asking-information",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-conv-P01",
+   "question": "(2)",
+   "choices": [
+    "Which university is the best?",
+    "What subjects do you enjoy most?",
+    "When is the deadline?",
+    "How much is the fee?"
+   ],
+   "answer": 1,
+   "explanation_th": "พลอยตอบว่าชอบคณิตและวาดรูป แสดงว่าอาจารย์ถามว่าชอบวิชาอะไร"
+  },
+  {
+   "id": "uni-conv-0003",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "asking-experience",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-conv-P01",
+   "question": "(3)",
+   "choices": [
+    "Have you ever been to an open house?",
+    "Have you drawn a building?",
+    "Did you pass the exam?",
+    "Do you like engineering?"
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยคต่อมาถามว่าปีนี้มีไหม และอาจารย์ตอบว่ามหาลัยจัดในเดือนมกราคม จึงหมายถึง open house"
+  },
+  {
+   "id": "uni-conv-0004",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "suggestions",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-conv-P01",
+   "question": "(4)",
+   "choices": [
+    "It was very boring last year.",
+    "I'm going on holiday then.",
+    "You should register early because places are limited.",
+    "You don't need to go."
+   ],
+   "answer": 2,
+   "explanation_th": "พลอยตอบว่าเป็นความคิดที่ดีและจะลงทะเบียนคืนนี้ จึงเป็นคำแนะนำให้ลงทะเบียน"
+  },
+  {
+   "id": "uni-conv-0005",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "giving-advice",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-conv-P01",
+   "question": "(5)",
+   "choices": [
+    "Scores don't matter at all.",
+    "Each faculty sets its own minimum scores for TGAT and A-Level.",
+    "Everyone gets accepted anyway.",
+    "Architecture is easier than engineering."
+   ],
+   "answer": 1,
+   "explanation_th": "ต่อจากการเตือนให้เช็กเกณฑ์คะแนน ให้ข้อมูลเพิ่มว่าแต่ละคณะกำหนดคะแนนขั้นต่ำเอง"
+  },
+  {
+   "id": "uni-conv-0006",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P02",
+   "question": "(1)",
+   "choices": [
+    "Where is your clinic?",
+    "I'm a dentist.",
+    "I'd like to make an appointment for a check-up, please.",
+    "My teeth are very white."
+   ],
+   "answer": 2,
+   "explanation_th": "พนักงานตอบ Certainly แล้วถามว่ามาครั้งแรกไหม แสดงว่า Mike ขอทำนัด"
+  },
+  {
+   "id": "uni-conv-0007",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "responding",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P02",
+   "question": "(2)",
+   "choices": [
+    "No, it's my second visit.",
+    "Yes, it is. I've never been to your clinic before.",
+    "Yes, I'm busy.",
+    "Yes, I came last month."
+   ],
+   "answer": 1,
+   "explanation_th": "พนักงานพูดต่อว่า Since you're a new patient แสดงว่า Mike เป็นคนไข้ใหม่ จึงต้องตอบว่าใช่ มาครั้งแรก ตัวเลือกที่บอกว่าเคยมาแล้วจึงขัดกับประโยคถัดไป"
+  },
+  {
+   "id": "uni-conv-0008",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "choosing",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-conv-P02",
+   "question": "(3)",
+   "choices": [
+    "Friday afternoon would be better.",
+    "Thursday morning is perfect.",
+    "Can I come on Sunday?",
+    "Both are fine."
+   ],
+   "answer": 0,
+   "explanation_th": "ติดเรียนตอนเช้า และสุดท้ายนัดวันศุกร์ จึงเลือกวันศุกร์บ่าย"
+  },
+  {
+   "id": "uni-conv-0009",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "asking-information",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-conv-P02",
+   "question": "(4)",
+   "choices": [
+    "Do you know where we are?",
+    "Do you have a toothbrush?",
+    "Do you like our clinic?",
+    "Do you have health insurance?"
+   ],
+   "answer": 3,
+   "explanation_th": "Mike ตอบว่ามี และจะเอาบัตรนักศึกษามาด้วย เข้ากับเรื่องประกันสุขภาพ (เอกสาร)"
+  },
+  {
+   "id": "uni-conv-0010",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "conversation",
+   "topic": "confirming",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P02",
+   "question": "(5)",
+   "choices": [
+    "We're closed on Friday.",
+    "Thursday at 10 is booked.",
+    "Your appointment is cancelled.",
+    "Please come ten minutes early to fill in a form."
+   ],
+   "answer": 3,
+   "explanation_th": "ยืนยันนัดและให้คำแนะนำ ก่อนที่ Mike จะลาว่าเจอกันวันศุกร์"
+  },
+  {
+   "id": "uni-tc-0001",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "vocabulary",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-tc-P01",
+   "question": "(1)",
+   "choices": [
+    "putting",
+    "turning",
+    "bringing",
+    "taking"
+   ],
+   "answer": 1,
+   "explanation_th": "turn A into B = เปลี่ยน A ให้เป็น B ส่วน put, bring, take ... into แปลว่าใส่หรือพาเข้าไป ไม่ได้แปลว่าเปลี่ยนสภาพ"
+  },
+  {
+   "id": "uni-tc-0002",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "connectors",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-tc-P01",
+   "question": "(2)",
+   "choices": [
+    "Otherwise",
+    "However",
+    "Instead",
+    "In addition"
+   ],
+   "answer": 3,
+   "explanation_th": "เพิ่มประโยชน์อีกข้อ (ช่วยให้ตึกเย็น) ใช้ In addition"
+  },
+  {
+   "id": "uni-tc-0003",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "sentence-insertion",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P01",
+   "question": "(3)",
+   "choices": [
+    "Many people prefer to eat meat.",
+    "Air-conditioners are very expensive.",
+    "Plants also absorb rainwater, reducing flooding during the rainy season.",
+    "Bangkok has a population of over ten million."
+   ],
+   "answer": 2,
+   "explanation_th": "ประโยคก่อนหน้าพูดถึงประโยชน์ของสวนบนดาดฟ้า ประโยค Plants also absorb rainwater มีคำว่า also จึงเพิ่มประโยชน์อีกข้อได้สอดคล้อง"
+  },
+  {
+   "id": "uni-tc-0004",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "relative-clause",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-tc-P01",
+   "question": "(4)",
+   "choices": [
+    "where",
+    "whose",
+    "which",
+    "when"
+   ],
+   "answer": 0,
+   "explanation_th": "คำหน้าช่องว่างคือ rooftop farms เป็นสถานที่ และประโยคหลังช่องว่างมีประธานกับกริยาครบแล้ว จึงใช้ where"
+  },
+  {
+   "id": "uni-tc-0005",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "phrases",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P01",
+   "question": "(5)",
+   "choices": [
+    "instead of",
+    "worth",
+    "due to",
+    "apart from"
+   ],
+   "answer": 1,
+   "explanation_th": "be worth + นาม = คุ้มค่ากับ ประโยชน์ระยะยาวคุ้มค่ากับต้นทุน"
+  },
+  {
+   "id": "uni-tc-0006",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "vocabulary",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-tc-P02",
+   "question": "(1)",
+   "choices": [
+    "cause",
+    "increase",
+    "create",
+    "reduce"
+   ],
+   "answer": 3,
+   "explanation_th": "ผู้สนับสนุนบอกข้อดี จึงเป็นลดความเครียด reduce"
+  },
+  {
+   "id": "uni-tc-0007",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "connectors",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-tc-P02",
+   "question": "(2)",
+   "choices": [
+    "On the other hand",
+    "Similarly",
+    "For instance",
+    "Therefore"
+   ],
+   "answer": 0,
+   "explanation_th": "เปลี่ยนเป็นมุมมองของฝ่ายค้าน ใช้ On the other hand"
+  },
+  {
+   "id": "uni-tc-0008",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "connectors",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-tc-P02",
+   "question": "(3)",
+   "choices": [
+    "because of",
+    "but",
+    "so",
+    "or"
+   ],
+   "answer": 2,
+   "explanation_th": "มือถือจำเป็น จึงทำให้งดทั้งหมดไม่สมจริง เป็นผลลัพธ์ ใช้ so"
+  },
+  {
+   "id": "uni-tc-0009",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "sentence-insertion",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P02",
+   "question": "(4)",
+   "choices": [
+    "Social media is banned in some schools.",
+    "As a result, many experts suggest a balanced approach instead.",
+    "Phones were invented in the 1970s.",
+    "Teenagers sleep more than adults."
+   ],
+   "answer": 1,
+   "explanation_th": "ประโยคถัดไปยกตัวอย่างวิธีพอดี ๆ (For example) จึงต้องมีประโยคที่พูดถึงแนวทางสมดุลก่อน"
+  },
+  {
+   "id": "uni-tc-0010",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "text-completion",
+   "topic": "vocabulary",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P02",
+   "question": "(5)",
+   "choices": [
+    "remain",
+    "contain",
+    "obtain",
+    "maintain"
+   ],
+   "answer": 3,
+   "explanation_th": "maintain = รักษา/ทำต่อเนื่อง การเปลี่ยนเล็กน้อยทำต่อเนื่องได้ง่ายกว่า"
+  },
+  {
+   "id": "uni-read-0001",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "purpose",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-read-P01",
+   "question": "What is the main purpose of the email?",
+   "choices": [
+    "to announce exam results",
+    "to explain the plan for Orientation Week",
+    "to ask students to pay fees",
+    "to advertise student clubs"
+   ],
+   "answer": 1,
+   "explanation_th": "อีเมลแจ้งกำหนดการสัปดาห์ปฐมนิเทศทั้งหมด"
+  },
+  {
+   "id": "uni-read-0002",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-read-P01",
+   "question": "Where should students go at 8:30 a.m. on Monday?",
+   "choices": [
+    "their faculty building",
+    "the Registrar's Office",
+    "the central lawn",
+    "the Main Auditorium"
+   ],
+   "answer": 3,
+   "explanation_th": "พิธีเปิดวันจันทร์ 8:30 ที่ Main Auditorium"
+  },
+  {
+   "id": "uni-read-0003",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P01",
+   "question": "What happens on Friday?",
+   "choices": [
+    "Students collect ID cards.",
+    "Student clubs show their activities.",
+    "The opening ceremony is held.",
+    "Students meet academic advisers."
+   ],
+   "answer": 1,
+   "explanation_th": "วันศุกร์เป็น Club Day ชมรมกว่า 80 ชมรมตั้งบูธ"
+  },
+  {
+   "id": "uni-read-0004",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P01",
+   "question": "A student who is sick and cannot attend on Monday should ___.",
+   "choices": [
+    "email a doctor's certificate by 1 August",
+    "attend on Friday instead",
+    "go to the dormitory office",
+    "take a shuttle bus"
+   ],
+   "answer": 0,
+   "explanation_th": "ต้องอีเมลใบรับรองแพทย์ภายในวันที่ 1 สิงหาคม"
+  },
+  {
+   "id": "uni-read-0005",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P01",
+   "question": "The phrase 'settle into' is closest in meaning to ___.",
+   "choices": [
+    "leave quickly",
+    "pay money for",
+    "become comfortable in",
+    "complain about"
+   ],
+   "answer": 2,
+   "explanation_th": "settle into = ปรับตัวให้คุ้นเคย/สบายใจกับที่ใหม่"
+  },
+  {
+   "id": "uni-read-0006",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P02",
+   "question": "What is the passage mainly about?",
+   "choices": [
+    "what microplastics are and why they are a concern",
+    "how to recycle plastic bottles",
+    "the history of face scrubs",
+    "how wastewater treatment plants work"
+   ],
+   "answer": 0,
+   "explanation_th": "ทั้งบทอธิบายว่าไมโครพลาสติกคืออะไร มาจากไหน และส่งผลอย่างไร"
+  },
+  {
+   "id": "uni-read-0007",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-read-P02",
+   "question": "According to the passage, where do most microplastics come from?",
+   "choices": [
+    "salt factories",
+    "beads in face scrubs",
+    "larger plastic items that break down",
+    "fish and shellfish"
+   ],
+   "answer": 2,
+   "explanation_th": "บทอ่านบอกว่าส่วนใหญ่มาจากพลาสติกชิ้นใหญ่ที่แตกสลายไปตามเวลา (break down) ส่วนเม็ดบีดส์ในสครับล้างหน้าเป็นเพียงบางส่วนที่ผลิตให้เล็กตั้งแต่แรก"
+  },
+  {
+   "id": "uni-read-0008",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P02",
+   "question": "Why are microplastics able to reach rivers and seas?",
+   "choices": [
+    "People throw them directly into the sea.",
+    "Some are too small to be caught by wastewater treatment plants.",
+    "Fish carry them there.",
+    "They are heavier than water."
+   ],
+   "answer": 1,
+   "explanation_th": "โรงบำบัดน้ำเสียดักไว้ได้เป็นส่วนใหญ่ แต่บางส่วนเล็กมากจนหลุดผ่านไปถึงแม่น้ำและทะเล ส่วนปลาเป็นผู้กลืนเข้าไปทีหลัง ไม่ใช่ตัวที่พาไป"
+  },
+  {
+   "id": "uni-read-0009",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": "uni-read-P02",
+   "question": "What can be inferred about the effect of microplastics on human health?",
+   "choices": [
+    "It causes serious disease in everyone.",
+    "It only affects people who eat fish.",
+    "It has been fully proven to be harmless.",
+    "It is still uncertain, but there may be risks."
+   ],
+   "answer": 3,
+   "explanation_th": "นักวิทยาศาสตร์ยังไม่เข้าใจเต็มที่ แต่ผลศึกษาเบื้องต้นบอกว่าอาจทำให้เกิดการอักเสบ"
+  },
+  {
+   "id": "uni-read-0010",
+   "level": "tgat1",
+   "exam": "tgat1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P02",
+   "question": "Which solution is mentioned in the passage?",
+   "choices": [
+    "banning synthetic clothes",
+    "eating less salt",
+    "filters in washing machines",
+    "closing wastewater treatment plants"
+   ],
+   "answer": 2,
+   "explanation_th": "ผู้ผลิตเครื่องซักผ้ากำลังพัฒนาตัวกรองดักเส้นใย"
+  }
+ ]
+}

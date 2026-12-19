@@ -18,7 +18,7 @@
     'text-completion': { name: 'Text Completion', th: 'เติมข้อความในบทความ', min: 1.5 },
     'paragraph-organization': { name: 'Paragraph Organization', th: 'เรียงประโยคเป็นย่อหน้า', min: 1.5 }
   };
-  var EXAMS = { 'entrance-m1': 'สอบเข้า ม.1', 'tgat1': 'TGAT1', 'a-level-eng': 'A-Level', 'practice': 'ฝึกเสริม' };
+  var EXAMS = { 'entrance-m1': 'สอบเข้า ม.1', 'entrance-m4': 'สอบเข้า ม.4', 'tgat1': 'TGAT1', 'a-level-eng': 'A-Level', 'practice': 'ฝึกเสริม' };
   var GROUP_SIZE = 10; // พาร์ตที่ไม่มีบทความ แบ่งแท็บละ 10 ข้อ
 
   function $(id) { return document.getElementById(id); }
@@ -178,7 +178,8 @@
       bankNow = b; partNow = null; total(null);
       try { localStorage.setItem(LEVEL_KEY, b.level); } catch (e) { /* ignore */ }
       note.textContent = b.note || '';
-      who.follow(b.label);
+      $('set-title').textContent = !b.group ? 'ฝึกตามชั้น ' + b.label : b.group.indexOf(b.label) >= 0 ? b.group : b.group + ' ' + b.label;
+      who.follow(b.group ? '' : b.label); // สนามสอบไม่ใช่ชั้นเรียน: ล้างชั้นที่เดาไว้ ให้นักเรียนเลือกเอง (ค่าที่เลือกหรือจำไว้ไม่ถูกทับ)
       list.textContent = '';
       list.appendChild(loadingDots());
       getJSON(b.file).then(function (bank) { return withEdits(bank, b.level); }).then(function (bank) {
@@ -197,15 +198,24 @@
       }).catch(function (e) { if (mine === turn) fail(e); });
     }
     getJSON('exams/index.json').then(function (idx) {
-      var banks = idx.banks || [], saved = null;
+      var banks = idx.banks || [], saved = null, fields = {};
       who = setupWho(idx);
       try { saved = localStorage.getItem(LEVEL_KEY); } catch (e) { /* ignore */ }
       var start = banks.filter(function (b) { return b.level === saved; })[0] || banks[0];
+      // ชุดที่มี "group" แยกเป็นหัวข้อของตัวเอง ชุดที่ไม่มีอยู่ในดัชนีชั้นเรียนตามเดิม
+      function fieldOf(name) {
+        if (fields[name]) return fields[name];
+        var f = el('fieldset', 'field'), row = fields[name] = el('div', 'fds');
+        f.style.flexGrow = banks.filter(function (b) { return b.group === name; }).length + .4;
+        f.appendChild(el('legend', null, name)); f.appendChild(row);
+        $('field-tabs').appendChild(f);
+        return row;
+      }
       banks.forEach(function (b) {
-        var l = el('label', 'lv');
+        var l = el('label', b.group ? 'fd' : 'lv');
         l.appendChild(radio('level', b.level, b === start, function () { pick(b); }));
         l.appendChild(el('span', null, b.label));
-        tabs.appendChild(l);
+        if (b.group) fieldOf(b.group).appendChild(l); else tabs.appendChild(l);
       });
       if (start) pick(start); else list.textContent = 'ยังไม่มีชุดข้อสอบ';
     }).catch(fail);
@@ -285,7 +295,7 @@
       }
     });
     return {
-      title: b.label + ' · ' + info.name, partName: info.name, level: b.label, levelCode: b.level, part: set.part, topic: info.th,
+      title: b.label + ' · ' + info.name, partName: info.name, level: b.label, levelCode: b.level, part: set.part, topic: info.th, group: b.group || '',
       exams: uniq(set.questions.map(function (q) { return EXAMS[q.exam]; })),
       timeLimitMin: setMinutes(set), parts: groups.filter(Boolean), count: set.questions.length
     };
@@ -302,7 +312,7 @@
       var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); $('info-facts').appendChild(d);
     });
     var who = setupWho(idx);
-    who.follow(ex.level); // เดาจากระดับของชุดข้อสอบ
+    if (!ex.group) who.follow(ex.level); // เดาจากระดับของชุดข้อสอบ (สนามสอบไม่ใช่ชั้นเรียน ให้นักเรียนเลือกเอง)
 
     var go = null;
     try { go = sessionStorage.getItem(GO_KEY); sessionStorage.removeItem(GO_KEY); } catch (e) { /* ignore */ }
@@ -334,6 +344,7 @@
     $('ex-end-name').textContent = exam.partName;
 
     // แท็บบท/ช่วงข้อ และกระดาษคำตอบ: กดเลขเพื่อไปข้อนั้น หรือฝนวงได้เลย
+    $('tabs').hidden = $('res-parts').hidden = exam.parts.length < 2; // ช่วงเดียวทั้งชุด ไม่ต้องมีแท็บ
     exam.parts.forEach(function (p, pi) {
       $('tabs').appendChild(button('', p.name, function () {
         for (var i = 0; i < flat.length; i++) if (flat[i].part === pi) { closeDlg($('dlg-sheet')); go(i); break; }
@@ -427,6 +438,28 @@
     if (last < text.length) target.appendChild(document.createTextNode(text.slice(last)));
   }
 
+  // บทอ่านที่มีตารางข้อมูล (บรรทัดติดกันที่คั่นช่องด้วย " | ") แสดงเป็นตารางจริง
+  function passageText(target, text) {
+    var buf = [], table = [];
+    function flushText() { var s = buf.join('\n').replace(/^\n+|\n+$/g, ''); if (s) { var d = el('div'); richText(d, s); target.appendChild(d); } buf = []; }
+    function flushTable() {
+      if (table.length < 2) { buf = buf.concat(table); table = []; return; }
+      flushText();
+      var t = el('table', 'p-table'), body = el('tbody');
+      table.forEach(function (line, i) {
+        var tr = el('tr');
+        line.split(' | ').forEach(function (c, k) { var cell = el(i && k ? 'td' : 'th', null, c.trim()); if (!(i && k)) cell.scope = i ? 'row' : 'col'; tr.appendChild(cell); });
+        if (i) body.appendChild(tr); else { var h = el('thead'); h.appendChild(tr); t.appendChild(h); }
+      });
+      t.appendChild(body); target.appendChild(t); table = [];
+    }
+    if (String(text || '').indexOf(' | ') < 0) { richText(target, text); return; }
+    String(text).split('\n').forEach(function (line) {
+      if (line.split(' | ').length > 2) table.push(line); else { flushTable(); buf.push(line); }
+    });
+    flushTable(); flushText();
+  }
+
   // จอแคบ: สลับระหว่างบทอ่าน (0) กับคำถาม (1)
   function passageTab(n) {
     var card = $('q-card');
@@ -449,7 +482,7 @@
       inner.lang = 'en';
       if (p.title) inner.appendChild(el('div', 'p-title', p.title));
       var t = el('div', 'p-text');
-      richText(t, p.text);
+      passageText(t, p.text);
       inner.appendChild(t);
       inner.appendChild(makePen());
     }

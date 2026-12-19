@@ -1,0 +1,1170 @@
+{
+ "passages": [
+  {
+   "id": "em4-cloze-P01",
+   "type": "cloze",
+   "title": "A Volunteer Weekend",
+   "text": "Last month, my class (1) ___ a weekend at a small village in Nan. We went there to help the villagers (2) ___ a new library for their school. Before the trip, each of us collected old books (3) ___ our neighbours. The work was hard, but nobody complained. On the last day, the children, (4) ___ had never seen so many books, thanked us with a song. I hope I (5) ___ the chance to go back next year."
+  },
+  {
+   "id": "em4-cloze-P02",
+   "type": "cloze",
+   "title": "Plastic in the Sea",
+   "text": "Every year, millions of tonnes of plastic (1) ___ into the ocean. Much of it comes from bags and bottles that people use only once. Sea turtles often eat plastic bags (2) ___ they look like jellyfish. A 2016 report warned that (3) ___ we change our habits, there could be more plastic than fish in the sea by 2050, measured by weight. Some countries have already (4) ___ single-use bags. We can also help by (5) ___ our own bottles and bags when we go shopping."
+  },
+  {
+   "id": "em4-read-P01",
+   "type": "reading",
+   "title": "Notice: School Science Fair",
+   "text": "SCIENCE FAIR 2027 – CALL FOR PROJECTS\nOpen to: Mathayom 1–3 students\nTeams: 2–3 students per team\nTopic: \"Science for a Greener School\"\nDeadline for project plans: Friday 15 January (submit to Room 304)\nFair day: Wednesday 3 February, 9 a.m. – 3 p.m., school hall\nPrizes: The top three teams will receive certificates and book vouchers. The winning team will represent our school at the provincial competition in March.\nNote: Every team must have a teacher adviser. Projects that use fire or chemicals must be approved by the science department before the fair."
+  },
+  {
+   "id": "em4-read-P02",
+   "type": "reading",
+   "title": "A New Menu at the Night Market",
+   "text": "Every weekend, fifteen-year-old Mali helps at her aunt's food stall at a night market in Khon Kaen. Last year, she noticed that foreign visitors often stopped, looked at the menu and then walked away. It was only in Thai, so they did not know what to order. Mali decided to make a new menu with photos and short descriptions in English. Her first menu had a funny mistake: it offered 'fried ice' instead of 'fried rice'. A Canadian teacher noticed it and helped her correct the spelling. In the past, the stall sold about thirty dishes to foreign visitors each weekend. Two months after the new menu appeared, it was selling seventy. Soon the other stall owners asked Mali to write menus for them too. \"I used to study English only to pass exams,\" she says. \"Now I study it because I enjoy talking to people from different countries.\""
+  }
+ ],
+ "questions": [
+  {
+   "id": "em4-voc-0001",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "word-meaning",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Please be ___ when you cross the road. The cars here go very fast.",
+   "choices": [
+    "helpful",
+    "hopeful",
+    "careless",
+    "careful"
+   ],
+   "answer": 3,
+   "explanation_th": "careful = ระมัดระวัง เหมาะกับการข้ามถนนที่รถวิ่งเร็ว careless = สะเพร่า (ตรงข้าม)"
+  },
+  {
+   "id": "em4-voc-0002",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "collocation",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Our teacher asked us to ___ our homework before Friday.",
+   "choices": [
+    "take off",
+    "make",
+    "give up",
+    "hand in"
+   ],
+   "answer": 3,
+   "explanation_th": "hand in = ส่ง (การบ้าน/งาน) ส่วน give up = ยอมแพ้ take off = ถอด/ขึ้นบิน และใช้ do homework ไม่ใช่ make"
+  },
+  {
+   "id": "em4-voc-0003",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "word-form",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The ___ of the new bridge took three years.",
+   "choices": [
+    "construction",
+    "constructive",
+    "constructed",
+    "construct"
+   ],
+   "answer": 0,
+   "explanation_th": "หลัง The และก่อน of ต้องเป็นคำนาม construction = การก่อสร้าง"
+  },
+  {
+   "id": "em4-voc-0004",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "synonym",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The test was so difficult that only a few students passed. The word 'difficult' is closest in meaning to ___.",
+   "choices": [
+    "boring",
+    "common",
+    "challenging",
+    "simple"
+   ],
+   "answer": 2,
+   "explanation_th": "difficult = ยาก ใกล้เคียงกับ challenging = ท้าทาย/ยาก"
+  },
+  {
+   "id": "em4-voc-0005",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "phrasal-verb",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "I don't know what this word means. I'll ___ it ___ in the dictionary.",
+   "choices": [
+    "look / into",
+    "look / up",
+    "look / for",
+    "look / after"
+   ],
+   "answer": 1,
+   "explanation_th": "look up = เปิดหา (คำในพจนานุกรม) look after = ดูแล look for = ค้นหาสิ่งที่หาย"
+  },
+  {
+   "id": "em4-voc-0006",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "environment",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Cutting down forests causes animals to lose their natural ___.",
+   "choices": [
+    "history",
+    "harvest",
+    "habitat",
+    "habit"
+   ],
+   "answer": 2,
+   "explanation_th": "habitat = ถิ่นที่อยู่อาศัยตามธรรมชาติ ระวังสับสนกับ habit = นิสัย"
+  },
+  {
+   "id": "em4-voc-0007",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "antonym",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which word is the opposite of 'ancient'?",
+   "choices": [
+    "modern",
+    "famous",
+    "huge",
+    "old"
+   ],
+   "answer": 0,
+   "explanation_th": "ancient = โบราณ ตรงข้ามกับ modern = ทันสมัย"
+  },
+  {
+   "id": "em4-voc-0008",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "technology",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "You need a strong password to ___ your account from hackers.",
+   "choices": [
+    "prevent",
+    "produce",
+    "protect",
+    "provide"
+   ],
+   "answer": 2,
+   "explanation_th": "protect A from B = ปกป้อง A จาก B ส่วน prevent ใช้กับการกันไม่ให้เกิดเหตุการณ์"
+  },
+  {
+   "id": "em4-voc-0009",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "idiom",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "\"Don't worry about the exam. It's a piece of cake.\" This means the exam is ___.",
+   "choices": [
+    "very easy",
+    "very long",
+    "delicious",
+    "about cooking"
+   ],
+   "answer": 0,
+   "explanation_th": "a piece of cake เป็นสำนวน แปลว่า ง่ายมาก"
+  },
+  {
+   "id": "em4-voc-0010",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "vocabulary",
+   "topic": "health",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "If you have a high ___, you should stay in bed and drink a lot of water.",
+   "choices": [
+    "feather",
+    "fever",
+    "favour",
+    "flavour"
+   ],
+   "answer": 1,
+   "explanation_th": "fever = ไข้ have a high fever = ไข้สูง ตัวเลือกอื่นสะกดคล้ายแต่ความหมายต่างกัน"
+  },
+  {
+   "id": "em4-gram-0001",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "present-perfect",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "I ___ in Chiang Mai since I was ten years old.",
+   "choices": [
+    "am living",
+    "live",
+    "have lived",
+    "lived"
+   ],
+   "answer": 2,
+   "explanation_th": "since + จุดเวลาในอดีต ต่อเนื่องถึงปัจจุบัน ใช้ Present Perfect: have lived"
+  },
+  {
+   "id": "em4-gram-0002",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "passive-voice",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "English ___ in many countries around the world.",
+   "choices": [
+    "is speaking",
+    "speaks",
+    "spoke",
+    "is spoken"
+   ],
+   "answer": 3,
+   "explanation_th": "ภาษาอังกฤษถูกพูด เป็น Passive: is + V3 (spoken)"
+  },
+  {
+   "id": "em4-gram-0003",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "conditionals",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "If it rains tomorrow, we ___ the football match.",
+   "choices": [
+    "would cancel",
+    "cancel",
+    "will cancel",
+    "cancelled"
+   ],
+   "answer": 2,
+   "explanation_th": "If + Present Simple ใช้คู่กับ will + V1 (Conditional แบบที่ 1)"
+  },
+  {
+   "id": "em4-gram-0004",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "relative-clause",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The girl ___ won the singing contest is my cousin.",
+   "choices": [
+    "who",
+    "where",
+    "whose",
+    "which"
+   ],
+   "answer": 0,
+   "explanation_th": "ขยายคน (The girl) และทำหน้าที่ประธาน ใช้ who"
+  },
+  {
+   "id": "em4-gram-0005",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "comparison",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Bangkok is ___ city in Thailand.",
+   "choices": [
+    "big",
+    "the biggest",
+    "bigger",
+    "more big"
+   ],
+   "answer": 1,
+   "explanation_th": "เปรียบเทียบกับทุกเมืองในประเทศ ใช้ขั้นสูงสุด the biggest"
+  },
+  {
+   "id": "em4-gram-0006",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "gerund-infinitive",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "My brother enjoys ___ video games after school.",
+   "choices": [
+    "to play",
+    "playing",
+    "played",
+    "play"
+   ],
+   "answer": 1,
+   "explanation_th": "enjoy ตามด้วย V-ing เสมอ"
+  },
+  {
+   "id": "em4-gram-0007",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "past-continuous",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "While I ___ dinner, the lights suddenly went out.",
+   "choices": [
+    "was cooking",
+    "cook",
+    "have cooked",
+    "am cooking"
+   ],
+   "answer": 0,
+   "explanation_th": "เหตุการณ์ยาวกำลังเกิดในอดีต (was cooking) แล้วมีเหตุการณ์สั้นแทรก (went out)"
+  },
+  {
+   "id": "em4-gram-0008",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "modal-verbs",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Students ___ wear their uniforms at school. It's a rule.",
+   "choices": [
+    "would",
+    "might",
+    "could",
+    "must"
+   ],
+   "answer": 3,
+   "explanation_th": "เป็นกฎ/ข้อบังคับ ใช้ must"
+  },
+  {
+   "id": "em4-gram-0009",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "reported-speech",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Last Monday, Nok said, \"I am tired.\" → Last Monday, Nok said that she ___ tired.",
+   "choices": [
+    "was",
+    "will be",
+    "has been",
+    "is"
+   ],
+   "answer": 0,
+   "explanation_th": "เล่าคำพูดของวันจันทร์ที่แล้ว เรื่องจบไปแล้ว จึงถอย tense จาก am เป็น was"
+  },
+  {
+   "id": "em4-gram-0010",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "grammar",
+   "topic": "quantifiers",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "There isn't ___ milk left in the fridge.",
+   "choices": [
+    "a few",
+    "some",
+    "any",
+    "many"
+   ],
+   "answer": 2,
+   "explanation_th": "milk นับไม่ได้ และประโยคปฏิเสธ ใช้ any"
+  },
+  {
+   "id": "em4-conv-0001",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "offering-help",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: This box is really heavy.\nB: ___\nA: Thanks, that's very kind of you.",
+   "choices": [
+    "Let me help you carry it.",
+    "I'm not strong at all.",
+    "Is it yours?",
+    "Where did you buy it?"
+   ],
+   "answer": 0,
+   "explanation_th": "A ตอบขอบคุณว่าใจดี แสดงว่า B เสนอความช่วยเหลือ"
+  },
+  {
+   "id": "em4-conv-0002",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "shopping",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Shop assistant: Can I help you?\nCustomer: ___",
+   "choices": [
+    "You're welcome.",
+    "I'm just looking, thanks.",
+    "No, you can't.",
+    "Yes, I can."
+   ],
+   "answer": 1,
+   "explanation_th": "ตอบพนักงานขายแบบสุภาพเมื่อยังไม่ต้องการความช่วยเหลือ: I'm just looking, thanks."
+  },
+  {
+   "id": "em4-conv-0003",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "giving-opinion",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: What do you think of the new school canteen?\nB: ___",
+   "choices": [
+    "To be honest, the food is much better now.",
+    "I eat there at noon.",
+    "I think so.",
+    "It's next to the library."
+   ],
+   "answer": 0,
+   "explanation_th": "ถูกถามความคิดเห็น ตอบด้วยการแสดงความเห็น"
+  },
+  {
+   "id": "em4-conv-0004",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "apologising",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: Sorry I'm late. The traffic was terrible.\nB: ___",
+   "choices": [
+    "Yes, you are.",
+    "I'm late too.",
+    "Never mind the traffic.",
+    "That's all right. We've just started."
+   ],
+   "answer": 3,
+   "explanation_th": "ตอบรับคำขอโทษอย่างสุภาพ That's all right"
+  },
+  {
+   "id": "em4-conv-0005",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "directions",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: Excuse me, how can I get to the post office?\nB: ___",
+   "choices": [
+    "It opens at nine.",
+    "I'd like to send a letter.",
+    "Go straight and turn left at the traffic lights.",
+    "It's very old."
+   ],
+   "answer": 2,
+   "explanation_th": "ถามทาง ตอบด้วยการบอกทาง"
+  },
+  {
+   "id": "em4-conv-0006",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "invitation",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: Would you like to come to my birthday party on Saturday?\nB: ___ I have to visit my grandmother.",
+   "choices": [
+    "Happy birthday!",
+    "It's my pleasure.",
+    "Yes, of course I will.",
+    "I'd love to, but I can't."
+   ],
+   "answer": 3,
+   "explanation_th": "ประโยคต่อมาบอกเหตุผลที่ไปไม่ได้ จึงปฏิเสธอย่างสุภาพ I'd love to, but I can't."
+  },
+  {
+   "id": "em4-conv-0007",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "phone",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: Hello, may I speak to Mr. Somsak, please?\nB: I'm afraid he's in a meeting. ___",
+   "choices": [
+    "Hold on, I'm busy.",
+    "Can I take a message?",
+    "Speaking.",
+    "Who are you?"
+   ],
+   "answer": 1,
+   "explanation_th": "เจ้าตัวไม่ว่าง เสนอรับฝากข้อความ Can I take a message?"
+  },
+  {
+   "id": "em4-conv-0008",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "congratulating",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A: I passed the entrance exam!\nB: ___",
+   "choices": [
+    "Bad luck!",
+    "Take care.",
+    "Congratulations! You deserve it.",
+    "Don't mention it."
+   ],
+   "answer": 2,
+   "explanation_th": "แสดงความยินดีเมื่อสอบผ่าน Congratulations"
+  },
+  {
+   "id": "em4-conv-0009",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "health",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: You look pale. ___\nB: I have a terrible headache.",
+   "choices": [
+    "What's the matter?",
+    "How old are you?",
+    "How do you do?",
+    "What do you do?"
+   ],
+   "answer": 0,
+   "explanation_th": "B ตอบอาการป่วย แสดงว่า A ถามว่าเป็นอะไร What's the matter?"
+  },
+  {
+   "id": "em4-conv-0010",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "conversation",
+   "topic": "agreeing",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: I think we should start our project early.\nB: ___ Let's meet tomorrow after school.",
+   "choices": [
+    "It doesn't matter.",
+    "I don't think so.",
+    "That's not fair.",
+    "I couldn't agree more."
+   ],
+   "answer": 3,
+   "explanation_th": "B นัดเริ่มงานพรุ่งนี้ แสดงว่าเห็นด้วยอย่างยิ่ง I couldn't agree more."
+  },
+  {
+   "id": "em4-cloze-0001",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "past-simple",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "em4-cloze-P01",
+   "question": "(1)",
+   "choices": [
+    "has spent",
+    "spend",
+    "spent",
+    "spending"
+   ],
+   "answer": 2,
+   "explanation_th": "Last month บอกอดีต ใช้ Past Simple: spent"
+  },
+  {
+   "id": "em4-cloze-0002",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "verb-pattern",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P01",
+   "question": "(2)",
+   "choices": [
+    "build",
+    "built",
+    "to building",
+    "building"
+   ],
+   "answer": 0,
+   "explanation_th": "help + กรรม + V1 (หรือ to V1) จึงเป็น help the villagers build"
+  },
+  {
+   "id": "em4-cloze-0003",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "preposition",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P01",
+   "question": "(3)",
+   "choices": [
+    "with",
+    "from",
+    "at",
+    "to"
+   ],
+   "answer": 1,
+   "explanation_th": "collect something from someone = รวบรวมจากใคร"
+  },
+  {
+   "id": "em4-cloze-0004",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "relative-clause",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P01",
+   "question": "(4)",
+   "choices": [
+    "whose",
+    "whom",
+    "which",
+    "who"
+   ],
+   "answer": 3,
+   "explanation_th": "ขยาย the children (คน) และเป็นประธานของ had seen ใช้ who"
+  },
+  {
+   "id": "em4-cloze-0005",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "future",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P01",
+   "question": "(5)",
+   "choices": [
+    "will have",
+    "had",
+    "am having",
+    "have had"
+   ],
+   "answer": 0,
+   "explanation_th": "หวังถึงอนาคต next year ใช้ will have"
+  },
+  {
+   "id": "em4-cloze-0006",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "passive-voice",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P02",
+   "question": "(1)",
+   "choices": [
+    "throw",
+    "is thrown",
+    "are thrown",
+    "throwing"
+   ],
+   "answer": 2,
+   "explanation_th": "พลาสติกถูกทิ้ง เป็น Passive ประธานคือ millions of tonnes (พหูพจน์) จึงใช้ are thrown"
+  },
+  {
+   "id": "em4-cloze-0007",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "connectors",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P02",
+   "question": "(2)",
+   "choices": [
+    "although",
+    "because",
+    "so",
+    "unless"
+   ],
+   "answer": 1,
+   "explanation_th": "เต่ากินถุงพลาสติกเพราะคิดว่าเป็นแมงกะพรุน บอกเหตุผล ใช้ because"
+  },
+  {
+   "id": "em4-cloze-0008",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "conditionals",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": "em4-cloze-P02",
+   "question": "(3)",
+   "choices": [
+    "so that",
+    "unless",
+    "because",
+    "if"
+   ],
+   "answer": 1,
+   "explanation_th": "unless = ถ้าไม่ ถ้าเราไม่เปลี่ยนนิสัย อาจมีพลาสติกมากกว่าปลา"
+  },
+  {
+   "id": "em4-cloze-0009",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "present-perfect",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P02",
+   "question": "(4)",
+   "choices": [
+    "to ban",
+    "banning",
+    "banned",
+    "ban"
+   ],
+   "answer": 2,
+   "explanation_th": "have already + V3 (Present Perfect) จึงใช้ banned"
+  },
+  {
+   "id": "em4-cloze-0010",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "cloze",
+   "topic": "gerund",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-cloze-P02",
+   "question": "(5)",
+   "choices": [
+    "brought",
+    "bring",
+    "to bring",
+    "bringing"
+   ],
+   "answer": 3,
+   "explanation_th": "หลังบุพบท by ต้องใช้ V-ing: by bringing"
+  },
+  {
+   "id": "em4-err-0001",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Each of the students [have] [to bring] a dictionary [to] class [tomorrow].",
+   "choices": [
+    "have",
+    "to bring",
+    "to",
+    "tomorrow"
+   ],
+   "answer": 0,
+   "explanation_th": "Each of + พหูพจน์ ถือเป็นเอกพจน์ ต้องใช้ has"
+  },
+  {
+   "id": "em4-err-0002",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "past-simple",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Last Saturday my father went [to] the city [with] my uncle [and] [buyed] a new car.",
+   "choices": [
+    "to",
+    "with",
+    "and",
+    "buyed"
+   ],
+   "answer": 3,
+   "explanation_th": "buy เป็นกริยาอปกติ ช่องที่ 2 คือ bought"
+  },
+  {
+   "id": "em4-err-0003",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "comparison",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? My new phone is [much] [more cheaper] [than] the one I [had] before.",
+   "choices": [
+    "much",
+    "more cheaper",
+    "than",
+    "had"
+   ],
+   "answer": 1,
+   "explanation_th": "cheap เป็นคำสั้น ขั้นกว่าคือ cheaper ไม่ต้องมี more"
+  },
+  {
+   "id": "em4-err-0004",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "preposition",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? She [is good] [in] playing the piano, and she [practises] every [evening].",
+   "choices": [
+    "is good",
+    "in",
+    "practises",
+    "evening"
+   ],
+   "answer": 1,
+   "explanation_th": "good ใช้กับบุพบท at: be good at = เก่งเรื่อง"
+  },
+  {
+   "id": "em4-err-0005",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "gerund-infinitive",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The weather [was] [so] nice [that] we decided [going] to the beach.",
+   "choices": [
+    "was",
+    "so",
+    "that",
+    "going"
+   ],
+   "answer": 3,
+   "explanation_th": "decide ตามด้วย to V1: decided to go"
+  },
+  {
+   "id": "em4-err-0006",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "articles",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? My uncle is [an] engineer and he works [for] [a] international company in [Rayong].",
+   "choices": [
+    "an",
+    "for",
+    "a",
+    "Rayong"
+   ],
+   "answer": 2,
+   "explanation_th": "international ขึ้นต้นด้วยเสียงสระ ต้องใช้ an ไม่ใช่ a"
+  },
+  {
+   "id": "em4-err-0007",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "passive-voice",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The new hospital [was build] [by] the government [and] opened [last year].",
+   "choices": [
+    "was build",
+    "by",
+    "and",
+    "last year"
+   ],
+   "answer": 0,
+   "explanation_th": "Passive ต้องเป็น was + V3: was built"
+  },
+  {
+   "id": "em4-err-0008",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [Neither] Tom [nor] his friends [has] finished [their] homework yet.",
+   "choices": [
+    "Neither",
+    "nor",
+    "has",
+    "their"
+   ],
+   "answer": 2,
+   "explanation_th": "Neither...nor กริยาผันตามคำนามที่อยู่ใกล้ (his friends เป็นพหูพจน์) จึงใช้ have"
+  },
+  {
+   "id": "em4-err-0009",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "conditionals",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? If I [will have] more free time, I [will join] the school band [and] learn [to play] the drums.",
+   "choices": [
+    "will have",
+    "will join",
+    "and",
+    "to play"
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยค If ใน Conditional แบบที่ 1 ใช้ Present Simple: If I have"
+  },
+  {
+   "id": "em4-err-0010",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "error",
+   "topic": "countable-uncountable",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The teacher gave us [a lot of] [informations] [about] the trip [to] Ayutthaya.",
+   "choices": [
+    "a lot of",
+    "informations",
+    "about",
+    "to"
+   ],
+   "answer": 1,
+   "explanation_th": "information นับไม่ได้ ไม่เติม s ต้องเป็น information"
+  },
+  {
+   "id": "em4-read-0001",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "em4-read-P01",
+   "question": "Who can join the science fair?",
+   "choices": [
+    "only Mathayom 3 students",
+    "Mathayom 1–3 students",
+    "all students in the province",
+    "teachers only"
+   ],
+   "answer": 1,
+   "explanation_th": "ประกาศระบุ Open to: Mathayom 1–3 students"
+  },
+  {
+   "id": "em4-read-0002",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "em4-read-P01",
+   "question": "What is the latest date to hand in a project plan?",
+   "choices": [
+    "3 February",
+    "1 March",
+    "the provincial competition day",
+    "15 January"
+   ],
+   "answer": 3,
+   "explanation_th": "deadline = วันสุดท้ายที่ส่งได้ ประกาศเขียนว่าส่งแผนโครงงานภายในวันศุกร์ที่ 15 มกราคม ส่วน 3 February คือวันจัดงาน ไม่ใช่วันส่งแผน"
+  },
+  {
+   "id": "em4-read-0003",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-read-P01",
+   "question": "A team plans to show how burning rubbish makes smoke. What must they do first?",
+   "choices": [
+    "get approval from the science department",
+    "find a fourth team member",
+    "pay a fee in Room 304",
+    "move their project to the school hall"
+   ],
+   "answer": 0,
+   "explanation_th": "โครงงานที่ใช้ไฟต้องได้รับอนุมัติจากฝ่ายวิทยาศาสตร์ก่อน"
+  },
+  {
+   "id": "em4-read-0004",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-read-P01",
+   "question": "What will the winning team receive that other prize winners will NOT?",
+   "choices": [
+    "a book voucher",
+    "a certificate",
+    "a place in the provincial competition",
+    "a teacher adviser"
+   ],
+   "answer": 2,
+   "explanation_th": "สามอันดับแรกได้เกียรติบัตรและบัตรหนังสือเหมือนกัน แต่ทีมชนะเลิศได้ไปแข่งระดับจังหวัด"
+  },
+  {
+   "id": "em4-read-0005",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-read-P01",
+   "question": "The word 'represent' in the notice is closest in meaning to ___.",
+   "choices": [
+    "say no to",
+    "pay for",
+    "draw a picture of",
+    "act on behalf of"
+   ],
+   "answer": 3,
+   "explanation_th": "represent our school = เป็นตัวแทนโรงเรียน ใกล้กับ act on behalf of"
+  },
+  {
+   "id": "em4-read-0006",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-read-P02",
+   "question": "What is the passage mainly about?",
+   "choices": [
+    "how to cook Thai food for foreign visitors at home",
+    "a girl who helped a food stall by making an English menu",
+    "why night markets are popular with people in Khon Kaen",
+    "a Canadian teacher who opened a food stall in Thailand"
+   ],
+   "answer": 1,
+   "explanation_th": "ทั้งเรื่องเล่าว่ามะลิทำเมนูภาษาอังกฤษแล้วช่วยให้ร้านของป้าขายดีขึ้น ครูชาวแคนาดาเป็นแค่คนช่วยแก้คำผิด ไม่ใช่ใจความหลัก"
+  },
+  {
+   "id": "em4-read-0007",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "em4-read-P02",
+   "question": "Why did foreign visitors often walk away from the stall at first?",
+   "choices": [
+    "They could not understand the menu.",
+    "They thought the food was too expensive.",
+    "They had to wait too long for a table.",
+    "They did not like the photos of the food."
+   ],
+   "answer": 0,
+   "explanation_th": "เมนูเดิมมีแต่ภาษาไทย นักท่องเที่ยวจึงไม่รู้ว่าจะสั่งอะไรแล้วเดินจากไป ส่วนรูปอาหารมีในเมนูใหม่ที่ทำทีหลัง"
+  },
+  {
+   "id": "em4-read-0008",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-read-P02",
+   "question": "Two months after the new menu appeared, how many dishes was the stall selling to foreign visitors each weekend?",
+   "choices": [
+    "fifteen",
+    "thirty",
+    "seventy",
+    "one hundred"
+   ],
+   "answer": 2,
+   "explanation_th": "บทอ่านบอกว่าสองเดือนหลังมีเมนูใหม่ ร้านขายได้เจ็ดสิบจาน (seventy) ส่วน thirty คือจำนวนก่อนมีเมนูใหม่ และ fifteen คืออายุของมะลิ"
+  },
+  {
+   "id": "em4-read-0009",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "reference",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "em4-read-P02",
+   "question": "In the sentence 'Soon the other stall owners asked Mali to write menus for them too,' the word 'them' refers to ___.",
+   "choices": [
+    "the foreign visitors",
+    "the new menus",
+    "the dishes",
+    "the other stall owners"
+   ],
+   "answer": 3,
+   "explanation_th": "them หมายถึงเจ้าของร้านอื่น ๆ ที่มาขอให้มะลิเขียนเมนูให้ร้านของพวกเขาด้วย"
+  },
+  {
+   "id": "em4-read-0010",
+   "level": "entrance-m4",
+   "exam": "entrance-m4",
+   "part": "reading",
+   "topic": "attitude",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": "em4-read-P02",
+   "question": "How does Mali feel about English now?",
+   "choices": [
+    "She studies it only because of her exams.",
+    "She enjoys using it to communicate with others.",
+    "She is too embarrassed to write it again.",
+    "She thinks it is less useful than cooking."
+   ],
+   "answer": 1,
+   "explanation_th": "มะลิบอกว่าตอนนี้เรียนภาษาอังกฤษเพราะชอบคุยกับคนจากหลายประเทศ ส่วนการเรียนเพื่อสอบอย่างเดียวเป็นความคิดเมื่อก่อน (used to)"
+  }
+ ]
+}

@@ -1,0 +1,720 @@
+{
+ "passages": [
+  {
+   "id": "uni-conv-P03",
+   "type": "dialogue",
+   "exam": "a-level-eng",
+   "title": "A Group Project Problem",
+   "text": "Tan: Have you finished your part of the presentation?\nJune: Almost. (1) ___\nTan: What's wrong?\nJune: I can't find any reliable data on plastic recycling in Thailand.\nTan: (2) ___ The Pollution Control Department publishes annual reports.\nJune: Really? (3) ___\nTan: Sure. I'll send you the link after class.\nJune: Thanks. By the way, Ken still hasn't sent his slides.\nTan: (4) ___ The deadline is tomorrow.\nJune: I know. Maybe we should call him tonight.\nTan: Good idea. (5) ___\nJune: OK, let's do it at eight."
+  },
+  {
+   "id": "uni-tc-P03",
+   "type": "text-completion",
+   "exam": "a-level-eng",
+   "title": "Why Some Languages Disappear",
+   "text": "Linguists estimate that around 7,000 languages are spoken in the world today, but nearly half of them are (1) ___. A language usually dies when parents stop passing it on to their children, often because another language offers better jobs or education. (2) ___ When the last fluent speaker dies, knowledge of local plants, history and traditions may be lost (3) ___. Fortunately, communities and researchers are fighting back. They are recording elders, creating dictionaries and teaching children through apps. (4) ___ these efforts, some languages that were once in decline, such as Maori in New Zealand, are now (5) ___ new speakers."
+  },
+  {
+   "id": "uni-po-P01",
+   "type": "paragraph-organization",
+   "exam": "a-level-eng",
+   "title": "How a Vaccine Is Developed",
+   "text": "Put sentences A–E in the correct order to make a paragraph.\nA. If these early results are positive, the vaccine is then tested on a small group of human volunteers.\nB. Developing a new vaccine is a long process that usually takes many years.\nC. Only after it has passed all of these stages can the vaccine be approved for public use.\nD. First, scientists study the virus in the laboratory and test possible vaccines on cells and animals.\nE. Later, much larger trials involving thousands of people check that it is both safe and effective."
+  },
+  {
+   "id": "uni-po-P02",
+   "type": "paragraph-organization",
+   "exam": "a-level-eng",
+   "title": "The Rise of Bubble Tea",
+   "text": "Put sentences A–E in the correct order to make a paragraph.\nA. From there, the drink spread quickly across Asia during the 1990s.\nB. Today, bubble tea shops can be found in almost every major city in the world.\nC. Bubble tea, a sweet drink with chewy tapioca balls, was invented in Taiwan in the 1980s.\nD. However, the growing number of these shops has also raised concerns about how much sugar people are drinking.\nE. Later, it reached North America and Europe, where it became especially popular among students."
+  },
+  {
+   "id": "uni-read-P03",
+   "type": "reading",
+   "exam": "a-level-eng",
+   "title": "Product Review: SoundGo Wireless Earbuds",
+   "text": "★★★★☆ SoundGo X2 Wireless Earbuds – 1,990 baht\nReviewed by Nattapong K.\n\nI bought the X2 three weeks ago to replace my old wired headphones, and overall I'm impressed. The sound is clear and the bass is strong, especially for the price. Pairing with my phone took less than ten seconds. The battery lasts about six hours, and the charging case gives three extra full charges, which is more than enough for my daily bus journey to university.\n\nHowever, the earbuds are not perfect. The touch controls are too sensitive: I often pause my music by accident when adjusting them. Also, the microphone picks up a lot of background noise, so people on video calls sometimes can't hear me clearly. If you mainly want earbuds for music, I'd definitely recommend the X2. If you need them for online meetings, you may want to spend a little more on a model with noise-cancelling microphones."
+  },
+  {
+   "id": "uni-read-P04",
+   "type": "reading",
+   "exam": "a-level-eng",
+   "title": "Chart: How Students Get to School",
+   "text": "The table below (fictional data) shows the results of a 2026 survey of 1,200 upper-secondary students in one province.\n\nMode of transport | Urban students (%) | Rural students (%)\nMotorcycle (ridden by a parent) | 22 | 41\nSchool van | 18 | 27\nPublic bus / BTS / MRT | 35 | 4\nCar | 15 | 8\nBicycle or walking | 10 | 20\n\nNote: Students who use more than one mode were asked to choose the one they use most often."
+  },
+  {
+   "id": "uni-read-P05",
+   "type": "reading",
+   "exam": "a-level-eng",
+   "title": "The Science of Forgetting",
+   "text": "In the 1880s, the German psychologist Hermann Ebbinghaus carried out an unusual experiment on himself. He memorised long lists of meaningless syllables, such as 'WID' and 'ZOF', and then tested how many he could remember after different periods of time. His results produced what is now called the 'forgetting curve'. It shows that we forget new information very quickly at first, losing much of it within a day, after which the rate of forgetting slows down.\n\nEbbinghaus also discovered something more encouraging. Each time he reviewed a list, he forgot it more slowly than before. This finding is the basis of a technique known as spaced repetition. Rather than studying a topic many times in one night, learners review it at increasing intervals: perhaps after one day, then three days, then a week. Each review strengthens the memory and makes it last longer.\n\nModern research supports these ideas. Studies have shown that students who space out their study sessions remember more in final exams than those who 'cram' the night before, even when both groups spend the same total amount of time studying. Many language-learning apps now use computer programs to decide exactly when each word should appear again, based on how well the user remembered it last time.\n\nOf course, spaced repetition is not a magic solution. It works best for facts and vocabulary, and it requires planning, which many students find difficult. Nevertheless, the message from more than a century of research is clear: when it comes to memory, how you study matters as much as how long you study."
+  }
+ ],
+ "questions": [
+  {
+   "id": "uni-conv-0011",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "conversation",
+   "topic": "problems",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P03",
+   "question": "(1)",
+   "choices": [
+    "It was easy.",
+    "I'm having a bit of trouble, though.",
+    "I've finished everything.",
+    "I didn't start."
+   ],
+   "answer": 1,
+   "explanation_th": "ทันถามต่อว่ามีปัญหาอะไร แสดงว่าจูนบอกว่ามีปัญหา"
+  },
+  {
+   "id": "uni-conv-0012",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "conversation",
+   "topic": "suggestions",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-conv-P03",
+   "question": "(2)",
+   "choices": [
+    "Ask Ken to do it.",
+    "Let's change the topic.",
+    "Why don't you check government sources?",
+    "Data isn't important."
+   ],
+   "answer": 2,
+   "explanation_th": "ประโยคต่อมาแนะนำรายงานของกรมควบคุมมลพิษ ซึ่งเป็นแหล่งข้อมูลของรัฐ"
+  },
+  {
+   "id": "uni-conv-0013",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P03",
+   "question": "(3)",
+   "choices": [
+    "Why do they publish them?",
+    "Are they in Thai?",
+    "Could you show me where to find them?",
+    "Did you write them?"
+   ],
+   "answer": 2,
+   "explanation_th": "ทันตอบว่าจะส่งลิงก์ให้ จึงเป็นการขอให้ช่วยหาให้"
+  },
+  {
+   "id": "uni-conv-0014",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "conversation",
+   "topic": "expressing-concern",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-conv-P03",
+   "question": "(4)",
+   "choices": [
+    "I sent mine last week.",
+    "He's very fast.",
+    "That's great news.",
+    "That's worrying."
+   ],
+   "answer": 3,
+   "explanation_th": "เคนยังไม่ส่งงานทั้งที่พรุ่งนี้กำหนดส่ง จึงน่าเป็นห่วง"
+  },
+  {
+   "id": "uni-conv-0015",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "conversation",
+   "topic": "agreeing",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-conv-P03",
+   "question": "(5)",
+   "choices": [
+    "Let's call him together after dinner.",
+    "Calling is expensive.",
+    "I don't have his number.",
+    "He never answers."
+   ],
+   "answer": 0,
+   "explanation_th": "จูนตอบตกลงให้โทรตอนสองทุ่ม จึงเป็นการชวนโทรด้วยกันหลังอาหารเย็น"
+  },
+  {
+   "id": "uni-tc-0011",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "text-completion",
+   "topic": "vocabulary",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P03",
+   "question": "(1)",
+   "choices": [
+    "dangerous",
+    "endangered",
+    "enlarged",
+    "entertained"
+   ],
+   "answer": 1,
+   "explanation_th": "endangered = ใกล้สูญพันธุ์ ใช้กับภาษาได้"
+  },
+  {
+   "id": "uni-tc-0012",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "text-completion",
+   "topic": "sentence-insertion",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": "uni-tc-P03",
+   "question": "(2)",
+   "choices": [
+    "This loss matters because a language carries a community's knowledge.",
+    "Dictionaries are expensive to print.",
+    "Children usually learn languages quickly.",
+    "English is the most popular second language."
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยคถัดไปพูดถึงความรู้ท้องถิ่นที่สูญหาย จึงต้องปูว่าการสูญภาษามีผลเพราะภาษาเก็บความรู้ของชุมชน"
+  },
+  {
+   "id": "uni-tc-0013",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "text-completion",
+   "topic": "collocation",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P03",
+   "question": "(3)",
+   "choices": [
+    "whenever",
+    "forever",
+    "ever",
+    "never"
+   ],
+   "answer": 1,
+   "explanation_th": "be lost forever = สูญหายไปตลอดกาล"
+  },
+  {
+   "id": "uni-tc-0014",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "text-completion",
+   "topic": "phrases",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P03",
+   "question": "(4)",
+   "choices": [
+    "In spite of",
+    "Instead of",
+    "Thanks to",
+    "Despite"
+   ],
+   "answer": 2,
+   "explanation_th": "ผลดีเกิดจากความพยายามเหล่านี้ ใช้ Thanks to (Despite/In spite of ให้ความหมายขัดแย้ง)"
+  },
+  {
+   "id": "uni-tc-0015",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "text-completion",
+   "topic": "word-form",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-tc-P03",
+   "question": "(5)",
+   "choices": [
+    "gain",
+    "gains",
+    "gained",
+    "gaining"
+   ],
+   "answer": 3,
+   "explanation_th": "are now ___ new speakers มีกรรมตามหลังและบอกสิ่งที่กำลังเกิดขึ้น จึงใช้ are + V-ing (Present Continuous) gaining new speakers = กำลังมีผู้พูดเพิ่มขึ้น"
+  },
+  {
+   "id": "uni-po-0001",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P01",
+   "question": "Which sentence should come first?",
+   "choices": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 1,
+   "explanation_th": "ประโยค B เป็นประโยคใจความหลัก บอกภาพรวมว่าการพัฒนาวัคซีนใช้เวลานาน"
+  },
+  {
+   "id": "uni-po-0002",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P01",
+   "question": "Which sentence should come second?",
+   "choices": [
+    "A",
+    "C",
+    "D",
+    "E"
+   ],
+   "answer": 2,
+   "explanation_th": "ประโยค D ขึ้นต้นด้วย First บอกขั้นตอนแรก"
+  },
+  {
+   "id": "uni-po-0003",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P01",
+   "question": "Which sentence should come third?",
+   "choices": [
+    "A",
+    "C",
+    "D",
+    "E"
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยค A มีคำว่า these early results อ้างถึงผลทดลองในห้องแล็บของประโยคก่อนหน้า"
+  },
+  {
+   "id": "uni-po-0004",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P01",
+   "question": "Which sentence should come fourth?",
+   "choices": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "answer": 3,
+   "explanation_th": "ประโยค E มีคำว่า Later และ much larger trials จึงต่อจากการทดลองกลุ่มเล็ก"
+  },
+  {
+   "id": "uni-po-0005",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P01",
+   "question": "Which sentence should come last?",
+   "choices": [
+    "A",
+    "C",
+    "D",
+    "E"
+   ],
+   "answer": 1,
+   "explanation_th": "ประโยค C มีคำว่า all of these stages (ทุกขั้นตอนเหล่านี้) จึงต้องอยู่หลังขั้นตอนทั้งหมด"
+  },
+  {
+   "id": "uni-po-0006",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P02",
+   "question": "Which sentence should come first?",
+   "choices": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "answer": 2,
+   "explanation_th": "ประโยค C แนะนำว่าชานมไข่มุกคืออะไรและเกิดที่ไหน"
+  },
+  {
+   "id": "uni-po-0007",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P02",
+   "question": "Which sentence should come second?",
+   "choices": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยค A ขึ้นต้นด้วย From there หมายถึงจากไต้หวันในประโยคก่อน"
+  },
+  {
+   "id": "uni-po-0008",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P02",
+   "question": "Which sentence should come third?",
+   "choices": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "answer": 3,
+   "explanation_th": "ประโยค E ขึ้นต้นด้วย Later บอกว่าไปถึงอเมริกาเหนือและยุโรป ต่อจากเอเชีย"
+  },
+  {
+   "id": "uni-po-0009",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-po-P02",
+   "question": "Which sentence should come fourth?",
+   "choices": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "answer": 1,
+   "explanation_th": "ประโยค B บอกสถานะปัจจุบัน (Today) ว่ามีร้านชานมไข่มุกทั่วโลก และต้องมาก่อนประโยค D เพราะ D อ้างถึง these shops"
+  },
+  {
+   "id": "uni-po-0010",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": "uni-po-P02",
+   "question": "Which sentence should come last?",
+   "choices": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 3,
+   "explanation_th": "ประโยค D มีคำว่า these shops ซึ่งหมายถึงร้านชานมไข่มุกในประโยค B จึงต้องตามหลัง B และ However เปลี่ยนไปพูดถึงข้อกังวลเรื่องน้ำตาล"
+  },
+  {
+   "id": "uni-read-0011",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "attitude",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-read-P03",
+   "question": "What is the reviewer's overall opinion of the earbuds?",
+   "choices": [
+    "generally positive",
+    "completely neutral",
+    "angry about the price",
+    "very disappointed"
+   ],
+   "answer": 0,
+   "explanation_th": "ให้ 4 ดาวและบอกว่า overall I'm impressed"
+  },
+  {
+   "id": "uni-read-0012",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-read-P03",
+   "question": "How long can the earbuds play music on one charge without using the case?",
+   "choices": [
+    "about ten hours",
+    "about three hours",
+    "about six hours",
+    "about eighteen hours"
+   ],
+   "answer": 2,
+   "explanation_th": "The battery lasts about six hours (ไม่นับการชาร์จจากเคส)"
+  },
+  {
+   "id": "uni-read-0013",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P03",
+   "question": "Which problem does the reviewer mention?",
+   "choices": [
+    "Pairing takes too long.",
+    "The case is too heavy.",
+    "The sound quality is poor.",
+    "The touch controls react too easily."
+   ],
+   "answer": 3,
+   "explanation_th": "The touch controls are too sensitive = ตอบสนองง่ายเกินไป"
+  },
+  {
+   "id": "uni-read-0014",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P03",
+   "question": "Who would probably be LEAST satisfied with the X2?",
+   "choices": [
+    "a student who listens to music on the bus",
+    "a worker who joins many video meetings",
+    "someone with a small budget",
+    "someone who wants strong bass"
+   ],
+   "answer": 1,
+   "explanation_th": "ไมโครโฟนรับเสียงรบกวนมาก คนที่ประชุมวิดีโอบ่อยจึงพอใจน้อยที่สุด"
+  },
+  {
+   "id": "uni-read-0015",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P03",
+   "question": "In the review, 'picks up' is closest in meaning to ___.",
+   "choices": [
+    "improves",
+    "collects from a place",
+    "detects",
+    "lifts"
+   ],
+   "answer": 2,
+   "explanation_th": "microphone picks up background noise = ไมโครโฟนรับ/จับเสียงรบกวน (detects)"
+  },
+  {
+   "id": "uni-read-0016",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "visual-data",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": "uni-read-P04",
+   "question": "Which is the most common way for urban students to get to school?",
+   "choices": [
+    "motorcycle",
+    "public transport",
+    "school van",
+    "car"
+   ],
+   "answer": 1,
+   "explanation_th": "นักเรียนในเมืองใช้รถสาธารณะมากที่สุด 35%"
+  },
+  {
+   "id": "uni-read-0017",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "visual-data",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P04",
+   "question": "Which mode shows the biggest difference between urban and rural students?",
+   "choices": [
+    "school van",
+    "bicycle or walking",
+    "car",
+    "public bus / BTS / MRT"
+   ],
+   "answer": 3,
+   "explanation_th": "รถสาธารณะ 35% กับ 4% ต่างกัน 31 จุด มากที่สุด"
+  },
+  {
+   "id": "uni-read-0018",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "visual-data",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P04",
+   "question": "Which statement is TRUE according to the table?",
+   "choices": [
+    "The percentage who cycle or walk is twice as high for rural students.",
+    "Most rural students use public transport to get to school.",
+    "The percentage who use a school van is higher for urban students.",
+    "More urban students travel by car than by motorcycle."
+   ],
+   "answer": 0,
+   "explanation_th": "ปั่นจักรยานหรือเดิน ชนบท 20% เมือง 10% เป็นสองเท่าพอดี ส่วนรถตู้โรงเรียน เมือง 18% น้อยกว่าชนบท 27% และในเมืองใช้รถยนต์ 15% น้อยกว่ามอเตอร์ไซค์ 22%"
+  },
+  {
+   "id": "uni-read-0019",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": "uni-read-P04",
+   "question": "What is the most likely reason for the low use of public transport by rural students?",
+   "choices": [
+    "Public transport is free in cities only.",
+    "Rural students dislike buses.",
+    "Public transport services are limited in rural areas.",
+    "Rural schools are closer to the BTS."
+   ],
+   "answer": 2,
+   "explanation_th": "สรุปได้ว่าพื้นที่ชนบทมีบริการขนส่งสาธารณะน้อย (BTS/MRT มีเฉพาะในเมือง)"
+  },
+  {
+   "id": "uni-read-0020",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B1",
+   "difficulty": 2,
+   "passageId": "uni-read-P04",
+   "question": "Students who use both a school van and a bus were asked to ___.",
+   "choices": [
+    "choose both answers",
+    "write their own answer",
+    "skip the question",
+    "choose the mode they use most"
+   ],
+   "answer": 3,
+   "explanation_th": "หมายเหตุใต้ตาราง: ให้เลือกแบบที่ใช้บ่อยที่สุด"
+  },
+  {
+   "id": "uni-read-0021",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P05",
+   "question": "Which is the best title for the passage?",
+   "choices": [
+    "Why Cramming Is the Best Way to Study",
+    "How Research on Forgetting Can Improve the Way We Study",
+    "Language Apps Are Replacing Teachers",
+    "Ebbinghaus: A Life in Germany"
+   ],
+   "answer": 1,
+   "explanation_th": "บทความเล่าการวิจัยเรื่องการลืม แล้วโยงไปสู่วิธีเรียนแบบเว้นระยะ"
+  },
+  {
+   "id": "uni-read-0022",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P05",
+   "question": "According to the forgetting curve, ___.",
+   "choices": [
+    "we forget at the same speed all the time",
+    "meaningless information is never forgotten",
+    "we forget most quickly soon after learning",
+    "we remember more after a week than after a day"
+   ],
+   "answer": 2,
+   "explanation_th": "ลืมเร็วมากในช่วงแรก แล้วอัตราการลืมช้าลง"
+  },
+  {
+   "id": "uni-read-0023",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": "uni-read-P05",
+   "question": "The word 'cram' in paragraph 3 means ___.",
+   "choices": [
+    "study a lot in a short time just before an exam",
+    "forget information quickly",
+    "use a language-learning app",
+    "review at increasing intervals"
+   ],
+   "answer": 0,
+   "explanation_th": "cram the night before = อัดอ่านหนังสือคืนก่อนสอบ"
+  },
+  {
+   "id": "uni-read-0024",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": "uni-read-P05",
+   "question": "In the studies mentioned in paragraph 3, the two groups of students ___.",
+   "choices": [
+    "took different final exams",
+    "used different apps",
+    "studied different subjects",
+    "spent the same total time studying"
+   ],
+   "answer": 3,
+   "explanation_th": "ย่อหน้าที่ 3 บอกว่าทั้งสองกลุ่มใช้เวลาอ่านรวมเท่ากัน (the same total amount of time) ต่างกันแค่กลุ่มหนึ่งแบ่งอ่านหลายครั้ง อีกกลุ่มอัดอ่านคืนก่อนสอบ"
+  },
+  {
+   "id": "uni-read-0025",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "reading",
+   "topic": "attitude",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": "uni-read-P05",
+   "question": "What is the author's attitude towards spaced repetition?",
+   "choices": [
+    "believes it solves every learning problem",
+    "supportive but aware of its limits",
+    "completely negative",
+    "uninterested"
+   ],
+   "answer": 1,
+   "explanation_th": "ย่อหน้าสุดท้ายบอกว่าไม่ใช่ทางวิเศษ ใช้ได้ดีกับคำศัพท์และต้องวางแผน แต่โดยรวมสนับสนุน"
+  }
+ ]
+}

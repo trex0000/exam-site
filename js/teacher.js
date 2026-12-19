@@ -9,7 +9,13 @@
   var NOTE_COLORS = [['เหลือง', '#fbe7a1'], ['ชมพู', '#f8cfd8'], ['ฟ้า', '#cfe3f6'], ['เขียว', '#d4ecd2'], ['ม่วง', '#e2d6f1']];
   var WB_COLORS = [['น้ำเงิน', '#1f3a5c'], ['แดง', '#d64535'], ['เขียว', '#2e8b57'], ['ทอง', '#b8892c'], ['ดำ', '#222222']];
   var PART_NAMES = { 'vocabulary': 'Vocabulary', 'grammar': 'Grammar', 'conversation': 'Conversation', 'cloze': 'Cloze Test', 'error': 'Error Identification', 'reading': 'Reading Comprehension', 'question-response': 'Question–Response', 'text-completion': 'Text Completion', 'paragraph-organization': 'Paragraph Organization' };
-  var BANKS = [['p6', 'ป.6'], ['m2', 'ม.2'], ['m4', 'ม.4'], ['m5', 'ม.5'], ['m6', 'ม.6']];
+  var BANKS = [['p6', 'ป.6'], ['m2', 'ม.2'], ['m4', 'ม.4'], ['m5', 'ม.5'], ['m6', 'ม.6'],
+    // ข้อสอบเข้า: [รหัสคลัง, ชื่อชุด, หัวข้อ] ชื่อชุดต้องตรงกับ label ใน exams/index.json
+    ['entrance-m4', 'สอบเข้า ม.4', 'ข้อสอบเข้า ม.4'], ['tgat1', 'TGAT1', 'ข้อสอบเข้ามหาวิทยาลัย'], ['alevel', 'A-Level', 'ข้อสอบเข้ามหาวิทยาลัย']];
+  // ชุดข้อสอบเข้าของแถวคะแนนนี้ (คืนค่า undefined ถ้าเป็นชุดฝึกตามชั้น)
+  function fieldBank(s) { return BANKS.filter(function (b) { return b[2] && String(s.exam).indexOf(b[1] + ' ') === 0; })[0]; }
+  // ชุดข้อสอบเข้ามีชื่อพาร์ตซ้ำกับชุดฝึกตามชั้น จึงแสดงชื่อสนามกำกับ
+  function setName(s) { return fieldBank(s) ? s.exam : s.part; }
 
   var db, page = 'desk';
   function $(id) { return document.getElementById(id); }
@@ -523,6 +529,8 @@
     if (g.options.length > 1) return;
     uniq(db.scores.map(function (x) { return x.grade; })).sort().forEach(function (v) { g.appendChild(new Option(v, v)); });
     uniq(db.scores.map(function (x) { return x.part; })).sort().forEach(function (v) { s.appendChild(new Option(v, v)); });
+    var fb = BANKS.filter(function (b) { return db.scores.some(function (x) { return fieldBank(x) === b; }); });
+    if (fb.length) { var og = el('optgroup'); og.label = 'ข้อสอบเข้า'; fb.forEach(function (b) { og.appendChild(new Option(b[1] + ' ทุกพาร์ต', 'bank:' + b[0])); }); s.appendChild(og); }
     ['f-grade', 'f-set', 'f-range', 'f-hidden'].forEach(function (id) { $(id).addEventListener('change', renderScores); });
     $('f-q').addEventListener('input', renderScores);
   }
@@ -530,7 +538,7 @@
   function filteredScores() {
     var g = $('f-grade').value, s = $('f-set').value, days = +$('f-range').value, q = $('f-q').value.trim(), showH = $('f-hidden').checked, now = Date.now();
     return db.scores.filter(function (x) {
-      return (showH || !x.hidden) && (!g || x.grade === g) && (!s || x.part === s) && (!days || now - new Date(x.sentAt) < days * 864e5) && (!q || x.nick.indexOf(q) >= 0);
+      return (showH || !x.hidden) && (!g || x.grade === g) && (!s || (s.indexOf('bank:') ? x.part === s : (fieldBank(x) || [])[0] === s.slice(5))) && (!days || now - new Date(x.sentAt) < days * 864e5) && (!q || x.nick.indexOf(q) >= 0);
     });
   }
   var sortKey = 'sentAt', sortDir = -1;
@@ -558,7 +566,7 @@
       r.appendChild(el('td', 'meta', shortDate(s.sentAt)));
       r.appendChild(el('td', null, s.nick));
       r.appendChild(el('td', null, s.grade));
-      r.appendChild(el('td', null, s.part));
+      r.appendChild(el('td', null, setName(s)));
       var sc = el('td', 'num'); var pill = el('span', 'pill' + (pct >= .8 ? ' hi' : pct < .5 ? ' low' : ''), s.score + '/' + s.total); sc.appendChild(pill); r.appendChild(sc);
       r.appendChild(el('td', 'meta', s.timeUsed));
       var act = el('td', 'acts');
@@ -693,7 +701,7 @@
       hit.addEventListener('pointerenter', function () {
         tip.hidden = false; tip.textContent = '';
         tip.appendChild(el('b', null, r.score + '/' + r.total + ' (' + Math.round(100 * r.score / r.total) + '%)'));
-        tip.appendChild(el('div', null, r.part)); tip.appendChild(el('div', 'meta', shortDate(r.sentAt)));
+        tip.appendChild(el('div', null, setName(r))); tip.appendChild(el('div', 'meta', shortDate(r.sentAt)));
         tip.style.left = (cx / W * 100) + '%'; tip.style.top = (cy / H * 100) + '%';
       });
       hit.addEventListener('pointerleave', function () { tip.hidden = true; });
@@ -769,7 +777,12 @@
   function loadBank() {
     var sel = $('b-level');
     if (!sel.options.length) {
-      BANKS.forEach(function (b) { sel.appendChild(new Option(b[1], b[0])); });
+      var groups = {};
+      BANKS.forEach(function (b) {
+        var to = sel;
+        if (b[2]) { to = groups[b[2]]; if (!to) { to = groups[b[2]] = el('optgroup'); to.label = b[2]; sel.appendChild(to); } }
+        to.appendChild(new Option(b[1], b[0]));
+      });
       sel.addEventListener('change', function () { bankLevel = sel.value; $('b-part').length = 1; loadBank(); });
       $('b-part').addEventListener('change', renderBank); $('b-q').addEventListener('input', renderBank);
     }

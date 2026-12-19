@@ -122,7 +122,14 @@
   /* ---------------- หน้าข้อสอบ ---------------- */
   var exam, flat = [], answers = [], cur = 0, startAt = 0, timerId = null, student = null, lastPayload = null, shownPassage = null;
   // เครื่องมือระหว่างทำข้อสอบ: ไฮไลต์ ปากกา ตัดตัวเลือก ปักธง
-  var tool = null, flags = [], outs = [], passageNodes = {}, qNodes = [], penNodes = [], docBound = false;
+  var tool = null, flags = [], outs = [], passageNodes = {}, qNodes = [], penNodes = [], docBound = false, extraMin = 0;
+  // สีและขนาดของปากกา/ไฮไลต์ (จำไว้ในเครื่อง)
+  var PEN_COLORS = [['แดง', '#d64535'], ['น้ำเงิน', '#2f62c9'], ['เขียว', '#2e8b57'], ['ดำ', 'ink']];
+  var PEN_SIZES = [['เล็ก', 2], ['กลาง', 4], ['ใหญ่', 7]];
+  var HL_COLORS = [['เหลือง', 'rgba(250, 214, 92, .6)'], ['เขียว', 'rgba(140, 215, 140, .55)'], ['ชมพู', 'rgba(245, 150, 190, .5)'], ['ฟ้า', 'rgba(130, 190, 245, .5)']];
+  var HL_SIZES = [['บาง', '38%'], ['กลาง', '62%'], ['เต็ม', '100%']];
+  var ink = { pen: '#d64535', penW: 4, hl: 'rgba(250, 214, 92, .6)', hlH: '100%' };
+  try { var savedInk = JSON.parse(localStorage.getItem('ui.ink') || 'null'); if (savedInk) for (var ik in ink) if (savedInk[ik] != null) ink[ik] = savedInk[ik]; } catch (e) { /* ignore */ }
 
   function fail(msg) { $('error-text').textContent = msg; show('screen-error'); }
 
@@ -208,6 +215,7 @@
       p.questions.forEach(function (q) { flat.push({ part: pi, q: q }); });
     });
     answers = flat.map(function () { return null; });
+    extraMin = 0;
     flags = []; outs = []; qNodes = []; penNodes = []; passageNodes = {}; tool = null; shownPassage = null;
     cur = -1;
     $('exam-title').textContent = exam.title;
@@ -232,6 +240,17 @@
     $('prev').addEventListener('click', function () { go(cur - 1); });
     $('next').addEventListener('click', function () { go(cur + 1); });
     $('submit').addEventListener('click', submit);
+    $('extra').addEventListener('click', function () {
+      // เพิ่มเวลาครั้งละ 5 นาที (ครูเห็นในชีตว่าเพิ่มไปเท่าไร)
+      extraMin += 5;
+      exam.timeLimitMin = (exam.timeLimitMin || 0) + 5;
+      $('extra').textContent = '+5 นาที';
+      $('extra').title = 'เพิ่มเวลาแล้ว ' + extraMin + ' นาที · กดเพื่อเพิ่มอีก 5 นาที';
+      $('extra').classList.add('used');
+      tick();
+      var tb = $('timer-box');
+      tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump');
+    });
     setupTools();
     window.addEventListener('beforeunload', guardLeave);
 
@@ -310,12 +329,12 @@
       fitPen(c);
       drawing = true; c.setPointerCapture(e.pointerId);
       var p = pos(e); lastX = p[0]; lastY = p[1];
-      var g = c.getContext('2d'); g.beginPath(); g.arc(lastX, lastY, 1.2, 0, 7); g.fillStyle = penColor(); g.fill();
+      var g = c.getContext('2d'); g.beginPath(); g.arc(lastX, lastY, ink.penW / 2, 0, 7); g.fillStyle = penColor(); g.fill();
     });
     c.addEventListener('pointermove', function (e) {
       if (!drawing) return;
       var p = pos(e), g = c.getContext('2d');
-      g.strokeStyle = penColor(); g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = penColor(); g.lineWidth = ink.penW; g.lineCap = 'round'; g.lineJoin = 'round';
       g.beginPath(); g.moveTo(lastX, lastY); g.lineTo(p[0], p[1]); g.stroke();
       lastX = p[0]; lastY = p[1]; c.dataset.ink = '1';
     });
@@ -323,7 +342,42 @@
     c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
     return c;
   }
-  function penColor() { return getComputedStyle(document.documentElement).getPropertyValue('--pen').trim() || '#c4463a'; }
+  function penColor() {
+    return ink.pen === 'ink' ? getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#26303c' : ink.pen;
+  }
+  function saveInk() { try { localStorage.setItem('ui.ink', JSON.stringify(ink)); } catch (e) { /* ignore */ } }
+
+  // แถบเลือกสี/ขนาด แสดงเมื่อเปิดปากกาหรือไฮไลต์
+  function renderOpts() {
+    var box = $('t-opts');
+    $('t-hl').querySelector('.sw').style.background = ink.hl;
+    $('t-pen').querySelector('.sw').style.background = penColor();
+    box.textContent = '';
+    box.hidden = !tool;
+    if (!tool) return;
+    var isPen = tool === 'pen';
+    var colors = isPen ? PEN_COLORS : HL_COLORS, sizes = isPen ? PEN_SIZES : HL_SIZES;
+    var cKey = isPen ? 'pen' : 'hl', sKey = isPen ? 'penW' : 'hlH';
+    box.appendChild(el('span', 'opt-label', 'สี'));
+    colors.forEach(function (c) {
+      var b = el('button', 'swatch' + (ink[cKey] === c[1] ? ' on' : ''));
+      b.type = 'button'; b.title = c[0]; b.setAttribute('aria-label', 'สี' + c[0]);
+      b.style.setProperty('--sw', c[1] === 'ink' ? 'var(--ink)' : c[1]);
+      b.addEventListener('click', function () { ink[cKey] = c[1]; saveInk(); renderOpts(); });
+      box.appendChild(b);
+    });
+    box.appendChild(el('span', 'opt-label', 'ขนาด'));
+    sizes.forEach(function (z) {
+      var b = el('button', 'size-btn' + (ink[sKey] === z[1] ? ' on' : ''));
+      b.type = 'button'; b.title = z[0]; b.setAttribute('aria-label', 'ขนาด' + z[0]);
+      var dot = el('i', isPen ? 'size-dot' : 'size-bar');
+      if (isPen) { dot.style.width = dot.style.height = (z[1] * 2 + 2) + 'px'; dot.style.background = penColor(); }
+      else { dot.style.height = z[1]; dot.style.background = ink.hl; }
+      b.appendChild(dot);
+      b.addEventListener('click', function () { ink[sKey] = z[1]; saveInk(); renderOpts(); });
+      box.appendChild(b);
+    });
+  }
   // ปรับขนาด canvas ให้เท่าเนื้อหา โดยไม่ลบลายเส้นเดิม
   function fitPen(c) {
     if (!c || !c.parentNode) return;
@@ -361,6 +415,7 @@
       if (end < t.nodeValue.length) t.splitText(end);
       if (start > 0) t = t.splitText(start);
       var m = document.createElement('mark'); m.className = 'hl';
+      m.style.setProperty('--hc', ink.hl); m.style.setProperty('--hh', ink.hlH);
       t.parentNode.insertBefore(m, t); m.appendChild(t);
     });
     sel.removeAllRanges();
@@ -379,6 +434,7 @@
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
     $('q-card').setAttribute('data-tool', tool || '');
+    renderOpts();
     if (tool === 'pen') Array.prototype.forEach.call(document.querySelectorAll('#q-card canvas.pen'), fitPen);
     $('t-hint').textContent = tool === 'hl' ? 'ลากคลุมข้อความเพื่อไฮไลต์ · กดที่ไฮไลต์เพื่อลบ'
       : tool === 'pen' ? 'ขีดเขียนบนบทความหรือโจทย์ได้เลย · กดปากกาอีกครั้งเพื่อกลับไปเลือกคำตอบ'
@@ -387,6 +443,7 @@
 
   function setupTools() {
     var bar = $('toolbar');
+    renderOpts();
     // กันปุ่มแย่งโฟกัส จะได้ไม่ทำให้ข้อความที่ลากเลือกไว้หายก่อนไฮไลต์
     bar.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
     $('t-hl').addEventListener('click', function () {
@@ -600,7 +657,7 @@
     // 1 การส่ง = 1 แถวใน Sheet (ชุดหนึ่งคือพาร์ตเดียว)
     lastPayload = {
       grade: student.grade, nick: student.nick,
-      exam: exam.level + ' ' + exam.partName, timeUsed: fmtTime(secs),
+      exam: exam.level + ' ' + exam.partName, timeUsed: fmtTime(secs) + (extraMin ? ' (ขอเพิ่ม +' + extraMin + ' นาที)' : ''),
       parts: [{ part: exam.partName, score: score, total: flat.length, answers: detail.join(' | ') }]
     };
     send();

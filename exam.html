@@ -46,7 +46,10 @@
       <div class="card exam-head rise">
         <div class="exam-top">
           <div><b id="exam-title"></b><div class="meta" id="exam-who"></div></div>
-          <div class="timer" id="timer-box"><span class="clock">⏱</span><span id="timer">00:00</span></div>
+          <div class="timer-wrap">
+            <div class="timer" id="timer-box"><span class="clock">⏱</span><span id="timer">00:00</span></div>
+            <button type="button" class="extra-btn" id="extra" title="เพิ่มเวลาอีก 5 นาที">+5 นาที</button>
+          </div>
         </div>
         <div class="tabs" id="tabs"></div>
         <div class="progress"><i id="bar"></i></div>
@@ -59,6 +62,7 @@
         <span class="tool-sep"></span>
         <button type="button" class="tool" id="t-flag" aria-pressed="false" title="ปักธงไว้กลับมาดูทีหลัง (กด F)">⚑ ปักธง</button>
         <span class="tool-hint" id="t-hint">ปุ่มลัด: 1–4 เลือกคำตอบ · ← → เปลี่ยนข้อ</span>
+        <div class="tool-opts" id="t-opts" hidden></div>
       </div>
       <div class="card q-card rise" style="--d:60ms" id="q-card">
         <div class="passage" id="passage" hidden></div>

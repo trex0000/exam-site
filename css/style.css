@@ -557,7 +557,7 @@ u.ul { text-decoration: none; border-bottom: 2px solid var(--deep); padding: 0 1
 @media (max-width: 760px) { .tool-hint { display: none; } .tool { padding: 0 11px; font-size: 15px; } }
 @media (hover: none) { .tool-hint { display: none; } }
 
-mark.hl { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.hl { background: linear-gradient(to bottom, transparent calc(100% - var(--hh, 100%)), var(--hc, var(--hl)) 0); color: inherit; border-radius: 3px; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 [data-tool="hl"] .mark-zone { cursor: text; }
 [data-tool="hl"] mark.hl { cursor: pointer; }
 .p-inner, #q-body { position: relative; }
@@ -616,3 +616,35 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   [data-mode="dark"] .tabs button:hover:not(.on), [data-mode="dark"] .level-tabs button:hover:not(.on) { color: #c9d8ec; border-color: #5d7fa8; }
 }
 @media (prefers-reduced-motion: reduce) { .hero.swap blockquote, .hero.swap .q-th, .hero.swap .q-by { filter: none; } }
+
+/* แถบเลือกสี/ขนาดของปากกาและไฮไลต์ */
+.tool-opts { flex-basis: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 4px 2px; border-top: 1px dashed var(--line-strong); animation: fade 150ms ease both; }
+.opt-label { font-size: 14px; color: var(--ink-soft); margin: 0 2px 0 6px; }
+.opt-label:first-child { margin-left: 2px; }
+.swatch, .size-btn {
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid var(--line); padding: 0;
+  display: grid; place-items: center; background: var(--card);
+  transition: transform 160ms var(--ease-out), border-color 150ms ease, box-shadow 150ms ease;
+}
+.swatch { background: var(--sw); }
+.swatch:active, .size-btn:active { transform: scale(.92); }
+.swatch.on, .size-btn.on { border-color: var(--surface); box-shadow: 0 0 0 2px var(--deep); }
+[data-mode="dark"] .swatch.on, [data-mode="dark"] .size-btn.on { box-shadow: 0 0 0 2px #c9d8ec; }
+.size-dot { display: block; border-radius: 50%; }
+.size-bar { display: block; width: 18px; align-self: end; margin-bottom: 7px; border-radius: 2px; max-height: 16px; }
+
+/* ปุ่มเพิ่มเวลา */
+.timer-wrap { display: flex; align-items: center; gap: 8px; }
+.extra-btn {
+  height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 700;
+  border: 1px dashed var(--accent); background: var(--accent-soft); color: var(--accent-ink);
+  transition: transform 160ms var(--ease-out), background-color 150ms ease;
+}
+.extra-btn:active { transform: scale(.95); }
+.extra-btn.used { border-style: solid; }
+.timer.bump { animation: pop 300ms var(--ease-out); }
+@media (max-width: 560px) {
+  .tool-opts { gap: 5px; }
+  .swatch, .size-btn { width: 28px; height: 28px; }
+  .opt-label { margin-left: 2px; }
+}

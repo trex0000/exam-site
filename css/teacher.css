@@ -223,6 +223,7 @@
 .q-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .q-stat { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--ok); }
 .q-stat.low { color: var(--bad); }
+.q-stat.none { color: var(--ink-soft); font-weight: 400; font-style: italic; }
 .q-q { margin: 8px 0 4px; font-size: 18px; white-space: pre-line; }
 .q-ch { margin: 0 0 8px; padding-left: 26px; list-style: upper-alpha; font-size: 16px; color: var(--ink-soft); }
 .q-ch li.ans { color: var(--ok); font-weight: 700; }

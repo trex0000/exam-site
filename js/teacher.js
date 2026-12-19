@@ -714,7 +714,56 @@
   }
 
   /* =============== คลังโจทย์ (อ่านคลังจริงจาก data/*.json) =============== */
-  var bankCache = {}, bankLevel = 'p6';
+  var bankCache = {}, bankRaw = {}, bankLevel = 'p6';
+
+  // ลำดับข้อในห้องสอบ (ต้องตรงกับ applyEdits + buildExam + startExam ใน app.js)
+  function examOrder(level, part) {
+    var raw = bankRaw[level]; if (!raw) return [];
+    var edits = db.edits || {}, seen = {}, qs = [];
+    raw.questions.forEach(function (q) {
+      seen[q.id] = true; var e = edits[q.id];
+      if (e && e.hidden) return;
+      qs.push(e ? Object.assign({}, q, e) : q);
+    });
+    Object.keys(edits).forEach(function (id) {
+      var e = edits[id];
+      if (seen[id] || e.hidden || e.level !== level || !e.question || !Array.isArray(e.choices)) return;
+      qs.push(Object.assign({ id: id }, e));
+    });
+    var set = qs.filter(function (q) { return q.part === part; });
+    var groups = [], byPassage = {};
+    set.forEach(function (q, i) {
+      if (q.passageId) {
+        if (!byPassage[q.passageId]) { byPassage[q.passageId] = []; groups.push(byPassage[q.passageId]); }
+        byPassage[q.passageId].push(q.id);
+      } else {
+        var gi = Math.floor(i / 10);
+        if (!groups[gi]) groups[gi] = [];
+        groups[gi].push(q.id);
+      }
+    });
+    var flat = [];
+    groups.filter(Boolean).forEach(function (g) { flat = flat.concat(g); });
+    return flat;
+  }
+  // % ตอบถูกจริง: อ่านคอลัมน์คำตอบรายข้อ ("1:C ✓ | 2:B ✗") ของชุดนี้ แล้วจับคู่เลขข้อกับโจทย์
+  function bankStats(level) {
+    var label = (BANKS.filter(function (b) { return b[0] === level; })[0] || [])[1], out = {};
+    Object.keys(PART_NAMES).forEach(function (part) {
+      var name = label + ' ' + PART_NAMES[part], order = null;
+      visibleScores().forEach(function (s) {
+        if (s.exam !== name || !s.answers) return;
+        order = order || examOrder(level, part);
+        s.answers.split('|').forEach(function (cell) {
+          var m = /^\s*(\d+):.*?([✓✗])\s*$/.exec(cell); if (!m) return;
+          var id = order[Number(m[1]) - 1]; if (!id) return;
+          var st = out[id] || (out[id] = { n: 0, ok: 0 });
+          st.n++; if (m[2] === '✓') st.ok++;
+        });
+      });
+    });
+    return out;
+  }
   function loadBank() {
     var sel = $('b-level');
     if (!sel.options.length) {
@@ -725,6 +774,7 @@
     if (bankCache[bankLevel]) return renderBank();
     $('q-list').textContent = 'กำลังโหลด...';
     fetch('data/' + bankLevel + '.json').then(function (r) { return r.json(); }).then(function (d) {
+      bankRaw[bankLevel] = { passages: d.passages || [], questions: d.questions.slice() };
       Object.keys(db.edits).forEach(function (id) { var e = db.edits[id]; if (e.level === bankLevel && !d.questions.some(function (q) { return q.id === id; })) d.questions.unshift(Object.assign({ id: id }, e)); });
       bankCache[bankLevel] = d; renderBank();
     })
@@ -745,15 +795,18 @@
     var qs = d.questions.map(qData).filter(function (q) { return (!part || q.part === part) && (!term || (q.question + ' ' + q.choices.join(' ')).toLowerCase().indexOf(term) >= 0); });
     $('bank-title').textContent = 'โจทย์ ' + BANKS.filter(function (b) { return b[0] === bankLevel; })[0][1] + ' · ' + qs.length + ' ข้อ';
     var box = $('q-list'); box.textContent = '';
+    var stats = bankStats(bankLevel);
     qs.slice(0, 60).forEach(function (q, i) {
       var c = el('div', 'card q-item' + (q.hidden ? ' is-hidden' : ''));
       var top = el('div', 'q-top');
       top.appendChild(el('span', 'tag', PART_NAMES[q.part] || q.part));
       if (q.cefr) top.appendChild(el('span', 'tag', q.cefr));
       if (q.hidden) top.appendChild(el('span', 'tag alt', 'ซ่อนอยู่'));
-      // สถิติสมมติ: % ตอบถูก (เวอร์ชันจริงคำนวณจากคำตอบรายข้อในชีต)
-      var pc = 35 + ((q.id.charCodeAt(q.id.length - 1) * 37 + i * 13) % 60);
-      top.appendChild(el('span', 'q-stat' + (pc < 45 ? ' low' : ''), 'ตอบถูก ' + pc + '%'));
+      var st = stats[q.id];
+      if (st && st.n) {
+        var pc = Math.round(st.ok / st.n * 100);
+        top.appendChild(el('span', 'q-stat' + (pc < 50 ? ' low' : ''), 'ตอบถูก ' + pc + '% (' + st.ok + '/' + st.n + ' ครั้ง)'));
+      } else top.appendChild(el('span', 'q-stat none', 'ยังไม่มีคนทำ'));
       c.appendChild(top);
       c.appendChild(el('div', 'q-q', q.question));
       var ch = el('ol', 'q-ch');

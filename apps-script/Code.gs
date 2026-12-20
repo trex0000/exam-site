@@ -9,9 +9,11 @@
 var SHEET_NAME = 'Scores';
 var OFFICE_SHEET = 'Office';
 var HEADERS = ['เวลาส่ง', 'ระดับชั้น', 'ชื่อเล่น', 'ชุดข้อสอบ', 'พาร์ต', 'คะแนน', 'เต็ม', 'เวลาที่ใช้', 'คำตอบรายข้อ', 'รหัสการส่ง', 'ข้อที่ผิด (คำตอบเด็ก → เฉลย)', 'ซ่อน'];
-var ID_COL = 10, HIDE_COL = 12, NICK_COL = 3;
+var ID_COL = 10, HIDE_COL = 12, NICK_COL = 3, PART_COL = 5;
 // ข้อมูลห้องพักครูที่บันทึกได้ (เก็บเป็น JSON ในแท็บ Office แถวละ 1 หัวข้อ)
 var OFFICE_KEYS = ['students', 'classes', 'todos', 'notes', 'topics', 'attendance', 'lessonNotes', 'settings', 'edits', 'wb'];
+// รหัสการส่งที่ครูลบไปแล้ว (เก็บแค่รหัส) กันคะแนนที่ลบแล้วถูกส่งซ้ำกลับมาจากคิวในเครื่องนักเรียน
+var DELETED_KEY = 'deletedIds', DELETED_MAX = 2000;
 var CHUNK = 45000; // ช่องหนึ่งรับได้ 50,000 ตัวอักษร จึงแบ่งข้อมูลยาวเป็นหลายช่อง
 
 /* ---------------- เมนูในชีต ---------------- */
@@ -64,6 +66,7 @@ function saveScore_(d) {
       var ids = sh.getRange(2, ID_COL, sh.getLastRow() - 1, 1).getValues();
       for (var i = 0; i < ids.length; i++) if (ids[i][0] === d.id) return json_({ ok: true, duplicate: true });
     }
+    if (d.id && (readKey_(DELETED_KEY) || []).indexOf(String(d.id)) >= 0) return json_({ ok: true, duplicate: true });
     var when = d.sentAt ? new Date(d.sentAt) : new Date();
     if (isNaN(when)) when = new Date();
     var rows = d.parts.map(function (p) {
@@ -72,12 +75,13 @@ function saveScore_(d) {
               "'" + clean_(d.timeUsed).replace(/^'/, ''), // เก็บเป็นข้อความ ไม่ให้ Sheet แปลงเป็นเวลา
               clean_(p.answers), clean_(d.id), clean_(p.wrong || ''), ''];
     });
+    ensureRows_(sh, sh.getLastRow() + rows.length);
     sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
-    lock.releaseLock();
+    unlock_(lock);
   }
 }
 
@@ -104,12 +108,13 @@ function office_(d) {
       return json_({ ok: true });
     }
     if (d.op === 'score') return json_(updateScore_(d));
+    if (d.op === 'deleteScore') return json_(deleteScore_(d));
     if (d.op === 'ping') return json_({ ok: true });
     return json_({ ok: false, error: 'unknown op' });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
-    lock.releaseLock();
+    unlock_(lock);
   }
 }
 
@@ -139,6 +144,25 @@ function updateScore_(d) {
     }
   }
   return { ok: true };
+}
+
+// ลบแถวคะแนนออกจากชีตจริง (กู้จากเว็บไม่ได้) ต้องตรงทั้งรหัสการส่งและพาร์ต
+// เพราะการส่ง 1 ครั้งอาจมีหลายพาร์ต ใช้รหัสเดียวกันแต่คนละแถว
+function deleteScore_(d) {
+  var id = String(d.id || ''), part = String(d.part == null ? '' : d.part);
+  if (!id || !part) return { ok: false, error: 'bad request' };
+  var sh = getSheet_(), n = sh.getLastRow() - 1, rows = [];
+  if (n < 1) return { ok: true, deleted: 0 };
+  var v = sh.getRange(2, 1, n, HEADERS.length).getValues();
+  for (var i = 0; i < v.length; i++) {
+    if (String(v[i][ID_COL - 1]) === id && String(v[i][PART_COL - 1]) === part) rows.push(i + 2);
+  }
+  if (!rows.length) return { ok: true, deleted: 0 }; // ลบไปแล้วจากอีกหน้าจอ
+  var gone = readKey_(DELETED_KEY) || [];
+  if (gone.indexOf(id) < 0) { gone.push(id); writeKey_(DELETED_KEY, gone.slice(-DELETED_MAX)); }
+  ensureRows_(sh, sh.getLastRow() + 1); // ชีตไม่ยอมให้ลบแถวข้อมูลจนหมด ต้องมีแถวว่างเหลือ
+  for (var j = rows.length - 1; j >= 0; j--) sh.deleteRow(rows[j]); // ลบจากล่างขึ้นบน เลขแถวจะได้ไม่เลื่อน
+  return { ok: true, deleted: rows.length };
 }
 
 /* ---------------- เก็บ JSON ในแท็บ Office ---------------- */
@@ -180,6 +204,11 @@ function writeKey_(key, value) {
 }
 
 /* ---------------- เครื่องมือ ---------------- */
+// เขียนลงชีตให้เสร็จก่อนปล่อย lock ไม่เช่นนั้นคำขอถัดไปอาจอ่านเลขแถวเก่าแล้วลบผิดแถว
+// ถ้าเขียนไม่สำเร็จจะ throw ออกไป เว็บจะถือว่าบันทึกไม่สำเร็จและลองใหม่ได้
+function unlock_(lock) {
+  try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
+}
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
@@ -188,6 +217,12 @@ function getSheet_() {
   if (sh.getLastColumn() < HEADERS.length) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   return sh;
+}
+
+// เพิ่มแถวว่างท้ายชีตเมื่อไม่พอ (การลบแถวทำให้ชีตสั้นลงเรื่อยๆ)
+function ensureRows_(sh, need) {
+  var max = sh.getMaxRows();
+  if (need > max) sh.insertRowsAfter(max, need - max + 200);
 }
 
 // ตัดความยาว และกันข้อความที่ขึ้นต้นด้วย = + - @ ไม่ให้กลายเป็นสูตร

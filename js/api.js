@@ -16,6 +16,10 @@
     try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) { /* ignore */ }
   }
 
+  function dropFromQueue(id) {
+    writeQueue(readQueue().filter(function (r) { return r.id !== id; }));
+  }
+
   // ส่งข้อมูล 1 ครั้งไปยังหลังบ้าน
   function postScore(record) {
     // text/plain เพื่อไม่ให้เบราว์เซอร์ส่ง preflight (Apps Script ไม่รองรับ)
@@ -37,7 +41,9 @@
    * payload = { grade, nick, exam, timeUsed,
    *             parts: [{ part, score, total, answers }] }
    * ได้ 1 แถวใน Sheet ต่อ 1 พาร์ต
-   * ส่งไม่สำเร็จ: เก็บไว้ในเครื่องแล้ว reject เพื่อให้หน้าเว็บแจ้งเด็ก
+   * เก็บลงคิวในเครื่องก่อนส่งเสมอ ส่งสำเร็จแล้วค่อยเอาออก
+   * เด็กกดกลับหน้าหลักระหว่างกำลังส่ง คะแนนจึงไม่หาย (หลังบ้านกันซ้ำด้วยรหัสการส่ง)
+   * ส่งไม่สำเร็จ: ยังอยู่ในคิว แล้ว reject เพื่อให้หน้าเว็บแจ้งเด็ก
    */
   function saveScore(payload) {
     var record = {
@@ -51,10 +57,8 @@
       console.log('[saveScore] โหมดทดลอง ข้อมูลที่จะส่ง:', record);
       return Promise.resolve({ ok: true, demo: true });
     }
-    return postScore(record).catch(function (err) {
-      var q = readQueue(); q.push(record); writeQueue(q);
-      throw err;
-    });
+    var q = readQueue(); q.push(record); writeQueue(q);
+    return postScore(record).then(function (res) { dropFromQueue(record.id); return res; });
   }
 
   // ลองส่งคะแนนที่ค้างอยู่ในเครื่องอีกครั้ง คืนค่าจำนวนที่ยังค้าง
@@ -62,12 +66,8 @@
     var q = readQueue();
     if (!q.length || !SCRIPT_URL) return Promise.resolve(q.length);
     return Promise.all(q.map(function (rec) {
-      return postScore(rec).then(function () { return null; }, function () { return rec; });
-    })).then(function (left) {
-      left = left.filter(Boolean);
-      writeQueue(left);
-      return left.length;
-    });
+      return postScore(rec).then(function () { dropFromQueue(rec.id); }, function () { /* ยังอยู่ในคิว */ });
+    })).then(function () { return readQueue().length; });
   }
 
   // ข้อมูลสาธารณะจากหลังบ้าน: รายชื่อนักเรียน + โจทย์ที่ครูแก้/ซ่อน/เพิ่ม

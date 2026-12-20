@@ -575,6 +575,7 @@
       act.appendChild(actBtn('eye', 'ดูคำตอบรายข้อ', function () { showAnswers(s); }));
       act.appendChild(actBtn('pen', 'แก้ชื่อเล่น', function () { renameScore(s); }));
       act.appendChild(actBtn(s.hidden ? 'undo' : 'eyeoff', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); scoreCall({ id: s.id, hidden: s.hidden }); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
+      act.appendChild(actBtn('trash', 'ลบคะแนนถาวร', function () { deleteScore(s); }));
       r.appendChild(act); tb.appendChild(r);
     });
     t.appendChild(tb);
@@ -597,6 +598,40 @@
       box.appendChild(ul);
     }
     openModal('คำตอบรายข้อ', box);
+  }
+  // ลบแถวออกจาก Google Sheet จริง ต้องยืนยันในหน้าต่างนี้ก่อน และรอหลังบ้านลบสำเร็จแล้วค่อยเอาออกจากจอ
+  function deleteScore(s) {
+    var box = el('div', 'del-score'), dl = el('dl', 'del-facts'), err = el('p', 'error'), act = el('div', 'mactions');
+    [['ชื่อเล่น', s.nick + ' · ' + s.grade], ['ชุดข้อสอบ', s.exam], ['คะแนน', s.score + '/' + s.total], ['เวลาส่ง', shortDate(s.sentAt)]].forEach(function (x) {
+      dl.appendChild(el('dt', null, x[0])); dl.appendChild(el('dd', null, x[1]));
+    });
+    box.appendChild(dl);
+    box.appendChild(el('p', null, LIVE ? 'แถวนี้จะถูกลบออกจาก Google Sheet และกู้คืนจากเว็บไม่ได้ ถ้าแค่ไม่อยากให้แสดง ใช้ปุ่มซ่อนแทน' : 'ตัวอย่าง: ลบเฉพาะข้อมูลสมมติในเครื่องนี้'));
+    err.setAttribute('role', 'alert'); box.appendChild(err);
+    var no = el('button', 'btn ghost', 'ยกเลิก'), yes = el('button', 'btn danger', 'ลบถาวร');
+    no.type = yes.type = 'button';
+    no.addEventListener('click', closeModal);
+    yes.addEventListener('click', function () {
+      if (yes.disabled) return;
+      yes.disabled = true; yes.textContent = 'กำลังลบ…'; err.textContent = '';
+      if (LIVE) status('กำลังลบคะแนน…', 'busy');
+      (LIVE ? api.office(pin, 'deleteScore', { id: s.id, part: s.part }) : Promise.resolve()).then(function () {
+        db.scores = db.scores.filter(function (x) { return x !== s; });
+        if (LIVE) status('ลบออกจาก Google Sheet แล้ว ✓', 'ok'); else save();
+        renderScores(); renderDesk(); renderRoster();
+        if (box.isConnected && !$('modal').hidden) { lastFocus = $('csv'); closeModal(); }
+        toast('ลบคะแนนของ ' + s.nick + ' แล้ว');
+      }).catch(function (e) {
+        var msg = e.message === 'unknown op' ? 'ยังลบไม่ได้ เพราะ Apps Script เป็นเวอร์ชันเก่า: วางโค้ด Code.gs ใหม่ แล้ว Deploy > Manage deployments > New version'
+          : ERR[e.message] || 'ลบไม่สำเร็จ คะแนนยังอยู่ ลองใหม่อีกครั้ง';
+        status('ลบคะแนนไม่สำเร็จ', 'bad');
+        err.textContent = msg; yes.disabled = false; yes.textContent = 'ลบถาวร';
+        if (!box.isConnected || $('modal').hidden) toast(msg);
+      });
+    });
+    act.appendChild(no); act.appendChild(yes); box.appendChild(act);
+    openModal('ลบคะแนนนี้ถาวรใช่ไหม', box);
+    setTimeout(function () { no.focus(); }, 0); // กด Enter พลาดจะเป็นการยกเลิก
   }
   function renameScore(s) {
     var f = el('form', 'mform');

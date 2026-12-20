@@ -1,0 +1,588 @@
+{
+ "passages": [
+  {
+   "id": "ssn-read-P01",
+   "type": "reading",
+   "title": "Raisins That Dance",
+   "text": "Mek wanted to show his little sister Mook something fun. He found a tall glass, some soda water and five raisins. He filled the glass with soda water and then dropped the raisins into it. They went straight down to the bottom.\n\n\"They are just sleeping,\" said Mook.\n\n\"Wait,\" said Mek.\n\nAfter a minute, many small bubbles stuck to the raisins and lifted them up. At the top, the bubbles broke, and the raisins went down again. Up and down, up and down! Mook laughed and clapped her hands.\n\nThe next morning, Mook wanted to see the dance again. She put five raisins into a glass of milk and waited for a very long time. Nothing happened.\n\n\"Mek!\" she called. \"My raisins are still sleeping!\""
+  },
+  {
+   "id": "ssn-read-P02",
+   "type": "reading",
+   "title": "A Helper with Four Legs",
+   "text": "The football team at Green Field School has an unusual helper. His name is Pepper, and he is a brown dog with short legs. Pepper belongs to Mr. Wit, the school guard.\n\nTwo years ago, the players often kicked balls into the long grass behind the goal. They spent a lot of time looking for them. One afternoon, Pepper ran into the grass and came back with a ball in his mouth. He did it again the next day, and the day after that. Now he comes to every practice.\n\nThe players love Pepper, but he has one bad habit. He takes the ball in real matches too! Last month, he ran onto the field in the middle of an important game and carried the ball away. The players laughed, but the referee did not. These days, Mr. Wit keeps Pepper on a rope when there is a match."
+  }
+ ],
+ "questions": [
+  {
+   "id": "ssn-voc-0001",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "science-at-home",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Ice ___ and becomes water when you leave it in the sun.",
+   "choices": [
+    "freezes",
+    "melts",
+    "boils",
+    "burns"
+   ],
+   "answer": 1,
+   "explanation_th": "น้ำแข็งกลายเป็นน้ำคือ \"ละลาย\" จึงใช้ melts ส่วน freezes แปลว่า \"แข็งตัว\" ซึ่งตรงข้ามกัน"
+  },
+  {
+   "id": "ssn-voc-0002",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "sports",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Our team ___ the match, so we got the gold cup.",
+   "choices": [
+    "beat",
+    "lost",
+    "won",
+    "made"
+   ],
+   "answer": 2,
+   "explanation_th": "win (อดีต won) ใช้กับการแข่งขันหรือรางวัล ส่วน beat แปลว่า \"ชนะ\" เหมือนกัน แต่ต้องตามด้วยคู่แข่ง เช่น beat the other team"
+  },
+  {
+   "id": "ssn-voc-0003",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "animals",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A turtle has a hard ___ on its back. It can hide inside it.",
+   "choices": [
+    "feather",
+    "wing",
+    "tail",
+    "shell"
+   ],
+   "answer": 3,
+   "explanation_th": "shell แปลว่า \"กระดอง\" แข็งและอยู่บนหลังเต่า ส่วน wing (ปีก) และ feather (ขนนก) เป็นของนก และ tail (หาง) เข้าไปซ่อนไม่ได้"
+  },
+  {
+   "id": "ssn-voc-0004",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "adjectives",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Be ___! The water in this pot is very hot.",
+   "choices": [
+    "useful",
+    "helpful",
+    "beautiful",
+    "careful"
+   ],
+   "answer": 3,
+   "explanation_th": "น้ำร้อนมากจึงเตือนว่า Be careful! (ระวัง) คำอื่นลงท้าย -ful เหมือนกันแต่ความหมายต่าง เช่น helpful แปลว่า \"ชอบช่วยเหลือ\""
+  },
+  {
+   "id": "ssn-voc-0005",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "science-at-home",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "I put the beans in a sunny place and gave them water every day. They began to ___ very quickly.",
+   "choices": [
+    "raise",
+    "grow",
+    "build",
+    "plant"
+   ],
+   "answer": 1,
+   "explanation_th": "grow แปลว่า \"เติบโต\" ต้นถั่วโตได้เอง ส่วน plant แปลว่า \"ปลูก\" และ raise แปลว่า \"เลี้ยงหรือยกขึ้น\" เป็นสิ่งที่คนทำ ไม่ใช่ต้นถั่วทำ"
+  },
+  {
+   "id": "ssn-voc-0006",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "ed-ing-adjectives",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The swimming race was very ___. Everyone stood up and shouted happily.",
+   "choices": [
+    "excited",
+    "boring",
+    "exciting",
+    "interested"
+   ],
+   "answer": 2,
+   "explanation_th": "การแข่งขันเป็นสิ่งที่ \"น่าตื่นเต้น\" จึงใช้ exciting ส่วน excited และ interested ใช้บอกความรู้สึกของคน ไม่ใช่ของการแข่งขัน และ boring แปลว่าน่าเบื่อ แต่ทุกคนลุกขึ้นตะโกนอย่างมีความสุข จึงไม่ใช่"
+  },
+  {
+   "id": "ssn-gram-0001",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My dog always ___ to the door when it hears my father's car.",
+   "choices": [
+    "runs",
+    "run",
+    "running",
+    "are running"
+   ],
+   "answer": 0,
+   "explanation_th": "always บอกสิ่งที่ทำเป็นประจำ และ My dog เป็นตัวเดียว จึงใช้ runs เติม s ส่วน run ใช้กับประธานหลายตัว"
+  },
+  {
+   "id": "ssn-gram-0002",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My brother is outside. He ___ a ball against the wall right now.",
+   "choices": [
+    "kicks",
+    "kicked",
+    "are kicking",
+    "is kicking"
+   ],
+   "answer": 3,
+   "explanation_th": "right now แปลว่า \"ตอนนี้\" จึงใช้ is/am/are + กริยาเติม -ing และ He ใช้กับ is ส่วน kicks ใช้กับสิ่งที่ทำเป็นประจำ"
+  },
+  {
+   "id": "ssn-gram-0003",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "articles",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We saw ___ owl and ___ monkey in the same tree.",
+   "choices": [
+    "an / a",
+    "a / an",
+    "an / an",
+    "a / a"
+   ],
+   "answer": 0,
+   "explanation_th": "owl ขึ้นต้นด้วยเสียงสระจึงใช้ an ส่วน monkey ขึ้นต้นด้วยเสียงพยัญชนะจึงใช้ a"
+  },
+  {
+   "id": "ssn-gram-0004",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "My cat never goes near the pond because it is afraid ___ water.",
+   "choices": [
+    "from",
+    "with",
+    "of",
+    "to"
+   ],
+   "answer": 2,
+   "explanation_th": "afraid ใช้คู่กับ of เสมอ คือ afraid of (กลัว...) ต้องจำเป็นคู่ เพราะภาษาไทยพูดว่า \"กลัวน้ำ\" โดยไม่มีคำเชื่อม"
+  },
+  {
+   "id": "ssn-gram-0005",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "What time ___ the race ___ yesterday?",
+   "choices": [
+    "did / started",
+    "did / start",
+    "does / start",
+    "was / start"
+   ],
+   "answer": 1,
+   "explanation_th": "yesterday เป็นอดีต คำถามจึงใช้ did แล้วกริยากลับเป็นช่องที่ 1 คือ start ส่วน did / started ผิดเพราะทำเป็นอดีตซ้ำสองที่"
+  },
+  {
+   "id": "ssn-gram-0006",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "conditionals",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "If you ___ sugar in hot water, it disappears quickly.",
+   "choices": [
+    "puts",
+    "putting",
+    "will put",
+    "put"
+   ],
+   "answer": 3,
+   "explanation_th": "เรื่องที่เป็นจริงเสมอใช้ If + ปัจจุบัน และ you ใช้กริยาไม่เติม s จึงเป็น put ส่วน will put ผิดเพราะไม่ใส่ will หลัง if แบบนี้"
+  },
+  {
+   "id": "ssn-conv-0001",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Coach: You look tired. Do you want to stop for a while?\nBeam: ___\nCoach: OK. Sit down and drink some water.",
+   "choices": [
+    "No, thanks. I can run some more.",
+    "Yes, please. I need a short rest.",
+    "No, I'm not. I don't like water.",
+    "Yes, I do. I like your new shoes."
+   ],
+   "answer": 1,
+   "explanation_th": "โค้ชบอกให้นั่งลงดื่มน้ำ แสดงว่า Beam ตอบรับว่าอยากพัก ถ้าตอบว่ายังวิ่งได้อีก โค้ชคงไม่บอกให้นั่ง"
+  },
+  {
+   "id": "ssn-conv-0002",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "wishes",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Fon: I'm going to run in the final race tomorrow!\nMint: ___ I hope you win.",
+   "choices": [
+    "Not at all!",
+    "Bad luck!",
+    "Good night!",
+    "Good luck!"
+   ],
+   "answer": 3,
+   "explanation_th": "Good luck! แปลว่า \"โชคดีนะ\" ใช้อวยพรก่อนแข่ง ส่วน Bad luck! แปลว่า \"โชคร้ายจัง\" ใช้ปลอบเมื่อเกิดเรื่องไม่ดีไปแล้ว"
+  },
+  {
+   "id": "ssn-conv-0003",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "indirect-meaning",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Oat: Can you come and watch the match with me on Saturday?\nNan: Oh, I have to look after my aunt's rabbits at home all day.\nWhat does Nan mean?",
+   "choices": [
+    "She can't go to the match.",
+    "She doesn't like watching sports.",
+    "She will bring the rabbits to the match.",
+    "She wants Oat to buy a rabbit."
+   ],
+   "answer": 0,
+   "explanation_th": "Nan ต้องดูแลกระต่ายที่บ้านทั้งวัน เป็นการปฏิเสธอ้อม ๆ ว่าไปไม่ได้ เธอไม่ได้บอกว่าไม่ชอบกีฬา"
+  },
+  {
+   "id": "ssn-conv-0004",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "permission",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Son: Mum, can I do a science experiment in the kitchen?\nMother: ___\nSon: Don't worry. I'll clean everything when I finish.",
+   "choices": [
+    "All right, but don't eat too much.",
+    "Yes, the kitchen is over there.",
+    "All right, but don't make a mess.",
+    "No, I can't cook lunch for you today."
+   ],
+   "answer": 2,
+   "explanation_th": "ลูกตอบว่าจะทำความสะอาดให้หมด แสดงว่าแม่เตือนว่าอย่าทำเลอะ (make a mess) ส่วน don't eat too much ไม่เกี่ยวกับการทำความสะอาด"
+  },
+  {
+   "id": "ssn-conv-0005",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "sympathy",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Kai: My old goldfish died last night.\nJan: ___ You took very good care of it.",
+   "choices": [
+    "I'm sorry, I'm late.",
+    "I'm sorry to hear that.",
+    "That sounds like great fun.",
+    "Please don't mention it."
+   ],
+   "answer": 1,
+   "explanation_th": "I'm sorry to hear that แปลว่า \"เสียใจด้วยนะ\" ใช้เมื่อได้ยินข่าวร้าย ส่วน don't mention it แปลว่า \"ไม่เป็นไร\" ใช้ตอบคำขอบคุณ"
+  },
+  {
+   "id": "ssn-err-0001",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Plants [needs] [light] [and] [water].",
+   "choices": [
+    "needs",
+    "light",
+    "and",
+    "water"
+   ],
+   "answer": 0,
+   "explanation_th": "Plants มีหลายต้น กริยาจึงไม่เติม s ต้องเป็น need ส่วน water ถูกแล้วเพราะเป็นคำนามนับไม่ได้ ไม่เติม s"
+  },
+  {
+   "id": "ssn-err-0002",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "double-subject",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [My] dog [it] [sleeps] [under] the table.",
+   "choices": [
+    "My",
+    "it",
+    "sleeps",
+    "under"
+   ],
+   "answer": 1,
+   "explanation_th": "My dog เป็นประธานอยู่แล้ว ต้องตัด it ออก ภาษาไทยพูดว่า \"หมาของฉันมันนอน\" ได้ แต่ภาษาอังกฤษใส่ประธานซ้ำไม่ได้"
+  },
+  {
+   "id": "ssn-err-0003",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "pronouns",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Don't [forget] to [bring] [you] swimming cap [to] the pool.",
+   "choices": [
+    "forget",
+    "bring",
+    "you",
+    "to"
+   ],
+   "answer": 2,
+   "explanation_th": "หน้าคำนาม swimming cap ต้องใช้คำแสดงเจ้าของ your (ของคุณ) ไม่ใช่ you ส่วน forget ถูกแล้วเพราะตามหลัง Don't"
+  },
+  {
+   "id": "ssn-err-0004",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [Last] night our cat [catched] a [mouse] [in] the kitchen.",
+   "choices": [
+    "Last",
+    "catched",
+    "mouse",
+    "in"
+   ],
+   "answer": 1,
+   "explanation_th": "catch เป็นกริยาที่เปลี่ยนรูปไม่ปกติ อดีตคือ caught ไม่ใช่ catched ส่วน mouse ถูกแล้วเพราะมีหนูตัวเดียว"
+  },
+  {
+   "id": "ssn-err-0005",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Only one [of] [my] [rabbits] [have] long ears.",
+   "choices": [
+    "of",
+    "my",
+    "rabbits",
+    "have"
+   ],
+   "answer": 3,
+   "explanation_th": "ประธานจริงคือ one (ตัวเดียว) จึงต้องใช้ has ส่วน rabbits ถูกแล้ว เพราะหลัง one of ต้องเป็นคำนามพหูพจน์"
+  },
+  {
+   "id": "ssn-read-0001",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "sequence",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P01",
+   "question": "What did Mek do just before he dropped the raisins?",
+   "choices": [
+    "He drank a glass of cold milk.",
+    "He put soda water in the glass.",
+    "He laughed and clapped his hands.",
+    "He waited for about a minute."
+   ],
+   "answer": 1,
+   "explanation_th": "ในเรื่องบอกว่าเขาเติมน้ำโซดาลงแก้ว and then (แล้วจึง) ใส่ลูกเกด ส่วนการรอหนึ่งนาทีเกิดหลังใส่ลูกเกดแล้ว"
+  },
+  {
+   "id": "ssn-read-0002",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P01",
+   "question": "What made Mek's raisins go up?",
+   "choices": [
+    "The tall glass",
+    "The warm milk",
+    "Mook's hands",
+    "The bubbles"
+   ],
+   "answer": 3,
+   "explanation_th": "ในเรื่องบอกว่าฟองเล็ก ๆ lifted them up (ยกลูกเกดขึ้น) ส่วน Mook แค่ปรบมือ ไม่ได้จับลูกเกด"
+  },
+  {
+   "id": "ssn-read-0003",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P01",
+   "question": "In the story, \"stuck to the raisins\" means ___ the raisins.",
+   "choices": [
+    "moved away from",
+    "looked just like",
+    "stayed on",
+    "broke"
+   ],
+   "answer": 2,
+   "explanation_th": "stuck to แปลว่า \"ติดอยู่กับ\" ฟองต้องเกาะลูกเกดอยู่จึงยกขึ้นได้ ถ้า moved away from (ออกห่าง) จะยกลูกเกดไม่ได้"
+  },
+  {
+   "id": "ssn-read-0004",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "ssn-read-P01",
+   "question": "Why didn't Mook's raisins dance the next morning?",
+   "choices": [
+    "The milk had no bubbles to lift them.",
+    "She used more raisins than Mek did.",
+    "She did not wait long enough for them.",
+    "The raisins were sleeping in the glass."
+   ],
+   "answer": 0,
+   "explanation_th": "ลูกเกดลอยได้เพราะฟองในน้ำโซดา แต่ Mook ใช้นมซึ่งไม่มีฟองแบบนั้น เธอใช้ห้าเม็ดเท่ากับ Mek และรอนานมากแล้ว ส่วน sleeping เป็นแค่คำพูดเล่นของเธอ"
+  },
+  {
+   "id": "ssn-read-0005",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P02",
+   "question": "Who is Pepper's owner?",
+   "choices": [
+    "The school guard",
+    "The football coach",
+    "A player in the team",
+    "The match referee"
+   ],
+   "answer": 0,
+   "explanation_th": "Pepper belongs to Mr. Wit, the school guard แปลว่า Pepper เป็นของคุณวิทย์ ยามโรงเรียน ผู้เล่นรัก Pepper แต่ไม่ใช่เจ้าของ"
+  },
+  {
+   "id": "ssn-read-0006",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P02",
+   "question": "What problem did the team have two years ago?",
+   "choices": [
+    "The team lost every match.",
+    "The dog ate their footballs.",
+    "It took a long time to find balls.",
+    "The grass on the field was too short."
+   ],
+   "answer": 2,
+   "explanation_th": "ลูกบอลเข้าไปในหญ้ายาว ผู้เล่นจึงเสียเวลาหานาน (spent a lot of time looking for them) ในเรื่องไม่ได้บอกว่าทีมแพ้ และหญ้านั้นยาว ไม่ใช่สั้น"
+  },
+  {
+   "id": "ssn-read-0007",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P02",
+   "question": "In the story, a \"habit\" is something that Pepper ___.",
+   "choices": [
+    "likes to eat",
+    "is afraid of",
+    "wears at school",
+    "often does"
+   ],
+   "answer": 3,
+   "explanation_th": "habit แปลว่า \"นิสัย\" คือสิ่งที่ทำบ่อย ๆ ประโยคต่อมาบอกสิ่งที่ Pepper ทำ คือคาบลูกบอลไป ไม่ใช่ของกินหรือสิ่งที่กลัว"
+  },
+  {
+   "id": "ssn-read-0008",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "ssn-read-P02",
+   "question": "Why does Mr. Wit keep Pepper on a rope when there is a match?",
+   "choices": [
+    "So Pepper will not stop the game",
+    "So Pepper will not bite the referee",
+    "So Pepper will not get lost in the grass",
+    "So Pepper will not run home to eat"
+   ],
+   "answer": 0,
+   "explanation_th": "เดือนก่อน Pepper วิ่งลงสนามแล้วคาบลูกบอลไปกลางเกม จึงต้องผูกไว้ไม่ให้รบกวนการแข่ง ในเรื่องไม่ได้บอกว่าเขากัดใครหรือหลงทาง"
+  }
+ ]
+}

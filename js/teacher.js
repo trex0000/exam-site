@@ -11,6 +11,8 @@
   var PART_NAMES = { 'vocabulary': 'Vocabulary', 'grammar': 'Grammar', 'conversation': 'Conversation', 'cloze': 'Cloze Test', 'error': 'Error Identification', 'reading': 'Reading Comprehension', 'question-response': 'Question–Response', 'text-completion': 'Text Completion', 'paragraph-organization': 'Paragraph Organization' };
   var BANKS = [['p6', 'ป.6'], ['m2', 'ม.2'], ['m4', 'ม.4'], ['m5', 'ม.5'], ['m6', 'ม.6'],
     // ข้อสอบเข้า: [รหัสคลัง, ชื่อชุด, หัวข้อ] ชื่อชุดต้องตรงกับ label ใน exams/index.json
+    ['m1-suankularb', 'สวนกุหลาบ', 'ข้อสอบเข้า ม.1'], ['m1-samsen', 'สามเสน', 'ข้อสอบเข้า ม.1'], ['m1-bodin', 'บดินทรเดชา', 'ข้อสอบเข้า ม.1'],
+    ['m1-satriwit', 'สตรีวิทยา', 'ข้อสอบเข้า ม.1'], ['m1-prasarnmit', 'สาธิต ประสานมิตร', 'ข้อสอบเข้า ม.1'], ['m1-sirindhorn', 'สิรินธร สุรินทร์', 'ข้อสอบเข้า ม.1'],
     ['entrance-m4', 'สอบเข้า ม.4', 'ข้อสอบเข้า ม.4'], ['tgat1', 'TGAT1', 'ข้อสอบเข้ามหาวิทยาลัย'], ['alevel', 'A-Level', 'ข้อสอบเข้ามหาวิทยาลัย']];
   // ชุดข้อสอบเข้าของแถวคะแนนนี้ (คืนค่า undefined ถ้าเป็นชุดฝึกตามชั้น)
   function fieldBank(s) { return BANKS.filter(function (b) { return b[2] && String(s.exam).indexOf(b[1] + ' ') === 0; })[0]; }

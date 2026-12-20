@@ -1,0 +1,588 @@
+{
+ "passages": [
+  {
+   "id": "stw-read-P01",
+   "type": "reading",
+   "title": "The Message in the Family Chat",
+   "text": "On Saturday morning, Grandma read a message in the family chat. It said, \"Eat ten lemons a day and you will never get sick!\" The message had a picture of a smiling doctor. Grandma believed it and asked Grandpa to buy a big bag of lemons.\n\nMy sister Praew, who is in Grade 6, looked at the message again. \"There is no doctor's name,\" she said. \"And it tells us to buy lemons from only one shop.\" She called Aunt Nee, who is a nurse. Aunt Nee laughed and said, \"Lemons are good for you, but nobody needs ten a day. That shop just wants your money!\"\n\nGrandma was not angry. She made lemonade for everyone on our street. Now, before she sends a message to other people, she always asks Praew, \"Is this one real?\""
+  },
+  {
+   "id": "stw-read-P02",
+   "type": "reading",
+   "title": "Rainbow Lunch Week",
+   "text": "Hi Jane,\n\nHow are you? I want to tell you about our Rainbow Lunch Week. My friends and I started it because we ate fried chicken and chips nearly every day, and we often felt sleepy in class.\n\nEach day, everyone brings food of one colour, and then we share it. Monday was red, so I brought tomatoes. Tuesday was orange, and Bua made carrot cake with her dad. Wednesday was green. Ken does not like vegetables, so he brought green apples! Today was the hardest day because the colour was purple. I looked in our kitchen for a long time. In the end, Mum cooked purple sweet potatoes. At lunch, they were all gone in five minutes!\n\nTomorrow is yellow day. I am going to bring some sweet fruit from the tree behind our house. Can you guess what it is?\n\nYour friend,\nMali"
+  }
+ ],
+ "questions": [
+  {
+   "id": "stw-voc-0001",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "family",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Nida and I have the same parents, and we were born on the same day. We are ___.",
+   "choices": [
+    "cousins",
+    "twins",
+    "classmates",
+    "neighbours"
+   ],
+   "answer": 1,
+   "explanation_th": "พ่อแม่เดียวกันและเกิดวันเดียวกันคือฝาแฝด (twins) ส่วน cousins คือลูกพี่ลูกน้อง ซึ่งมีพ่อแม่คนละคู่"
+  },
+  {
+   "id": "stw-voc-0002",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "kitchen-objects",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Please pass me the ___. I want to cut this mango.",
+   "choices": [
+    "spoon",
+    "plate",
+    "bowl",
+    "knife"
+   ],
+   "answer": 3,
+   "explanation_th": "ต้องการหั่นมะม่วง จึงใช้ knife (มีด) ส่วน spoon คือช้อน ใช้ตัก ไม่ใช้หั่น"
+  },
+  {
+   "id": "stw-voc-0003",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "health",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Gan has a high ___. His body is very hot, so he should stay in bed.",
+   "choices": [
+    "fever",
+    "cough",
+    "stomach",
+    "medicine"
+   ],
+   "answer": 0,
+   "explanation_th": "ตัวร้อนมากคือมีไข้ ใช้ a high fever (ไข้สูง) ส่วน cough คืออาการไอ ซึ่งไม่ใช้กับคำว่า high และไม่ได้ทำให้ตัวร้อน"
+  },
+  {
+   "id": "stw-voc-0004",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "personality",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Kaew always tells the truth, so her friends believe her. She is ___.",
+   "choices": [
+    "careful",
+    "lonely",
+    "honest",
+    "hungry"
+   ],
+   "answer": 2,
+   "explanation_th": "tells the truth คือพูดความจริง คนแบบนี้เรียกว่า honest (ซื่อสัตย์) ส่วน careful แปลว่าระมัดระวัง ไม่เกี่ยวกับการพูดจริง"
+  },
+  {
+   "id": "stw-voc-0005",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "food",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Don't drink this milk! It smells bad because it is not ___.",
+   "choices": [
+    "sour",
+    "empty",
+    "thirsty",
+    "fresh"
+   ],
+   "answer": 3,
+   "explanation_th": "นมมีกลิ่นไม่ดีเพราะไม่สด จึงใช้ fresh ระวังคำว่า not ถ้าเลือก sour จะกลายเป็น ไม่เปรี้ยว ซึ่งไม่ใช่สาเหตุที่นมเหม็น"
+  },
+  {
+   "id": "stw-voc-0006",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "My brother wanted to be healthy, so he cut down on sweets. Before, he ate five a day. Now he eats only one.\nWhat does \"cut down on\" mean?",
+   "choices": [
+    "used a knife to cut",
+    "began to eat less of",
+    "started to sell",
+    "shared with friends"
+   ],
+   "answer": 1,
+   "explanation_th": "จากวันละ 5 ชิ้นเหลือ 1 ชิ้น แสดงว่า cut down on คือกินให้น้อยลง ไม่ได้แปลตรงตัวว่าใช้มีดตัด"
+  },
+  {
+   "id": "stw-gram-0001",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My parents ___ breakfast together every morning.",
+   "choices": [
+    "cooks",
+    "cooking",
+    "cook",
+    "is cooking"
+   ],
+   "answer": 2,
+   "explanation_th": "My parents มีสองคน เป็นพหูพจน์ และ every morning คือทำเป็นประจำ จึงใช้ cook ไม่เติม s ส่วน cooks ใช้กับประธานคนเดียว"
+  },
+  {
+   "id": "stw-gram-0002",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "demonstratives",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "___ are my grandmother's glasses. Please give them to her.",
+   "choices": [
+    "These",
+    "This",
+    "That",
+    "It"
+   ],
+   "answer": 0,
+   "explanation_th": "glasses (แว่นตา) เป็นพหูพจน์และกริยาคือ are จึงใช้ These ส่วน This, That และ It ใช้กับของชิ้นเดียวคู่กับ is"
+  },
+  {
+   "id": "stw-gram-0003",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-of-be",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Grandpa and I ___ very tired after our long walk yesterday.",
+   "choices": [
+    "was",
+    "were",
+    "are",
+    "is"
+   ],
+   "answer": 1,
+   "explanation_th": "yesterday เป็นอดีต และ Grandpa and I มีสองคน จึงใช้ were อย่าหลงใช้ was เพราะเห็น I อยู่ติดช่องว่าง"
+  },
+  {
+   "id": "stw-gram-0004",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "quantifiers",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Mum put only ___ salt in the soup, so it was not too salty.",
+   "choices": [
+    "a few",
+    "many",
+    "a lot",
+    "a little"
+   ],
+   "answer": 3,
+   "explanation_th": "salt นับไม่ได้ ใช้ a little แปลว่าเล็กน้อย ส่วน a few แปลว่าเล็กน้อยเหมือนกันแต่ใช้กับของที่นับได้ เช่น a few eggs"
+  },
+  {
+   "id": "stw-gram-0005",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "object-pronouns",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Ploy is my best friend. I sit next to ___ at lunch every day.",
+   "choices": [
+    "her",
+    "she",
+    "hers",
+    "his"
+   ],
+   "answer": 0,
+   "explanation_th": "หลังคำบุพบท next to ต้องใช้สรรพนามรูปกรรม คือ her ส่วน she ใช้เป็นประธาน และ hers แปลว่าของเธอ"
+  },
+  {
+   "id": "stw-gram-0006",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Dad can't come to the phone right now because he ___ dinner.",
+   "choices": [
+    "make",
+    "made",
+    "is making",
+    "are making"
+   ],
+   "answer": 2,
+   "explanation_th": "right now บอกว่ากำลังทำอยู่ตอนนี้ ใช้ is + กริยาเติม ing คู่กับ he จึงเป็น is making ส่วน made เป็นอดีตที่จบไปแล้ว"
+  },
+  {
+   "id": "stw-gram-0007",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "conjunctions",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Eat your breakfast, ___ you will be hungry at school.",
+   "choices": [
+    "and",
+    "or",
+    "so",
+    "because"
+   ],
+   "answer": 1,
+   "explanation_th": "or ในประโยคนี้แปลว่า ไม่อย่างนั้น คือถ้าไม่กินข้าวเช้าจะหิว ถ้าใช้ and หรือ so จะกลายเป็นว่ากินแล้วจึงหิว ซึ่งไม่สมเหตุสมผล"
+  },
+  {
+   "id": "stw-gram-0008",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "gerund-after-preposition",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "My best friend is very good at ___ funny stories.",
+   "choices": [
+    "tell",
+    "tells",
+    "to tell",
+    "telling"
+   ],
+   "answer": 3,
+   "explanation_th": "at เป็นคำบุพบท กริยาที่ตามหลังต้องเติม ing จึงเป็น good at telling ส่วน to tell ใช้ตามหลัง at ไม่ได้"
+  },
+  {
+   "id": "stw-conv-0001",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "family-talk",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Mum: Dinner is ready!\nBee: ___\nMum: Good. Wash your hands before you sit down.",
+   "choices": [
+    "I'm not hungry, Mum.",
+    "It was very nice, Mum.",
+    "I had dinner at school.",
+    "I'm coming, Mum."
+   ],
+   "answer": 3,
+   "explanation_th": "แม่บอกให้ล้างมือก่อนนั่ง แสดงว่า Bee กำลังจะมากิน จึงตอบ I'm coming. ส่วน It was very nice ใช้ชมหลังกินเสร็จแล้ว"
+  },
+  {
+   "id": "stw-conv-0002",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "at-the-doctor",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Doctor: What's the matter?\nNam: ___\nDoctor: I see. Please open your mouth.",
+   "choices": [
+    "I feel great, thank you.",
+    "I have a sore throat.",
+    "I came here by bus.",
+    "I want to be a doctor."
+   ],
+   "answer": 1,
+   "explanation_th": "What's the matter? ถามว่าเป็นอะไรมา และหมอขอให้อ้าปาก จึงตอบว่าเจ็บคอ (sore throat) ส่วน I feel great คือสบายดี ไม่ต้องตรวจ"
+  },
+  {
+   "id": "stw-conv-0003",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offering-help",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Nok: I left my lunch box at home, and I'm so hungry.\nFon: ___\nNok: Thanks! You're a good friend.",
+   "choices": [
+    "You always forget things.",
+    "I ate fried rice today.",
+    "We can share my lunch.",
+    "I'm not hungry at all."
+   ],
+   "answer": 2,
+   "explanation_th": "Nok ขอบคุณและชมว่าเป็นเพื่อนที่ดี แสดงว่า Fon เสนอแบ่งข้าวกลางวันให้ ข้ออื่นไม่ได้ช่วยอะไร Nok จึงไม่น่าจะขอบคุณ"
+  },
+  {
+   "id": "stw-conv-0004",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "describing-people",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Mum: What does your new friend look like?\nJib: ___",
+   "choices": [
+    "She's tall with short hair.",
+    "She likes drawing and music.",
+    "She's fine, thank you.",
+    "She looks at the board."
+   ],
+   "answer": 0,
+   "explanation_th": "What does she look like? ถามเรื่องรูปร่างหน้าตา จึงตอบว่าสูง ผมสั้น ไม่ได้ถามว่าชอบอะไร (What does she like?) หรือสบายดีไหม (How is she?)"
+  },
+  {
+   "id": "stw-conv-0005",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "accepting-an-apology",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Dao: I'm sorry, Grandma. I ate the last cookie.\nGrandma: ___\nDao: Can I help you make them?",
+   "choices": [
+    "You're welcome. Eat it now.",
+    "Me too. I ate the last one.",
+    "Never mind. I can bake more.",
+    "No, thanks. I'm not very hungry."
+   ],
+   "answer": 2,
+   "explanation_th": "Never mind แปลว่าไม่เป็นไร ใช้ตอบคำขอโทษ และ Dao ขอช่วยทำ แสดงว่ายายจะอบเพิ่ม ส่วน You're welcome ใช้ตอบคำขอบคุณ ไม่ใช่คำขอโทษ"
+  },
+  {
+   "id": "stw-conv-0006",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "implied-meaning",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Gift: Shall we go jogging after school today?\nAom: My leg still hurts. Maybe next week.\nWhat does Aom mean?",
+   "choices": [
+    "She can't go jogging today.",
+    "She went jogging last week.",
+    "She wants to run with Gift now.",
+    "She goes jogging every day."
+   ],
+   "answer": 0,
+   "explanation_th": "Aom บอกว่ายังเจ็บขาและขอเป็นสัปดาห์หน้า จึงหมายความว่าวันนี้ไปวิ่งไม่ได้ next week คือสัปดาห์หน้า ไม่ใช่สัปดาห์ที่แล้ว"
+  },
+  {
+   "id": "stw-read-0001",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": "stw-read-P01",
+   "question": "What did the message tell people to do?",
+   "choices": [
+    "Visit a doctor every day",
+    "Eat a lot of lemons",
+    "Make lemonade at home",
+    "Call a nurse for help"
+   ],
+   "answer": 1,
+   "explanation_th": "ข้อความบอกว่า Eat ten lemons a day คือให้กินมะนาววันละ 10 ลูก ส่วนการทำน้ำมะนาวเป็นสิ่งที่ยายทำเองตอนท้ายเรื่อง"
+  },
+  {
+   "id": "stw-read-0002",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P01",
+   "question": "Why did Praew think the message was strange?",
+   "choices": [
+    "It did not give a doctor's name.",
+    "It did not have a picture of a doctor.",
+    "It came from Aunt Nee.",
+    "It was too long to read."
+   ],
+   "answer": 0,
+   "explanation_th": "Praew พูดว่า There is no doctor's name คือไม่มีชื่อหมอ ระวังข้อที่ว่าไม่มีรูปหมอ เพราะข้อความมีรูปหมอยิ้มอยู่"
+  },
+  {
+   "id": "stw-read-0003",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P01",
+   "question": "Why did someone probably write the message?",
+   "choices": [
+    "To help sick people",
+    "To teach about fruit",
+    "To make people laugh",
+    "To sell more lemons"
+   ],
+   "answer": 3,
+   "explanation_th": "ข้อความให้ซื้อมะนาวจากร้านเดียว และป้า Nee บอกว่าร้านนั้นแค่อยากได้เงิน จึงเดาได้ว่าเขียนเพื่อขายมะนาว ไม่ได้ตั้งใจช่วยคนป่วย"
+  },
+  {
+   "id": "stw-read-0004",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P01",
+   "question": "The word \"real\" in the last line is closest in meaning to ___.",
+   "choices": [
+    "new",
+    "funny",
+    "true",
+    "short"
+   ],
+   "answer": 2,
+   "explanation_th": "ยายถามก่อนส่งต่อว่าข้อความนี้จริงไหม real จึงใกล้กับ true (จริง) เพราะครั้งก่อนยายเคยเชื่อข้อความที่ไม่จริง"
+  },
+  {
+   "id": "stw-read-0005",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P01",
+   "question": "What did Grandma learn from this story?",
+   "choices": [
+    "To check before she shares",
+    "To stop using her phone",
+    "To eat ten lemons a day",
+    "To go shopping with Grandpa"
+   ],
+   "answer": 0,
+   "explanation_th": "ตอนท้ายยายถาม Praew ก่อนส่งข้อความให้คนอื่นทุกครั้ง แสดงว่ายายเรียนรู้ที่จะตรวจสอบก่อนแชร์ ยายยังใช้โทรศัพท์อยู่ ไม่ได้เลิกใช้"
+  },
+  {
+   "id": "stw-read-0006",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P02",
+   "question": "Why did Mali and her friends probably start Rainbow Lunch Week?",
+   "choices": [
+    "They wanted to save money.",
+    "They wanted more fried chicken.",
+    "They had no lunch at school.",
+    "They wanted to eat better."
+   ],
+   "answer": 3,
+   "explanation_th": "พวกเขากินไก่ทอดกับมันฝรั่งทอดเกือบทุกวันและง่วงในห้องเรียน จึงอยากกินอาหารที่ดีขึ้น ในอีเมลไม่ได้พูดถึงเรื่องประหยัดเงิน"
+  },
+  {
+   "id": "stw-read-0007",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": "stw-read-P02",
+   "question": "Why did Ken bring green apples?",
+   "choices": [
+    "He grew them in his garden.",
+    "He made a cake with them.",
+    "He doesn't like vegetables.",
+    "He couldn't find any carrots."
+   ],
+   "answer": 2,
+   "explanation_th": "อีเมลบอกว่า Ken does not like vegetables, so he brought green apples คือไม่ชอบผักจึงเอาผลไม้สีเขียวมาแทน คนที่ทำเค้กคือ Bua"
+  },
+  {
+   "id": "stw-read-0008",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P02",
+   "question": "What does \"they were all gone in five minutes\" mean?",
+   "choices": [
+    "The friends went home quickly.",
+    "The friends ate them all fast.",
+    "Mali forgot to bring them.",
+    "Mum cooked them very quickly."
+   ],
+   "answer": 1,
+   "explanation_th": "they หมายถึงมันเทศสีม่วง all gone คือหมดเกลี้ยง แปลว่าเพื่อน ๆ กินหมดอย่างรวดเร็ว ไม่ได้แปลว่าเพื่อน ๆ กลับบ้าน"
+  },
+  {
+   "id": "stw-read-0009",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P02",
+   "question": "On which day did Mali write this email?",
+   "choices": [
+    "Thursday",
+    "Friday",
+    "Wednesday",
+    "Tuesday"
+   ],
+   "answer": 0,
+   "explanation_th": "วันพุธเป็นสีเขียว ต่อมา Mali เขียนว่า Today เป็นสีม่วง วันนี้จึงเป็นวันพฤหัสบดี ส่วนวันศุกร์คือ Tomorrow ซึ่งเป็นวันสีเหลือง"
+  },
+  {
+   "id": "stw-read-0010",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P02",
+   "question": "What will Mali probably bring tomorrow?",
+   "choices": [
+    "Carrots",
+    "Grapes",
+    "Mangoes",
+    "Tomatoes"
+   ],
+   "answer": 2,
+   "explanation_th": "พรุ่งนี้เป็นวันสีเหลือง และเป็นผลไม้หวานจากต้นไม้หลังบ้าน จึงเป็นมะม่วง (Mangoes) ส่วนแคร์รอตเป็นผักสีส้มและไม่ได้ขึ้นบนต้นไม้ และองุ่นหวานก็จริง แต่ขึ้นบนเถา ไม่ใช่ต้นไม้"
+  }
+ ]
+}

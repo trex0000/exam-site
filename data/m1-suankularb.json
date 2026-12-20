@@ -1,0 +1,588 @@
+{
+ "passages": [
+  {
+   "id": "skn-cloze-P01",
+   "type": "cloze",
+   "title": "The Little Wooden Box",
+   "text": "Last month my friend Beam and I joined the museum club at our school. We meet (1) ___ Thursday afternoons in the old music room. At the first meeting, our teacher, Ms. Darin, (2) ___ us a small wooden box. The box was locked, (3) ___ we could not open it at first. Then Ms. Darin found the key in her bag.\n\nBeam said there was gold inside, but he was wrong. There were only some letters. They were (4) ___ than the letters we write today, and the paper was very thin. Ms. Darin asked us (5) ___ the letters carefully. Now we are going to write a story about them."
+  },
+  {
+   "id": "skn-read-P01",
+   "type": "reading",
+   "title": "The Boy in the Photo",
+   "text": "Last Sunday, Pun went to a small museum with his grandfather. Pun did not want to go because he thought museums were boring. He sat down near the door and looked at his phone.\n\nThen his grandfather pointed to an old photo on the wall. It showed a group of boys in school uniform with a silver cup.\n\n\"Look at the tall boy in the back row,\" he said with a smile. \"He could run faster than anyone in the school.\"\n\nPun looked at the photo, and then he looked at his grandfather. The tall boy and Grandpa had the same ears and the same smile!\n\nPun put his phone away. He asked question after question, and they stayed until the museum closed. On the way home, Pun said, \"Grandpa, can we come back next Sunday?\""
+  }
+ ],
+ "questions": [
+  {
+   "id": "skn-voc-0001",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "confusing-words",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Don't talk loudly here. A library should be a ___ place.",
+   "choices": [
+    "quite",
+    "quick",
+    "quiet",
+    "noisy"
+   ],
+   "answer": 2,
+   "explanation_th": "ห้ามคุยเสียงดัง แปลว่าห้องสมุดควรเป็นที่เงียบ จึงใช้ quiet ระวัง quite ที่สะกดคล้ายกันแต่แปลว่า \"ค่อนข้าง\""
+  },
+  {
+   "id": "skn-voc-0002",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "clubs",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Krit wants to ___ the chess club because he loves board games.",
+   "choices": [
+    "add",
+    "join",
+    "connect",
+    "arrive"
+   ],
+   "answer": 1,
+   "explanation_th": "join แปลว่า \"เข้าร่วม\" ใช้กับชมรมได้เลย ส่วน add แปลว่า \"เพิ่ม (สิ่งของ)\" และ connect แปลว่า \"เชื่อมต่อ\" จึงใช้กับการสมัครเข้าชมรมไม่ได้"
+  },
+  {
+   "id": "skn-voc-0003",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "synonym-antonym",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "\"There is a huge stone elephant in front of the museum. It is bigger than a bus!\"\nWhat does \"huge\" mean?",
+   "choices": [
+    "very big",
+    "very old",
+    "very hard",
+    "very strange"
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยคต่อมาบอกว่าใหญ่กว่ารถบัส huge จึงแปลว่า \"ใหญ่มาก\" ช้างหินอาจจะเก่าหรือแข็งก็ได้ แต่คำใบ้ในโจทย์พูดถึงขนาด"
+  },
+  {
+   "id": "skn-voc-0004",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "library",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "You must ___ this book to the library by Friday. Other students want to read it too.",
+   "choices": [
+    "borrow",
+    "repeat",
+    "receive",
+    "return"
+   ],
+   "answer": 3,
+   "explanation_th": "return ... to ... แปลว่า \"นำไปคืนที่...\" ส่วน borrow แปลว่า \"ยืม\" ซึ่งต้องใช้กับ from และความหมายตรงข้ามกัน"
+  },
+  {
+   "id": "skn-voc-0005",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-choice",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The museum does not ___ visitors to touch the old paintings.",
+   "choices": [
+    "allow",
+    "let",
+    "make",
+    "agree"
+   ],
+   "answer": 0,
+   "explanation_th": "allow + คน + to + กริยา แปลว่า \"อนุญาตให้ทำ\" ส่วน let ความหมายใกล้กัน แต่ตามด้วยกริยาที่ไม่มี to (let visitors touch)"
+  },
+  {
+   "id": "skn-gram-0001",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Everyone in the drama club ___ to sing in the school show.",
+   "choices": [
+    "want",
+    "wants",
+    "wanting",
+    "are wanting"
+   ],
+   "answer": 1,
+   "explanation_th": "everyone แปลว่า \"ทุกคน\" แต่ในภาษาอังกฤษนับเป็นเอกพจน์ กริยาจึงเติม s เป็น wants อย่าเลือก want เพราะคิดว่ามีหลายคน"
+  },
+  {
+   "id": "skn-gram-0002",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The students ___ the library quietly ten minutes ago.",
+   "choices": [
+    "entered",
+    "went",
+    "enters",
+    "entered to"
+   ],
+   "answer": 0,
+   "explanation_th": "ten minutes ago เป็นอดีต จึงใช้ entered (เข้าไปใน) และตามด้วยสถานที่ได้เลย ไม่ต้องมี to ส่วน went ต้องมี to (went to the library)"
+  },
+  {
+   "id": "skn-gram-0003",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "correct-sentence",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which sentence is correct?",
+   "choices": [
+    "He not like the art club.",
+    "He don't like the art club.",
+    "He doesn't likes the art club.",
+    "He doesn't like the art club."
+   ],
+   "answer": 3,
+   "explanation_th": "ประธาน He ใช้ doesn't แล้วตามด้วยกริยาช่องที่ 1 ที่ไม่เติม s คือ doesn't like ส่วน doesn't likes ผิดเพราะมี s ซ้ำสองที่"
+  },
+  {
+   "id": "skn-gram-0004",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "incorrect-sentence",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which sentence is NOT correct?",
+   "choices": [
+    "The library opens at nine.",
+    "My books are on the shelf.",
+    "We are listen to a story.",
+    "I can see two old maps."
+   ],
+   "answer": 2,
+   "explanation_th": "หลัง are ใช้ listen เฉย ๆ ไม่ได้ ต้องเป็น We are listening หรือ We listen ส่วนอีกสามประโยคถูกแล้ว เช่น can ตามด้วย see ที่ไม่เปลี่ยนรูป"
+  },
+  {
+   "id": "skn-gram-0005",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "passive-voice",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "This old wooden boat ___ by a farmer a long time ago.",
+   "choices": [
+    "built",
+    "was built",
+    "is built",
+    "was building"
+   ],
+   "answer": 1,
+   "explanation_th": "เรือสร้างตัวเองไม่ได้ มัน \"ถูกสร้าง\" โดยชาวนาในอดีต จึงใช้ was + กริยาช่องที่ 3 คือ was built ส่วน built คำเดียวแปลว่าเรือเป็นผู้สร้าง และ is built เป็นปัจจุบัน ไม่เข้ากับ a long time ago"
+  },
+  {
+   "id": "skn-conv-0001",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-for-help",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Librarian: Can I help you?\nStudent: ___\nLibrarian: They are on the second shelf, next to the window.",
+   "choices": [
+    "Yes, I'm looking for books about ships.",
+    "No, thank you. I'm waiting for my friend.",
+    "Yes, I can help you with the books.",
+    "No, I didn't read this book at home."
+   ],
+   "answer": 0,
+   "explanation_th": "บรรณารักษ์ตอบว่า \"มันอยู่บนชั้นที่สอง\" แสดงว่านักเรียนบอกว่ากำลังหาหนังสืออยู่ ส่วน I can help you เป็นคำพูดของคนที่จะช่วย ไม่ใช่คนขอให้ช่วย"
+  },
+  {
+   "id": "skn-conv-0002",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "encouraging",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Ton: I have to speak in front of the whole club today. I'm so nervous.\nFah: ___ You practised a lot, and you will be fine.",
+   "choices": [
+    "What a pity!",
+    "Same to you!",
+    "Take it easy!",
+    "Help yourself!"
+   ],
+   "answer": 2,
+   "explanation_th": "Take it easy! แปลว่า \"ใจเย็น ๆ ไม่ต้องเครียด\" เหมาะกับเพื่อนที่ตื่นเต้น ส่วน Help yourself! แปลว่า \"เชิญหยิบกินได้เลย\" ไม่ได้แปลว่าให้ช่วยตัวเอง"
+  },
+  {
+   "id": "skn-conv-0003",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "idioms",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Nid: Did you finish the museum quiz?\nPloy: Yes, it was a piece of cake!\nWhat does Ploy mean?",
+   "choices": [
+    "She got some cake as a prize.",
+    "The quiz was all about food.",
+    "She did only a part of the quiz.",
+    "The quiz was very easy for her."
+   ],
+   "answer": 3,
+   "explanation_th": "a piece of cake เป็นสำนวน แปลว่า \"ง่ายมาก\" ไม่ได้พูดถึงขนมเค้กหรืออาหารจริง ๆ"
+  },
+  {
+   "id": "skn-conv-0004",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Guide: Would you mind turning off your phone? The film is starting.\nVisitor: ___",
+   "choices": [
+    "Yes, please. Turn it off for me.",
+    "Not at all. I'll do it now.",
+    "You're welcome. It's my phone.",
+    "Never mind. I like this film."
+   ],
+   "answer": 1,
+   "explanation_th": "Would you mind...? แปลตรง ๆ ว่า \"คุณรังเกียจไหม\" ถ้ายินดีทำให้จึงตอบ Not at all (ไม่รังเกียจเลย) ส่วน You're welcome ใช้ตอบเมื่อมีคนขอบคุณ และ Yes, please ใช้ตอบเมื่อมีคนเสนอจะทำอะไรให้เรา ไม่ใช่เมื่อเขาขอให้เราทำ"
+  },
+  {
+   "id": "skn-conv-0005",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "apologising",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Guard: Excuse me. You can't take photos in this room.\nBoy: ___\nGuard: That's all right. You can take photos in the garden.",
+   "choices": [
+    "I'm sorry. I didn't see the sign.",
+    "Thank you. I like your photos.",
+    "You're welcome. I'll take one more.",
+    "Yes, please. I'd like two photos."
+   ],
+   "answer": 0,
+   "explanation_th": "ยามตอบว่า That's all right (ไม่เป็นไร) แสดงว่าเด็กขอโทษก่อน จึงเลือก I'm sorry ส่วน You're welcome ใช้ตอบคำขอบคุณ และการถ่ายเพิ่มก็ผิดกฎ"
+  },
+  {
+   "id": "skn-cloze-0001",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-cloze-P01",
+   "question": "(1)",
+   "choices": [
+    "in",
+    "on",
+    "at",
+    "to"
+   ],
+   "answer": 1,
+   "explanation_th": "หน้าชื่อวันใช้ on แม้จะมี afternoons ตามหลังก็ตาม (on Thursday afternoons) ส่วน in ใช้เมื่อพูดว่า in the afternoon โดยไม่มีชื่อวัน"
+  },
+  {
+   "id": "skn-cloze-0002",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-cloze-P01",
+   "question": "(2)",
+   "choices": [
+    "show",
+    "shows",
+    "shown",
+    "showed"
+   ],
+   "answer": 3,
+   "explanation_th": "เล่าเรื่องการประชุมครั้งแรกที่ผ่านไปแล้ว จึงใช้กริยาอดีต showed ส่วน shown เป็นช่องที่ 3 ใช้คนเดียวเป็นกริยาหลักไม่ได้"
+  },
+  {
+   "id": "skn-cloze-0003",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "conjunctions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-cloze-P01",
+   "question": "(3)",
+   "choices": [
+    "so",
+    "or",
+    "but",
+    "because"
+   ],
+   "answer": 0,
+   "explanation_th": "กล่องล็อกอยู่เป็นสาเหตุ เปิดไม่ได้เป็นผล จึงเชื่อมด้วย so (ดังนั้น) ส่วน because ต้องตามด้วยสาเหตุ ไม่ใช่ผล"
+  },
+  {
+   "id": "skn-cloze-0004",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "comparison",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-cloze-P01",
+   "question": "(4)",
+   "choices": [
+    "long",
+    "longest",
+    "longer",
+    "more long"
+   ],
+   "answer": 2,
+   "explanation_th": "มี than แสดงว่าเปรียบเทียบของสองอย่าง จึงใช้ longer คำสั้นอย่าง long เติม -er ได้เลย ไม่ใช้ more long"
+  },
+  {
+   "id": "skn-cloze-0005",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "infinitive",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-cloze-P01",
+   "question": "(5)",
+   "choices": [
+    "held",
+    "hold",
+    "holding",
+    "to hold"
+   ],
+   "answer": 3,
+   "explanation_th": "ask + คน + to + กริยา แปลว่า \"ขอให้ทำ\" จึงเป็น asked us to hold ส่วน hold เฉย ๆ ผิดเพราะขาด to ซึ่งภาษาไทยไม่มี เด็กจึงมักลืม"
+  },
+  {
+   "id": "skn-err-0001",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "demonstratives",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [These] book [is] about [old] [trains].",
+   "choices": [
+    "These",
+    "is",
+    "old",
+    "trains"
+   ],
+   "answer": 0,
+   "explanation_th": "book มีเล่มเดียว ต้องใช้ This ไม่ใช่ These ส่วน is ถูกแล้วเพราะเข้ากับ book ที่เป็นเอกพจน์"
+  },
+  {
+   "id": "skn-err-0002",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The boys [in] the club [plays] chess [every] [Friday].",
+   "choices": [
+    "in",
+    "plays",
+    "every",
+    "Friday"
+   ],
+   "answer": 1,
+   "explanation_th": "ประธานคือ The boys (หลายคน) ไม่ใช่ the club จึงต้องใช้ play ไม่เติม s ส่วน every Friday ถูกแล้ว ไม่ต้องมี on"
+  },
+  {
+   "id": "skn-err-0003",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "modals",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [When] someone is reading, we [must] [being] [quiet].",
+   "choices": [
+    "When",
+    "must",
+    "being",
+    "quiet"
+   ],
+   "answer": 2,
+   "explanation_th": "หลัง must ใช้กริยาช่องที่ 1 ที่ไม่เติมอะไร จึงต้องเป็น must be quiet ส่วน quiet ถูกแล้ว แปลว่า \"เงียบ\""
+  },
+  {
+   "id": "skn-err-0004",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Pim is [interested] [at] old [maps] [and] coins.",
+   "choices": [
+    "interested",
+    "at",
+    "maps",
+    "and"
+   ],
+   "answer": 1,
+   "explanation_th": "interested ใช้คู่กับ in เสมอ คือ interested in (สนใจใน...) ส่วน interested ถูกแล้วเพราะบอกความรู้สึกของคน"
+  },
+  {
+   "id": "skn-err-0005",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "adverbs",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The [girls] in the music club [sang] the last [song] very [beautiful].",
+   "choices": [
+    "girls",
+    "sang",
+    "song",
+    "beautiful"
+   ],
+   "answer": 3,
+   "explanation_th": "คำนี้ขยายกริยา sang (ร้องอย่างไร) จึงต้องเป็น beautifully ที่ลงท้าย -ly ส่วน sang ถูกแล้ว เป็นอดีตของ sing"
+  },
+  {
+   "id": "skn-read-0001",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P01",
+   "question": "Why didn't Pun want to go to the museum?",
+   "choices": [
+    "He wanted to meet his friends.",
+    "He thought museums were expensive.",
+    "He thought museums were boring.",
+    "He could not find his phone."
+   ],
+   "answer": 2,
+   "explanation_th": "ย่อหน้าแรกบอกว่า he thought museums were boring (เขาคิดว่าพิพิธภัณฑ์น่าเบื่อ) ส่วนโทรศัพท์อยู่กับเขาตลอด ไม่ได้หาย"
+  },
+  {
+   "id": "skn-read-0002",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P01",
+   "question": "What was in the old photo?",
+   "choices": [
+    "Some boys with a cup",
+    "An old man with a phone",
+    "A family near a door",
+    "A teacher with his class"
+   ],
+   "answer": 0,
+   "explanation_th": "ในเรื่องบอกว่าเป็นกลุ่มเด็กผู้ชายใส่ชุดนักเรียนกับถ้วยเงิน ไม่ได้พูดถึงครู ส่วนประตูและโทรศัพท์เป็นตอนที่ Pun นั่งอยู่ ไม่ใช่ในรูป"
+  },
+  {
+   "id": "skn-read-0003",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P01",
+   "question": "Who was the tall boy in the photo?",
+   "choices": [
+    "Pun",
+    "Pun's father",
+    "Pun's best friend",
+    "Pun's grandfather"
+   ],
+   "answer": 3,
+   "explanation_th": "เด็กตัวสูงมีหูและรอยยิ้มเหมือน Grandpa และ Grandpa ก็รู้จักเขาดี แสดงว่าเป็น Grandpa ตอนเด็ก ส่วนพ่อของ Pun ไม่มีอยู่ในเรื่องเลย"
+  },
+  {
+   "id": "skn-read-0004",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P01",
+   "question": "\"Pun put his phone away\" means that he ___ his phone.",
+   "choices": [
+    "started using",
+    "stopped using",
+    "looked for",
+    "paid for"
+   ],
+   "answer": 1,
+   "explanation_th": "put away แปลว่า \"เก็บ\" หลังจากนั้น Pun หันไปถามคำถามมากมาย แสดงว่าเลิกใช้โทรศัพท์แล้ว ส่วน started using ความหมายตรงข้าม"
+  },
+  {
+   "id": "skn-read-0005",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-read-P01",
+   "question": "How did Pun's feelings change in the story?",
+   "choices": [
+    "He was happy at first, but then he became sad.",
+    "He was excited at first, but then he became very tired.",
+    "He was bored at first, but then he became interested.",
+    "He was scared at first, but then he became angry."
+   ],
+   "answer": 2,
+   "explanation_th": "ตอนแรกเขาเบื่อและนั่งดูโทรศัพท์ แต่ตอนท้ายเขาถามไม่หยุดและอยากกลับมาอีก แสดงว่าสนใจแล้ว ข้ออื่นเริ่มด้วยความรู้สึกที่ไม่ตรงกับย่อหน้าแรก"
+  }
+ ]
+}

@@ -6,6 +6,12 @@
     { "level": "m4", "label": "ม.4", "file": "data/m4.json", "note": "ฝึกเสริม · ระดับ A2–B1" },
     { "level": "m5", "label": "ม.5", "file": "data/m5.json", "note": "ฝึกเสริม · ระดับ B1–B2" },
     { "level": "m6", "label": "ม.6", "file": "data/m6.json", "note": "เตรียม TGAT1 และ A-Level · ระดับ B1–B2" },
+    { "level": "m1-suankularb", "label": "สวนกุหลาบ", "group": "ข้อสอบเข้า ม.1", "file": "data/m1-suankularb.json", "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · ระดับ A2" },
+    { "level": "m1-samsen", "label": "สามเสน", "group": "ข้อสอบเข้า ม.1", "file": "data/m1-samsen.json", "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · ระดับ A2" },
+    { "level": "m1-bodin", "label": "บดินทรเดชา", "group": "ข้อสอบเข้า ม.1", "file": "data/m1-bodin.json", "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · ระดับ A2" },
+    { "level": "m1-satriwit", "label": "สตรีวิทยา", "group": "ข้อสอบเข้า ม.1", "file": "data/m1-satriwit.json", "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · ระดับ A1–A2" },
+    { "level": "m1-prasarnmit", "label": "สาธิต ประสานมิตร", "group": "ข้อสอบเข้า ม.1", "file": "data/m1-prasarnmit.json", "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · ระดับ A2–B1" },
+    { "level": "m1-sirindhorn", "label": "สิรินธร สุรินทร์", "group": "ข้อสอบเข้า ม.1", "file": "data/m1-sirindhorn.json", "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · ระดับ A1–A2" },
     { "level": "entrance-m4", "label": "สอบเข้า ม.4", "group": "ข้อสอบเข้า ม.4", "file": "data/entrance-m4.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ A2–B1" },
     { "level": "tgat1", "label": "TGAT1", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/tgat1.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ B1–B2" },
     { "level": "alevel", "label": "A-Level", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/alevel.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ B1–B2" }

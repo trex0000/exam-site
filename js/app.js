@@ -211,6 +211,8 @@
         // กลุ่มที่มีชุดเดียวและชื่อชุดบอกหัวข้ออยู่แล้ว ไม่ต้องเขียนชื่อซ้ำ
         if (mine.length === 1 && title.indexOf(mine[0].label) >= 0) g.classList.add('solo');
         else g.appendChild(el('p', 'lg-t', title.replace(/^ข้อสอบเข้า/, 'สอบเข้า\u200b'))).setAttribute('aria-hidden', 'true');
+        // ชื่อชุดเป็นคำยาว (ชื่อโรงเรียน): ใช้ปุ่มกว้างขึ้น และบนมือถือตัดเป็นหลายแถว
+        if (mine.some(function (b) { return b.label.split(' ').some(function (w) { return w.length > 7; }); }) && mine.length > 1) g.classList.add('names');
         g.appendChild(row);
         tabs.appendChild(g);
         return row;

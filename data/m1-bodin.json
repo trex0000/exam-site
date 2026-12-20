@@ -1,0 +1,588 @@
+{
+ "passages": [
+  {
+   "id": "bdn-read-P01",
+   "type": "reading",
+   "title": "The Wrong Bus",
+   "text": "Last Friday, Class 6/2 went on a trip to a science centre. After lunch, there were twelve yellow buses in the car park, and they all looked the same. Tawan was watching a video on his phone while he was walking. He got on a bus, sat down near the window and put on his headphones.\n\nTen minutes later, he looked up. The children around him were wearing green shirts, but his class wore blue shirts! Tawan's face turned pale, and his hands began to shake. He told the teacher on the bus. She smiled, asked for the name of his school and made a phone call. The bus was still in the car park, so she took him to his own bus.\n\nHis friends clapped when he arrived. \"From now on,\" Tawan said, \"my phone stays in my bag until I'm in the right seat!\""
+  },
+  {
+   "id": "bdn-read-P02",
+   "type": "reading",
+   "title": "Moda, the Museum Robot",
+   "text": "Visitors to the Riverside Museum now have a new guide. Its name is Moda, and it is a robot. Moda is as tall as a ten-year-old child and moves on three small wheels.\n\nModa can answer questions in Thai, English and Chinese. It can also show visitors the way to the toilets, the café and the gift shop. When children press the star on its chest, it tells a short story about the museum. Moda works from ten in the morning until three in the afternoon. Then it goes back to its room to charge its battery until the next morning.\n\nHowever, the robot cannot do everything. It cannot climb stairs, so a human guide takes visitors to the second floor. \"Moda never gets tired of questions,\" says Ms. Orn, who works there, \"but it can't laugh at my jokes!\""
+  }
+ ],
+ "questions": [
+  {
+   "id": "bdn-voc-0001",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "travel-objects",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "We put our clothes in a ___ before we go on a trip.",
+   "choices": [
+    "pencil case",
+    "bookcase",
+    "suitcase",
+    "staircase"
+   ],
+   "answer": 2,
+   "explanation_th": "suitcase คือกระเป๋าเดินทาง ใช้ใส่เสื้อผ้าไปเที่ยว คำอื่นลงท้าย case เหมือนกันแต่คนละความหมาย bookcase คือตู้หนังสือ ส่วน staircase คือบันได"
+  },
+  {
+   "id": "bdn-voc-0002",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "transport",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The bus was full. There were no empty ___, so we had to stand.",
+   "choices": [
+    "seats",
+    "stops",
+    "roads",
+    "tickets"
+   ],
+   "answer": 0,
+   "explanation_th": "ต้องยืนเพราะไม่มีที่นั่งว่าง จึงใช้ seats (ที่นั่ง) ส่วน stops คือป้ายรถ และ tickets คือตั๋ว ไม่ใช่สิ่งที่ว่างให้นั่งได้"
+  },
+  {
+   "id": "bdn-voc-0003",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Our plane should leave at 9:00, but it will leave at 11:00. It is two hours ___.",
+   "choices": [
+    "early",
+    "quick",
+    "ready",
+    "late"
+   ],
+   "answer": 3,
+   "explanation_th": "เครื่องบินออก 11 โมงแทนที่จะเป็น 9 โมง จึงช้าไป 2 ชั่วโมง ใช้ late ส่วน early แปลว่าก่อนเวลา ซึ่งตรงกันข้าม"
+  },
+  {
+   "id": "bdn-voc-0004",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "technology-verbs",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The battery in my tablet is empty. I will plug it in and ___ it for an hour.",
+   "choices": [
+    "change",
+    "charge",
+    "choose",
+    "chase"
+   ],
+   "answer": 1,
+   "explanation_th": "แบตหมดต้องเสียบปลั๊กแล้วชาร์จไฟ ใช้ charge ระวัง change ที่สะกดคล้ายกันแต่แปลว่าเปลี่ยน"
+  },
+  {
+   "id": "bdn-voc-0005",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The guide spoke in a very quiet voice, so the students at the back could hardly hear her.\nWhat does this mean about the students at the back?",
+   "choices": [
+    "They heard every word clearly.",
+    "They worked very hard to hear her.",
+    "They almost could not hear her.",
+    "They did not want to hear her."
+   ],
+   "answer": 2,
+   "explanation_th": "hardly แปลว่า แทบจะไม่ ดังนั้น could hardly hear คือแทบไม่ได้ยิน ไม่ได้แปลว่าพยายามอย่างหนักเหมือน hard"
+  },
+  {
+   "id": "bdn-gram-0001",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The school van ___ at our gate at 7 a.m. every weekday.",
+   "choices": [
+    "stop",
+    "stops",
+    "stopping",
+    "are stopping"
+   ],
+   "answer": 1,
+   "explanation_th": "every weekday บอกว่าเกิดเป็นประจำ ใช้ Present Simple และ The school van เป็นเอกพจน์ กริยาจึงเติม s เป็น stops"
+  },
+  {
+   "id": "bdn-gram-0002",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Kan ___ his new headphones on the train last Thursday.",
+   "choices": [
+    "leave",
+    "leaves",
+    "leaved",
+    "left"
+   ],
+   "answer": 3,
+   "explanation_th": "last Thursday เป็นอดีต จึงใช้กริยาช่อง 2 ซึ่ง leave (ลืมทิ้งไว้) เปลี่ยนรูปเป็น left ไม่ได้เติม ed เป็น leaved"
+  },
+  {
+   "id": "bdn-gram-0003",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Listen! The guide ___ about the old boat.",
+   "choices": [
+    "is talking",
+    "are talking",
+    "talking",
+    "talk"
+   ],
+   "answer": 0,
+   "explanation_th": "Listen! บอกว่ากำลังเกิดขึ้นตอนนี้ ใช้ is/am/are + กริยาเติม ing และ The guide มีคนเดียว จึงใช้ is talking ส่วน talking อย่างเดียวขาด is"
+  },
+  {
+   "id": "bdn-gram-0004",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Every student in the two classes ___ a name card for the trip.",
+   "choices": [
+    "need",
+    "are needing",
+    "needs",
+    "needing"
+   ],
+   "answer": 2,
+   "explanation_th": "ประธานคือ Every student ซึ่งนับเป็นเอกพจน์ กริยาจึงเติม s เป็น needs อย่าหลงดู classes ที่อยู่ติดช่องว่าง"
+  },
+  {
+   "id": "bdn-gram-0005",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "comparatives",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "My phone is ___ than my brother's, but it takes better photos.",
+   "choices": [
+    "older",
+    "oldest",
+    "more old",
+    "old"
+   ],
+   "answer": 0,
+   "explanation_th": "มี than แสดงว่าเปรียบเทียบของสองสิ่ง old เป็นคำสั้นจึงเติม er เป็น older ไม่ใช้ more old"
+  },
+  {
+   "id": "bdn-gram-0006",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We travelled to Ayutthaya ___ train and then walked to the temple.",
+   "choices": [
+    "on",
+    "by",
+    "in",
+    "with"
+   ],
+   "answer": 1,
+   "explanation_th": "บอกวิธีเดินทางใช้ by + พาหนะ โดยไม่มี a หรือ the เช่น by train ถ้าจะใช้ on ต้องพูดว่า on a train หรือ on the train"
+  },
+  {
+   "id": "bdn-gram-0007",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "there-was-there-were",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Two years ago, there ___ only one computer in our classroom, but now there are ten.",
+   "choices": [
+    "is",
+    "are",
+    "were",
+    "was"
+   ],
+   "answer": 3,
+   "explanation_th": "Two years ago เป็นอดีต และ one computer เป็นเอกพจน์ จึงใช้ was ส่วน were ใช้กับของหลายชิ้น"
+  },
+  {
+   "id": "bdn-gram-0008",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "first-conditional",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "If it ___ tomorrow, we will go to the museum instead of the park.",
+   "choices": [
+    "will rain",
+    "rained",
+    "rains",
+    "raining"
+   ],
+   "answer": 2,
+   "explanation_th": "ประโยคเงื่อนไขที่อาจเกิดในอนาคต หลัง if ใช้ Present Simple คือ rains ส่วน will อยู่ในอีกครึ่งประโยคแล้ว จึงไม่ใช้ will rain หลัง if"
+  },
+  {
+   "id": "bdn-conv-0001",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-about-transport",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Passenger: Excuse me. Does this bus go to the airport?\nDriver: ___",
+   "choices": [
+    "Yes, it does. Please get on.",
+    "Yes, I do. I like the airport.",
+    "Yes, it is. It is very big.",
+    "No, it isn't. It is a bus."
+   ],
+   "answer": 0,
+   "explanation_th": "คำถามขึ้นต้นด้วย Does this bus จึงตอบ Yes, it does. ส่วน I do ผิดเพราะไม่ได้ถามเรื่องคนขับ และ it is ใช้ตอบคำถามที่ขึ้นต้นด้วย Is"
+  },
+  {
+   "id": "bdn-conv-0002",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-duration",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Nun: How long is the bus ride to the zoo?\nGuide: ___",
+   "choices": [
+    "Twice a month.",
+    "At nine o'clock.",
+    "Ninety baht each.",
+    "About forty minutes."
+   ],
+   "answer": 3,
+   "explanation_th": "How long ในที่นี้ถามว่าใช้เวลานานเท่าไร จึงตอบ About forty minutes. ส่วน At nine o'clock ใช้ตอบว่ากี่โมง และ Twice a month ใช้ตอบ How often"
+  },
+  {
+   "id": "bdn-conv-0003",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "making-choices",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Clerk: Would you like to sit by the window or near the door?\nBen: ___",
+   "choices": [
+    "Yes, I would like to.",
+    "By the window, please.",
+    "No, I don't have a seat.",
+    "The window is open."
+   ],
+   "answer": 1,
+   "explanation_th": "คำถามมี or ให้เลือกหนึ่งอย่าง ต้องตอบสิ่งที่เลือก คือ By the window, please. ตอบ Yes หรือ No ไม่ได้เพราะไม่บอกว่าเลือกที่ไหน ส่วน The window is open แปลว่าหน้าต่างเปิดอยู่ ไม่ได้บอกว่าอยากนั่งที่ไหน"
+  },
+  {
+   "id": "bdn-conv-0004",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "showing-sympathy",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Mint: Oh no! I dropped my phone in the water.\nTon: ___",
+   "choices": [
+    "Well done! Is it a new phone?",
+    "Great idea! Let's go there.",
+    "Oh dear! Does it still work?",
+    "Yes, please. I can't swim."
+   ],
+   "answer": 2,
+   "explanation_th": "เพื่อนเจอเรื่องไม่ดี ควรแสดงความเห็นใจด้วย Oh dear! แล้วถามว่าโทรศัพท์ยังใช้ได้ไหม ส่วน Well done! ใช้ชมเมื่อทำสิ่งที่ดี"
+  },
+  {
+   "id": "bdn-conv-0005",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "finding-the-question",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Fah: ___\nKrit: I went camping with my scout group.\nFah: Did you have fun?\nKrit: Yes! We slept in tents.",
+   "choices": [
+    "Where are you going this weekend?",
+    "What did you do last weekend?",
+    "Who do you camp with every year?",
+    "How do you usually go camping?"
+   ],
+   "answer": 1,
+   "explanation_th": "Krit ตอบด้วย went ซึ่งเป็นอดีต คำถามจึงต้องเป็นอดีต คือ What did you do last weekend? ข้ออื่นถามเรื่องอนาคตหรือเรื่องที่ทำเป็นประจำ"
+  },
+  {
+   "id": "bdn-conv-0006",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "responding-to-rules",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Teacher: Please don't use your phones during the tour.\nStudents: ___",
+   "choices": [
+    "All right. We'll turn them off.",
+    "Yes, please. We will use them.",
+    "You're welcome. Here they are.",
+    "No, thanks. We don't like phones."
+   ],
+   "answer": 0,
+   "explanation_th": "ครูขอไม่ให้ใช้โทรศัพท์ คำตอบที่รับปากคือ All right. We'll turn them off. ส่วน Yes, please กับ No, thanks ใช้ตอบเมื่อมีคนเสนอของให้"
+  },
+  {
+   "id": "bdn-conv-0007",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "refusing-an-invitation",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Pete: Can you come to the robot show with us on Saturday?\nMay: I'd love to, but ___\nPete: That's too bad. Maybe next time.",
+   "choices": [
+    "I really like robots.",
+    "my dad can drive us there.",
+    "I'm free all day.",
+    "I have to visit my aunt."
+   ],
+   "answer": 3,
+   "explanation_th": "I'd love to, but ... ใช้ปฏิเสธอย่างสุภาพ ตามด้วยเหตุผลที่ไปไม่ได้ และ Pete พูดว่า Maybe next time แสดงว่า May ไม่ไป ข้ออื่นเป็นเหตุผลที่ไปได้"
+  },
+  {
+   "id": "bdn-read-0001",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P01",
+   "question": "Why was it easy to get on the wrong bus?",
+   "choices": [
+    "Tawan's bus left without him.",
+    "All the children wore blue shirts.",
+    "The buses looked the same.",
+    "The buses were very far away."
+   ],
+   "answer": 2,
+   "explanation_th": "ย่อหน้าแรกบอกว่ามีรถสีเหลือง 12 คัน และ they all looked the same คือหน้าตาเหมือนกันหมด จึงขึ้นผิดคันได้ง่าย"
+  },
+  {
+   "id": "bdn-read-0002",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P01",
+   "question": "How did Tawan know that he was on the wrong bus?",
+   "choices": [
+    "The teacher on the bus called his name.",
+    "The shirts were a different colour.",
+    "His friends phoned him.",
+    "The bus was going the wrong way."
+   ],
+   "answer": 1,
+   "explanation_th": "เขาเห็นเด็กรอบตัวใส่เสื้อสีเขียว แต่ห้องของเขาใส่สีฟ้า ส่วนข้อที่ว่ารถไปผิดทางไม่ถูก เพราะรถยังจอดอยู่ในลานจอดรถ"
+  },
+  {
+   "id": "bdn-read-0003",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P01",
+   "question": "The words \"turned pale\" in paragraph 2 show that Tawan felt ___.",
+   "choices": [
+    "afraid",
+    "angry",
+    "proud",
+    "sleepy"
+   ],
+   "answer": 0,
+   "explanation_th": "turned pale คือหน้าซีด และเขามือสั่นเพราะรู้ว่าขึ้นรถผิดคัน จึงแสดงว่ากลัว (afraid) ไม่มีคำไหนในเรื่องบอกว่าเขาโกรธ"
+  },
+  {
+   "id": "bdn-read-0004",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P01",
+   "question": "What can we guess about the teacher on the wrong bus?",
+   "choices": [
+    "She was angry with Tawan.",
+    "She taught at Tawan's school.",
+    "She did not have a phone.",
+    "She was kind and helpful."
+   ],
+   "answer": 3,
+   "explanation_th": "เธอยิ้ม โทรศัพท์ให้ และพา Tawan ไปส่งที่รถ แสดงว่าใจดีและช่วยเหลือ เธอไม่ใช่ครูโรงเรียนเดียวกัน เพราะต้องถามชื่อโรงเรียนของเขา"
+  },
+  {
+   "id": "bdn-read-0005",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P01",
+   "question": "What is the lesson of this story?",
+   "choices": [
+    "Don't go on trips by bus.",
+    "Watch where you are going.",
+    "Always wear the same shirt as your friends.",
+    "Never talk to teachers you don't know."
+   ],
+   "answer": 1,
+   "explanation_th": "Tawan ขึ้นรถผิดเพราะมัวดูโทรศัพท์ บทเรียนคือต้องดูทางและใส่ใจว่ากำลังไปไหน เรื่องไม่ได้บอกว่าการนั่งรถบัสไปเที่ยวไม่ดี"
+  },
+  {
+   "id": "bdn-read-0006",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P02",
+   "question": "What is the text mainly about?",
+   "choices": [
+    "A robot that helps visitors",
+    "A museum that sells robots",
+    "A guide who makes robots",
+    "A child who visits a museum"
+   ],
+   "answer": 0,
+   "explanation_th": "ทั้งเรื่องเล่าว่าหุ่นยนต์ Moda ช่วยผู้มาชมพิพิธภัณฑ์อย่างไร พิพิธภัณฑ์ไม่ได้ขายหุ่นยนต์ และไม่มีใครในเรื่องสร้างหุ่นยนต์"
+  },
+  {
+   "id": "bdn-read-0007",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P02",
+   "question": "What does Moda do when children press the star?",
+   "choices": [
+    "It shows the way to the café.",
+    "It goes back to its room.",
+    "It speaks only in Chinese.",
+    "It tells a short story."
+   ],
+   "answer": 3,
+   "explanation_th": "ย่อหน้า 2 บอกว่าเมื่อเด็กกดรูปดาว it tells a short story ส่วนการบอกทางไปคาเฟ่เป็นอีกความสามารถหนึ่ง ไม่เกี่ยวกับการกดดาว"
+  },
+  {
+   "id": "bdn-read-0008",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P02",
+   "question": "It is four o'clock in the afternoon. What is Moda probably doing?",
+   "choices": [
+    "Telling children a story",
+    "Showing people the gift shop",
+    "Charging its battery",
+    "Taking people upstairs"
+   ],
+   "answer": 2,
+   "explanation_th": "Moda ทำงานถึงบ่ายสาม แล้วกลับห้องไปชาร์จแบตจนถึงเช้า ตอนสี่โมงเย็นจึงน่าจะกำลังชาร์จแบต ไม่ได้ทำงานแล้ว"
+  },
+  {
+   "id": "bdn-read-0009",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P02",
+   "question": "The word \"human\" in paragraph 3 tells us that this guide is ___.",
+   "choices": [
+    "a real person",
+    "a new machine",
+    "a talking map",
+    "a small child"
+   ],
+   "answer": 0,
+   "explanation_th": "human แปลว่าเป็นมนุษย์ ในเรื่องใช้เทียบกับหุ่นยนต์ที่ขึ้นบันไดไม่ได้ จึงหมายถึงไกด์ที่เป็นคนจริง ๆ ไม่ใช่เครื่องจักร"
+  },
+  {
+   "id": "bdn-read-0010",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P02",
+   "question": "Why doesn't Moda take visitors to the second floor?",
+   "choices": [
+    "It gets tired in the afternoon.",
+    "It can't go up the stairs.",
+    "It can't answer questions there.",
+    "It doesn't like jokes."
+   ],
+   "answer": 1,
+   "explanation_th": "ย่อหน้า 3 บอกว่า It cannot climb stairs คือขึ้นบันไดไม่ได้ ส่วน never gets tired of questions แปลว่าไม่เคยเบื่อคำถาม ไม่ได้บอกว่า Moda เหนื่อย"
+  }
+ ]
+}

@@ -108,7 +108,7 @@ function office_(d) {
       return json_({ ok: true });
     }
     if (d.op === 'score') return json_(updateScore_(d));
-    if (d.op === 'deleteScore') return json_(deleteScore_(d));
+    if (d.op === 'deleteScores') return json_(deleteScores_(d.items));
     if (d.op === 'ping') return json_({ ok: true });
     return json_({ ok: false, error: 'unknown op' });
   } catch (err) {
@@ -146,22 +146,35 @@ function updateScore_(d) {
   return { ok: true };
 }
 
-// ลบแถวคะแนนออกจากชีตจริง (กู้จากเว็บไม่ได้) ต้องตรงทั้งรหัสการส่งและพาร์ต
+// ลบแถวคะแนนออกจากชีตจริง (กู้จากเว็บไม่ได้) items = [{ id, part }] ต้องตรงทั้งรหัสการส่งและพาร์ต
 // เพราะการส่ง 1 ครั้งอาจมีหลายพาร์ต ใช้รหัสเดียวกันแต่คนละแถว
-function deleteScore_(d) {
-  var id = String(d.id || ''), part = String(d.part == null ? '' : d.part);
-  if (!id || !part) return { ok: false, error: 'bad request' };
-  var sh = getSheet_(), n = sh.getLastRow() - 1, rows = [];
+function deleteScores_(items) {
+  if (!Array.isArray(items) || !items.length) return { ok: false, error: 'bad request' };
+  var want = {}, gone = readKey_(DELETED_KEY) || [], rows = [];
+  for (var k = 0; k < items.length; k++) {
+    var it = items[k] || {}, id = String(it.id || ''), part = String(it.part == null ? '' : it.part);
+    if (!id || !part) return { ok: false, error: 'bad request' }; // ข้อมูลไม่ครบแม้แถวเดียว ไม่ลบอะไรเลย
+    want[JSON.stringify([id, part])] = true;
+  }
+  var sh = getSheet_(), n = sh.getLastRow() - 1;
   if (n < 1) return { ok: true, deleted: 0 };
   var v = sh.getRange(2, 1, n, HEADERS.length).getValues();
   for (var i = 0; i < v.length; i++) {
-    if (String(v[i][ID_COL - 1]) === id && String(v[i][PART_COL - 1]) === part) rows.push(i + 2);
+    var rowId = String(v[i][ID_COL - 1]);
+    if (!want[JSON.stringify([rowId, String(v[i][PART_COL - 1])])]) continue;
+    rows.push(i + 2);
+    if (gone.indexOf(rowId) < 0) gone.push(rowId);
   }
   if (!rows.length) return { ok: true, deleted: 0 }; // ลบไปแล้วจากอีกหน้าจอ
-  var gone = readKey_(DELETED_KEY) || [];
-  if (gone.indexOf(id) < 0) { gone.push(id); writeKey_(DELETED_KEY, gone.slice(-DELETED_MAX)); }
+  writeKey_(DELETED_KEY, gone.slice(-DELETED_MAX));
   ensureRows_(sh, sh.getLastRow() + 1); // ชีตไม่ยอมให้ลบแถวข้อมูลจนหมด ต้องมีแถวว่างเหลือ
-  for (var j = rows.length - 1; j >= 0; j--) sh.deleteRow(rows[j]); // ลบจากล่างขึ้นบน เลขแถวจะได้ไม่เลื่อน
+  // ลบจากล่างขึ้นบน เลขแถวจะได้ไม่เลื่อน แถวที่ติดกันลบทีเดียวเพื่อความเร็ว
+  for (var end = rows.length - 1; end >= 0;) {
+    var start = end;
+    while (start > 0 && rows[start - 1] === rows[start] - 1) start--;
+    sh.deleteRows(rows[start], end - start + 1);
+    end = start - 1;
+  }
   return { ok: true, deleted: rows.length };
 }
 

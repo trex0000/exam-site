@@ -547,7 +547,8 @@
   function renderScores() {
     var t = $('score-table'); t.textContent = '';
     var cols = [['sentAt', 'เวลาส่ง'], ['nick', 'ชื่อเล่น'], ['grade', 'ชั้น'], ['part', 'ชุดข้อสอบ'], ['score', 'คะแนน'], ['timeUsed', 'เวลาที่ใช้'], ['', '']];
-    var thead = el('thead'), tr = el('tr');
+    var thead = el('thead'), tr = el('tr'), thAll = el('th', 'pick-col');
+    tr.appendChild(thAll);
     cols.forEach(function (c) {
       var th = el('th', c[0] === 'score' ? 'num' : null);
       if (c[0]) {
@@ -562,9 +563,20 @@
       var x = sortKey === 'score' ? a.score / a.total : a[sortKey], y = sortKey === 'score' ? b.score / b.total : b[sortKey];
       return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
     });
+    picked = picked.filter(function (s) { return rows.indexOf(s) >= 0; });
+    thAll.appendChild(pickBox('เลือกทุกแถวที่แสดงอยู่', false, function (on) {
+      picked = on ? rows.slice() : [];
+      Array.prototype.forEach.call(tb.querySelectorAll('.pick-cell input'), function (i) { i.checked = on; });
+      paintPicked(rows);
+    })).firstChild.id = 'pick-all';
     var tb = el('tbody');
     rows.forEach(function (s) {
-      var r = el('tr', s.hidden ? 'is-hidden' : null), pct = s.score / s.total;
+      var r = el('tr', s.hidden ? 'is-hidden' : null), pct = s.score / s.total, pc = el('td', 'pick-col');
+      pc.appendChild(pickBox('เลือกแถวของ ' + s.nick + ' ' + shortDate(s.sentAt), picked.indexOf(s) >= 0, function (on) {
+        picked = picked.filter(function (x) { return x !== s; }); if (on) picked.push(s);
+        paintPicked(rows);
+      }));
+      r.appendChild(pc);
       r.appendChild(el('td', 'meta', shortDate(s.sentAt)));
       r.appendChild(el('td', null, s.nick));
       r.appendChild(el('td', null, s.grade));
@@ -575,12 +587,13 @@
       act.appendChild(actBtn('eye', 'ดูคำตอบรายข้อ', function () { showAnswers(s); }));
       act.appendChild(actBtn('pen', 'แก้ชื่อเล่น', function () { renameScore(s); }));
       act.appendChild(actBtn(s.hidden ? 'undo' : 'eyeoff', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); scoreCall({ id: s.id, hidden: s.hidden }); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
-      act.appendChild(actBtn('trash', 'ลบคะแนนถาวร', function () { deleteScore(s); }));
+      act.appendChild(actBtn('trash', 'ลบคะแนนถาวร', function () { deleteScores([s]); }));
       r.appendChild(act); tb.appendChild(r);
     });
     t.appendChild(tb);
     var foot = el('caption', 'meta', 'แสดง ' + rows.length + ' รายการ · คะแนนเฉลี่ย ' + (rows.length ? Math.round(100 * rows.reduce(function (a, s) { return a + s.score / s.total; }, 0) / rows.length) : 0) + '%');
     t.appendChild(foot);
+    paintPicked(rows);
   }
   function actBtn(icon, title, fn) { var b = withIcon(el('button', 'act'), icon); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.addEventListener('click', fn); return b; }
   function showAnswers(s) {
@@ -600,38 +613,61 @@
     openModal('คำตอบรายข้อ', box);
   }
   // ลบแถวออกจาก Google Sheet จริง ต้องยืนยันในหน้าต่างนี้ก่อน และรอหลังบ้านลบสำเร็จแล้วค่อยเอาออกจากจอ
-  function deleteScore(s) {
-    var box = el('div', 'del-score'), dl = el('dl', 'del-facts'), err = el('p', 'error'), act = el('div', 'mactions');
-    [['ชื่อเล่น', s.nick + ' · ' + s.grade], ['ชุดข้อสอบ', s.exam], ['คะแนน', s.score + '/' + s.total], ['เวลาส่ง', shortDate(s.sentAt)]].forEach(function (x) {
-      dl.appendChild(el('dt', null, x[0])); dl.appendChild(el('dd', null, x[1]));
-    });
-    box.appendChild(dl);
-    box.appendChild(el('p', null, LIVE ? 'แถวนี้จะถูกลบออกจาก Google Sheet และกู้คืนจากเว็บไม่ได้ ถ้าแค่ไม่อยากให้แสดง ใช้ปุ่มซ่อนแทน' : 'ตัวอย่าง: ลบเฉพาะข้อมูลสมมติในเครื่องนี้'));
+  function deleteScores(list) {
+    if (!list.length) return;
+    var one = list.length === 1 ? list[0] : null, yesText = one ? 'ลบถาวร' : 'ลบถาวร ' + list.length + ' แถว';
+    var box = el('div', 'del-score'), err = el('p', 'error'), act = el('div', 'mactions');
+    if (one) {
+      var dl = el('dl', 'del-facts');
+      [['ชื่อเล่น', one.nick + ' · ' + one.grade], ['ชุดข้อสอบ', one.exam], ['คะแนน', one.score + '/' + one.total], ['เวลาส่ง', shortDate(one.sentAt)]].forEach(function (x) {
+        dl.appendChild(el('dt', null, x[0])); dl.appendChild(el('dd', null, x[1]));
+      });
+      box.appendChild(dl);
+    } else {
+      var ul = el('ul', 'del-list'); ul.tabIndex = 0; ul.setAttribute('aria-label', 'แถวที่จะลบ');
+      list.forEach(function (s) { ul.appendChild(el('li', null, s.nick + ' · ' + s.exam + ' · ' + s.score + '/' + s.total + ' · ' + shortDate(s.sentAt))); });
+      box.appendChild(ul);
+    }
+    box.appendChild(el('p', null, LIVE ? (one ? 'แถวนี้' : 'ทั้ง ' + list.length + ' แถวนี้') + 'จะถูกลบออกจาก Google Sheet และกู้คืนจากเว็บไม่ได้ ถ้าแค่ไม่อยากให้แสดง ใช้ปุ่มซ่อนแทน' : 'ตัวอย่าง: ลบเฉพาะข้อมูลสมมติในเครื่องนี้'));
     err.setAttribute('role', 'alert'); box.appendChild(err);
-    var no = el('button', 'btn ghost', 'ยกเลิก'), yes = el('button', 'btn danger', 'ลบถาวร');
+    var no = el('button', 'btn ghost', 'ยกเลิก'), yes = el('button', 'btn danger', yesText);
     no.type = yes.type = 'button';
     no.addEventListener('click', closeModal);
     yes.addEventListener('click', function () {
       if (yes.disabled) return;
       yes.disabled = true; yes.textContent = 'กำลังลบ…'; err.textContent = '';
       if (LIVE) status('กำลังลบคะแนน…', 'busy');
-      (LIVE ? api.office(pin, 'deleteScore', { id: s.id, part: s.part }) : Promise.resolve()).then(function () {
-        db.scores = db.scores.filter(function (x) { return x !== s; });
+      var items = list.map(function (s) { return { id: s.id, part: s.part }; });
+      (LIVE ? api.office(pin, 'deleteScores', { items: items }) : Promise.resolve()).then(function () {
+        db.scores = db.scores.filter(function (x) { return list.indexOf(x) < 0; });
         if (LIVE) status('ลบออกจาก Google Sheet แล้ว ✓', 'ok'); else save();
         renderScores(); renderDesk(); renderRoster();
         if (box.isConnected && !$('modal').hidden) { lastFocus = $('csv'); closeModal(); }
-        toast('ลบคะแนนของ ' + s.nick + ' แล้ว');
+        toast(one ? 'ลบคะแนนของ ' + one.nick + ' แล้ว' : 'ลบ ' + list.length + ' แถวแล้ว');
       }).catch(function (e) {
         var msg = e.message === 'unknown op' ? 'ยังลบไม่ได้ เพราะ Apps Script เป็นเวอร์ชันเก่า: วางโค้ด Code.gs ใหม่ แล้ว Deploy > Manage deployments > New version'
-          : ERR[e.message] || 'ลบไม่สำเร็จ คะแนนยังอยู่ ลองใหม่อีกครั้ง';
+          : ERR[e.message] || 'ลบไม่สำเร็จ ลองใหม่อีกครั้ง';
         status('ลบคะแนนไม่สำเร็จ', 'bad');
-        err.textContent = msg; yes.disabled = false; yes.textContent = 'ลบถาวร';
+        err.textContent = msg; yes.disabled = false; yes.textContent = yesText;
         if (!box.isConnected || $('modal').hidden) toast(msg);
       });
     });
     act.appendChild(no); act.appendChild(yes); box.appendChild(act);
-    openModal('ลบคะแนนนี้ถาวรใช่ไหม', box);
+    openModal(one ? 'ลบคะแนนนี้ถาวรใช่ไหม' : 'ลบ ' + list.length + ' แถวนี้ถาวรใช่ไหม', box);
     setTimeout(function () { no.focus(); }, 0); // กด Enter พลาดจะเป็นการยกเลิก
+  }
+
+  // แถวที่ติ๊กเลือกไว้ (เฉพาะที่เห็นในตารางตอนนี้ เปลี่ยนตัวกรองแล้วแถวที่หายไปจะหลุดจากการเลือก)
+  var picked = [];
+  function paintPicked(rows) {
+    var all = $('pick-all'), n = picked.length;
+    if (all) { all.checked = n > 0 && n === rows.length; all.indeterminate = n > 0 && n < rows.length; all.disabled = !rows.length; }
+    $('pick-bar').hidden = !n; $('pick-count').textContent = 'เลือกไว้ ' + n + ' แถว';
+  }
+  function pickBox(label, on, fn) {
+    var l = el('label', 'pick-cell'), i = el('input');
+    i.type = 'checkbox'; i.checked = on; i.setAttribute('aria-label', label); i.addEventListener('change', function () { fn(i.checked); });
+    l.appendChild(i); return l;
   }
   function renameScore(s) {
     var f = el('form', 'mform');
@@ -962,6 +998,8 @@
     $('add-student').addEventListener('click', studentForm);
     $('add-q').addEventListener('click', function () { questionForm(null); });
     $('csv').addEventListener('click', csv);
+    $('pick-del').addEventListener('click', function () { deleteScores(picked.slice()); });
+    $('pick-none').addEventListener('click', function () { picked = []; renderScores(); $('pick-all').focus(); });
     $('gcal').addEventListener('change', function () { db.gcal = $('gcal').checked; save(); renderTT(); toast(db.gcal ? 'ตัวอย่าง: จะส่งตารางสอนเข้า Google Calendar' : 'เลิกเชื่อม Google Calendar'); });
     $('announce').addEventListener('change', function () { db.announce = $('announce').value.trim(); save(); toast('บันทึกประกาศแล้ว'); });
     $('modal-x').addEventListener('click', closeModal);

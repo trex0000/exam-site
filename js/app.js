@@ -64,6 +64,32 @@
   function partInfo(p) { return PARTS[p] || { name: p, th: '', min: 1 }; }
   function uniq(arr) { return arr.filter(function (x, i) { return x && arr.indexOf(x) === i; }); }
 
+  /* ---------- จำในเครื่องของนักเรียน: ข้อสอบที่ทำค้าง และคะแนนล่าสุดของแต่ละพาร์ต ----------
+     แยกตามชื่อเล่น+ชั้น เพราะเครื่องเดียวอาจใช้กันหลายคน */
+  var DRAFT_KEY = 'exam.drafts', DONE_KEY = 'exam.done', DRAFT_DAYS = 14;
+  // ข้อมูลในเครื่องอาจเสีย: ข้ามรายการที่ใช้ไม่ได้ หน้าเว็บต้องไม่พังตาม
+  function readMap(k) {
+    var v, good = {};
+    try { v = JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return good; }
+    if (v && typeof v === 'object') Object.keys(v).forEach(function (x) { if (v[x] && typeof v[x] === 'object') good[x] = v[x]; });
+    return good;
+  }
+  function posInt(x) { return typeof x === 'number' && x > 0 && isFinite(x) ? Math.floor(x) : 0; }
+  // เก็บเฉพาะรายการล่าสุดไม่เกิน max รายการ
+  function writeMap(k, map, max) {
+    var keep = {};
+    Object.keys(map).sort(function (a, b) { return (map[b].at || 0) - (map[a].at || 0); }).slice(0, max).forEach(function (x) { keep[x] = map[x]; });
+    try { localStorage.setItem(k, JSON.stringify(keep)); } catch (e) { /* ignore */ }
+  }
+  function whoKey(s, level, part) { return [s.grade, s.nick, level, part].join('|'); }
+  function getDraft(s, level, part) {
+    var d = s && s.nick && s.grade && readMap(DRAFT_KEY)[whoKey(s, level, part)];
+    return d && d.qs && typeof d.qs === 'object' && d.n > 0 && Date.now() - d.at < DRAFT_DAYS * 864e5 ? d : null;
+  }
+  function dropDraft() {
+    var map = readMap(DRAFT_KEY); delete map[whoKey(student, exam.levelCode, exam.part)]; writeMap(DRAFT_KEY, map, 20);
+  }
+
   // ปรับคำตอบแบบเติมคำให้เทียบกันได้: ไม่สนตัวพิมพ์ ช่องว่างซ้ำ และจุดท้าย
   function norm(s) {
     return String(s == null ? '' : s).trim().toLowerCase()
@@ -131,6 +157,7 @@
     if (window.examApi && window.examApi.hasBackend) window.examApi.getPublic().then(function (pub) { roster = (pub && pub.roster) || []; fillRoster(); });
 
     return {
+      peek: function () { return { grade: grade.value, nick: nick.value.trim() }; },
       // เดาชั้นจากชุดข้อสอบ แต่ไม่ทับค่าที่นักเรียนเลือกเองหรือที่จำไว้
       follow: function (label) { if (!picked) { grade.value = label || ''; if (grade.selectedIndex < 0) grade.value = ''; fillRoster(); } },
       read: function () {
@@ -172,6 +199,24 @@
       var ex = uniq(s.questions.map(function (q) { return EXAMS[q.exam]; }));
       if (ex.length) sum.appendChild(el('span', null, 'แนว ' + ex.join(', ')));
     }
+    // ป้ายใต้ชื่อพาร์ต: ทำค้างไว้ / ทำแล้วพร้อมคะแนนล่าสุด ของชื่อที่กรอกอยู่
+    function paintMarks() {
+      if (!who || !bankNow) return;
+      var s = who.peek(), done = readMap(DONE_KEY);
+      each(list.querySelectorAll('.row'), function (row) {
+        var p = row.querySelector('input').value, tx = row.querySelector('.tx'), old = tx.querySelector('.did');
+        var d = getDraft(s, bankNow.level, p), r = s.nick && s.grade && done[whoKey(s, bankNow.level, p)];
+        if (old) tx.removeChild(old);
+        if (!d && !(r && r.total > 0 && r.score >= 0)) return;
+        var b = el('span', 'did' + (d ? ' wait' : ''));
+        b.appendChild(icon(d ? 'pen' : 'check'));
+        b.appendChild(el('span', null, d ? 'ทำค้างไว้ ตอบแล้ว ' + d.n + ' ข้อ' : 'ทำแล้ว ล่าสุดได้ ' + r.score + '/' + r.total));
+        tx.appendChild(b);
+      });
+    }
+    $('nick').addEventListener('input', paintMarks);
+    $('grade').addEventListener('change', paintMarks);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) paintMarks(); });
     function fail(e) { list.textContent = ''; list.appendChild(el('p', 'error', e.message)); }
     function pick(b) {
       var mine = ++turn; // กดเปลี่ยนชั้นเร็วๆ ใช้เฉพาะผลของครั้งล่าสุด
@@ -195,6 +240,7 @@
           row.appendChild(tx);
           list.appendChild(row);
         });
+        paintMarks();
       }).catch(function (e) { if (mine === turn) fail(e); });
     }
     getJSON('exams/index.json').then(function (idx) {
@@ -322,20 +368,78 @@
 
     var go = null;
     try { go = sessionStorage.getItem(GO_KEY); sessionStorage.removeItem(GO_KEY); } catch (e) { /* ignore */ }
-    if (go === ex.levelCode + '/' + ex.part && (student = who.read())) { startExam(); return; }
+    if (go === ex.levelCode + '/' + ex.part && (student = who.read())) { begin(); return; }
 
     $('info-form').addEventListener('submit', function (e) {
       e.preventDefault();
       if (exam.started || !(student = who.read())) return;
-      startExam();
+      begin();
     });
     show('screen-info');
+    // รีเฟรชหรือเปิดลิงก์เดิมซ้ำ: ถามเลยว่าจะทำต่อไหม ไม่ต้องกดเริ่มก่อน
+    var s = who.peek();
+    if (getDraft(s, ex.levelCode, ex.part)) { student = s; begin(); }
+  }
+
+  // เริ่มทำข้อสอบ ถ้ามีที่ทำค้างไว้ให้เลือกก่อนว่าจะทำต่อหรือเริ่มใหม่
+  function begin() {
+    var d = getDraft(student, exam.levelCode, exam.part), dlg = $('dlg-resume');
+    if (!d) { startExam(); return; }
+    show('screen-info');
+    $('resume-body').textContent = '';
+    $('resume-body').appendChild(el('p', null, student.nick + ' ทำชุดนี้ค้างไว้ ตอบแล้ว ' + d.n + ' จาก ' + exam.count + ' ข้อ ใช้เวลาไป ' + fmtTime(posInt(d.secs))));
+    $('resume-body').appendChild(el('p', 'sub-note', 'เวลาจะเดินต่อจากเดิม ส่วนไฮไลต์และลายปากกาไม่ได้เก็บไว้'));
+    function choose(keep) { return function () { if (exam.started) return; closeDlg(dlg); if (!keep) dropDraft(); startExam(keep ? d : null); }; }
+    $('resume-go').onclick = choose(true);
+    $('resume-new').onclick = choose(false);
+    dlg.onclick = function (e) { if (e.target === dlg || e.target.closest('[data-close]')) closeDlg(dlg); };
+    openDlg(dlg);
+    $('resume-go').focus();
+  }
+
+  // ลายเซ็นของโจทย์: ถ้าครูแก้โจทย์หรือตัวเลือกระหว่างนั้น คำตอบเดิมของข้อนั้นจะไม่ถูกนำกลับมา
+  function sig(q) {
+    var t = q.q + '\n' + (q.choices || []).join('\n'), h = 0;
+    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    return h;
+  }
+  function saveDraft() {
+    if (!exam || !exam.started || exam.sent || !flat.length) return;
+    var qs = {}, n = 0, any = false;
+    flat.forEach(function (f, i) {
+      var cut = outs[i] ? Object.keys(outs[i]).filter(function (c) { return outs[i][c]; }).map(Number) : [];
+      if (answers[i] == null && !flags[i] && !cut.length) return;
+      if (answers[i] != null) n++;
+      any = true;
+      qs[f.q.id] = { a: answers[i], f: flags[i] ? 1 : 0, o: cut, s: sig(f.q) };
+    });
+    var map = readMap(DRAFT_KEY), k = whoKey(student, exam.levelCode, exam.part);
+    if (any && n) map[k] = { at: Date.now(), n: n, secs: elapsed(), extra: extraMin, cur: flat[cur] ? flat[cur].q.id : '', qs: qs };
+    else delete map[k];
+    writeMap(DRAFT_KEY, map, 20);
+  }
+  // คืนค่าลำดับข้อที่ค้างไว้
+  function restoreDraft(d) {
+    var at = 0;
+    flat.forEach(function (f, i) {
+      var x = d.qs[f.q.id];
+      if (f.q.id === d.cur) at = i;
+      if (!x || x.s !== sig(f.q)) return;
+      var okA = f.q.type === 'fill' ? typeof x.a === 'string' : posInt(x.a) === x.a && x.a < f.q.choices.length;
+      answers[i] = okA ? x.a : null;
+      flags[i] = !!x.f;
+      if (Array.isArray(x.o) && x.o.length) { outs[i] = {}; x.o.forEach(function (c) { outs[i][c] = true; }); }
+    });
+    extraMin = posInt(d.extra);
+    exam.timeLimitMin = (exam.timeLimitMin || 0) + extraMin;
+    if (extraMin) $('extra').title = 'เพิ่มเวลาแล้ว ' + extraMin + ' นาที';
+    return at;
   }
 
   function openDlg(d) { if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
   function closeDlg(d) { if (!d.open && !d.hasAttribute('open')) return; if (d.close) d.close(); else d.removeAttribute('open'); if (d.id === 'dlg-sheet') $('aside').appendChild($('ans')); }
 
-  function startExam() {
+  function startExam(draft) {
     exam.started = true;
     flat = [];
     exam.parts.forEach(function (p, pi) {
@@ -345,6 +449,7 @@
     extraMin = 0;
     flags = []; outs = []; qNodes = []; penNodes = []; passageNodes = {}; tool = null; shownPassage = null;
     cur = -1;
+    var first = draft ? restoreDraft(draft) : 0;
     $('exam-title').textContent = exam.level + ' ' + exam.partName;
     $('exam-who').textContent = student.nick + ' ' + student.grade;
     $('ex-end-name').textContent = exam.partName;
@@ -399,7 +504,7 @@
       exam.timeLimitMin = (exam.timeLimitMin || 0) + 5;
       $('extra').title = 'เพิ่มเวลาแล้ว ' + extraMin + ' นาที';
       say('เพิ่มเวลาแล้วรวม ' + extraMin + ' นาที' + (last ? ' ครบจำนวนที่ครูให้แล้ว' : ''));
-      tick();
+      tick(); saveDraft();
       var tb = $('timer-box');
       tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump');
     });
@@ -407,11 +512,17 @@
     moveTools(true);
     window.addEventListener('beforeunload', guardLeave);
 
-    startAt = Date.now();
+    window.addEventListener('pagehide', saveDraft);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) saveDraft(); });
+
+    startAt = Date.now() - (draft ? posInt(draft.secs) * 1000 : 0);
     tick();
     timerId = setInterval(tick, 1000);
+    // กดปุ่มเริ่ม/ทำต่อซ้ำเร็วๆ: การกดที่เกินมาต้องไม่ไปโดนตัวเลือกที่โผล่มาใต้นิ้ว
+    var opened = Date.now();
+    $('screen-exam').addEventListener('click', function (e) { if (e.detail && Date.now() - opened < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
     show('screen-exam');
-    go(0);
+    go(first);
   }
 
   // ปุ่มขนาดตัวอักษรและโหมดมืด: ตอนทำข้อสอบย้ายลงแถบเครื่องมือ หัวเว็บจะได้มีที่ให้เวลา
@@ -429,6 +540,7 @@
     $('timer').textContent = fmtTime(sec);
     $('timer-max').textContent = max ? (late ? ' เกิน ' : ' / ') + fmtTime(max * 60) : '';
     $('timer-box').classList.toggle('late', late);
+    if (sec % 10 === 0) saveDraft(); // เวลาที่ใช้ไป เผื่อเครื่องดับกะทันหัน
   }
 
   // แสดงข้อความที่มี [คำ] เป็นเส้นใต้ และ (n) ___ เป็นช่องว่างมีหมายเลข
@@ -739,7 +851,7 @@
         b.appendChild(el('span', 'c-text', letterChoices ? 'ประโยค ' + c : c));
         row.appendChild(b);
         // ตัดตัวเลือกที่มั่นใจว่าผิดออก (ขีดฆ่า) — ช่วยคิดแบบตัดช้อยส์
-        row.appendChild(button('cut', null, function () { outs[i] = outs[i] || {}; outs[i][ci] = !outs[i][ci]; paintChoices(); }));
+        row.appendChild(button('cut', null, function () { outs[i] = outs[i] || {}; outs[i][ci] = !outs[i][ci]; paintChoices(); saveDraft(); }));
         area.appendChild(row);
       });
       paintChoices();
@@ -789,6 +901,7 @@
       }
       b.setAttribute('aria-label', exam.parts[pi].name + (all ? ' ตอบครบแล้ว' : ''));
     });
+    saveDraft();
   }
 
   function isCorrect(q, a) {
@@ -872,6 +985,10 @@
       parts: [{ part: exam.partName, score: score, total: flat.length, answers: detail.join(' | '), wrong: wrong.join(' ; ') || '-' }]
     };
     send();
+    dropDraft(); // ส่งแล้ว (คะแนนอยู่ในคิวของ api.js) ไม่ต้องเก็บที่ทำค้าง
+    var done = readMap(DONE_KEY);
+    done[whoKey(student, exam.levelCode, exam.part)] = { at: Date.now(), score: score, total: flat.length };
+    writeMap(DONE_KEY, done, 300);
   }
 
   /* ---------- แอนิเมชันหน้าผลคะแนน ---------- */
@@ -1004,6 +1121,13 @@
     if (window.retryPendingScores) window.retryPendingScores();
     if (page === 'home') initHome();
     if (page === 'exam') {
+      each(document.querySelectorAll('.redo'), function (b) {
+        b.addEventListener('click', function () {
+          // จำชื่อของคนที่เพิ่งทำ เผื่อแท็บอื่นในเครื่องเดียวกันเปลี่ยนชื่อไประหว่างนั้น
+          try { localStorage.setItem(STUDENT_KEY, JSON.stringify(student)); sessionStorage.setItem(GO_KEY, exam.levelCode + '/' + exam.part); } catch (e) { /* ignore */ }
+          location.reload();
+        });
+      });
       $('retry').addEventListener('click', function () {
         var retry = $('retry');
         if (!window.retryPendingScores || retry.disabled) return;

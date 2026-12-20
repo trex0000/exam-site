@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/teacher.css?v=3">
+  <link rel="stylesheet" href="css/teacher.css?v=4">
 </head>
 <body class="office">
   <header class="site">
@@ -126,6 +126,7 @@
           <label class="check-inline"><input type="checkbox" id="f-hidden"> แสดงแถวที่ซ่อน</label>
         </div>
         <div class="card table-card"><table class="tbl" id="score-table"></table></div>
+        <div class="pick-bar" id="pick-bar" role="group" aria-label="แถวที่เลือก" hidden><b id="pick-count" role="status"></b><button class="btn ghost" type="button" id="pick-none">ยกเลิกการเลือก</button><button class="btn danger" type="button" id="pick-del">ลบที่เลือก</button></div>
       </section>
 
       <!-- ============ นักเรียน ============ -->
@@ -194,6 +195,6 @@
 
   <script src="js/ui.js?v=3"></script>
   <script src="js/api.js?v=2"></script>
-  <script src="js/teacher.js?v=5"></script>
+  <script src="js/teacher.js?v=6"></script>
 </body>
 </html>

@@ -75,14 +75,15 @@ select option { background: var(--paper); color: var(--ink); } input::placeholde
 
 /* ---------- หน้าแรก ---------- */
 .home { min-height: calc(100vh - 100px); display: flex; flex-direction: column; }
-.announce { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 12px 40px 12px 104px; background: var(--flag); color: var(--on-flag); } .announce b { white-space: nowrap; } .announce span { min-width: 0; white-space: pre-line; }
-.form { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 328px; grid-template-rows: auto 1fr; padding-left: 104px; }
-.form > .side { grid-column: 2; grid-row: 1 / span 2; }
-/* ดัชนีนิ้ว: ชั้นเรียน */
-.levels { position: absolute; left: 0; top: 40px; display: grid; gap: 12px; }
+.announce { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 12px 40px 12px 136px; background: var(--flag); color: var(--on-flag); } .announce b { white-space: nowrap; } .announce span { min-width: 0; white-space: pre-line; }
+.form { position: relative; flex: 1; display: grid; grid-template-columns: 136px minmax(0, 1fr) 328px; grid-template-rows: auto 1fr; }
+.top-part, .parts { grid-column: 2; min-width: 0; } .form > .side { grid-column: 3; grid-row: 1 / span 2; }
+/* ดัชนีนิ้ว: ฝึกตามชั้น แล้วต่อด้วยข้อสอบเข้าแยกกลุ่ม */
+.levels { grid-column: 1; grid-row: 1 / span 2; display: grid; align-content: start; gap: 20px; padding: 28px 0; }
+.lg-tabs { display: grid; gap: 6px; } .lg-t { width: 112px; padding: 0 0 6px 10px; font: 600 16px/1.35 var(--body); color: var(--ink-2); } .lg.solo .lv span { height: 64px; border-radius: 0 32px 32px 0; }
 .lv { cursor: pointer; display: block; }
-.lv span { display: grid; place-items: center; width: 68px; height: 64px; padding-right: 8px; border-radius: 0 32px 32px 0; background: var(--tab); color: var(--on-tab); font: 700 20px/1 var(--head); transition: width 160ms cubic-bezier(.22, 1, .36, 1); }
-.lv input:checked + span { width: 84px; background: var(--key); color: var(--on-key); }
+.lv span { display: grid; place-items: center; width: 92px; height: 52px; padding-right: 8px; border-radius: 0 26px 26px 0; white-space: pre-line; text-align: center; background: var(--tab); color: var(--on-tab); font: 700 19px/1.25 var(--head); transition: width 160ms cubic-bezier(.22, 1, .36, 1); }
+.lv input:checked + span { width: 108px; background: var(--key); color: var(--on-key); }
 .lv input:focus-visible + span, .row input:focus-visible ~ .bub { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* คำคม: ซ้อนทุกข้อในช่องเดียวกัน ความสูงจึงคงที่เมื่อกดเปลี่ยน */
 .lead { padding: 36px 40px 0 0; }
@@ -94,11 +95,6 @@ select option { background: var(--paper); color: var(--ink); } input::placeholde
 .q-th { font-size: calc(24px * var(--fscale, 1)); line-height: 1.6; margin-top: 12px; text-wrap: balance; }
 .q-by { margin-top: auto; padding: 10px 156px 0 0; min-height: 54px; display: flex; align-items: center; color: var(--ink-2); font-size: 17px; line-height: 1.45; } .q-by b { color: var(--key); }
 .quote-next { position: absolute; right: 0; bottom: 0; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: 17px; white-space: nowrap; }
-/* ข้อสอบเข้า: หัวข้อแยกจากดัชนีชั้นเรียน */
-.fields { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 24px; } .fields:empty { display: none; } .field { flex: 1 1 0; border-top: 3px solid var(--ink); }
-.field legend { float: left; width: 100%; padding: 10px 0 6px; font: 700 20px/1.5 var(--head); } .fds { clear: both; display: flex; gap: 8px; }
-.fd { flex: 0 1 200px; min-width: 0; cursor: pointer; } .fd span { display: flex; align-items: center; min-height: 48px; padding: 4px 24px 4px 16px; border: 1.5px solid var(--ink); border-radius: 0 24px 24px 0; font: 700 18px/1.3 var(--head); white-space: nowrap; }
-.fd input:checked + span { background: var(--key); border-color: var(--key); color: var(--on-key); } .fd input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* พาร์ต */
 .parts { padding: 0 40px 40px 0; }
 .h-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; margin-top: 24px; padding-top: 12px; border-top: 3px solid var(--ink); } .h-row h1 { font: 700 26px/1.5 var(--head); } .note { color: var(--ink-2); min-height: 1.6em; }
@@ -194,7 +190,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 
 @media (hover: hover) {
   .site .tool-btn:hover, .extra:not(:disabled):hover { background: var(--cover-2); } .tb .tool-btn:hover, .tool:not([aria-pressed="true"]):hover, .pick:hover, .btn.ghost:not(:disabled):hover, .quote-next:hover { background: var(--band); }
-  .fd:hover input:not(:checked) + span { background: var(--band); } .lv:hover input:not(:checked) + span { background: var(--ink-2); color: var(--paper); } .row:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .lv:hover input:not(:checked) + span { background: var(--ink-2); color: var(--paper); } .row:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 /* คอมจอกว้าง: คำถามและปุ่มเปลี่ยนข้ออยู่ในจอเสมอขณะเลื่อนอ่านบทความยาว */
 @media (min-width: 1200px) and (min-height: 700px) and (pointer: fine) { .has-p .q-box { position: sticky; top: 12px; } .mv { position: sticky; bottom: 0; z-index: 4; background: var(--paper); margin: 12px 0 8px; padding: 12px 0; } .ex-body:not(.has-p) .pick { min-height: 84px; } }
@@ -203,7 +199,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 @media (max-width: 1199px), (pointer: coarse) {
   .sheet { margin: 0 8px 0 0; max-width: none; box-shadow: 3px 0 0 var(--edge), 4px 0 0 var(--edge-2), 7px 0 0 var(--edge), 8px 0 0 var(--edge-2); } .keys, .ex-keys { display: none; }
   .home, .info, .result, .fatal { min-height: calc(100vh - 64px); }
-  .form { padding-left: 100px; grid-template-columns: minmax(0, 1fr) 280px; } .lead, .parts { padding-right: 28px; } .side { padding: 28px 20px; } .announce { padding-left: 100px; } .rows { column-gap: 28px; } .nm { font-size: calc(22px * var(--fscale, 1)); }
+  .form { grid-template-columns: 132px minmax(0, 1fr) 280px; } .lead, .parts { padding-right: 28px; } .side { padding: 28px 20px; } .announce { padding-left: 132px; } .rows { column-gap: 28px; } .nm { font-size: calc(22px * var(--fscale, 1)); }
   .q[data-len="1"] .q-en { font-size: calc(44px * var(--fscale, 1)); } .q[data-len="2"] .q-en { font-size: calc(36px * var(--fscale, 1)); } .q[data-len="3"] .q-en { font-size: calc(32px * var(--fscale, 1)); } .q-en { font-size: calc(27px * var(--fscale, 1)); } .q-th { font-size: calc(19px * var(--fscale, 1)); }
   .info { grid-template-columns: minmax(0, 1fr) 320px; } .info-t { padding: 40px 32px; } .info-t h2 { font-size: 46px; }
   .exam { grid-template-columns: minmax(0, 1fr); } .aside { display: none; } .work { padding: 8px 24px 120px; min-height: calc(100vh - 64px); } .ex-body { max-width: none; } .ex-end { display: none; }
@@ -213,7 +209,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 @media (max-width: 1023px) { .rows { grid-template-columns: 1fr; } .rows::before { display: none; } .row { min-height: 84px; } .row:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); } }
 @media (max-width: 859px) {
   .ex-who { display: none; } .ex-name { min-width: 0; line-height: 1.35; }
-  .form { display: block; padding: 0; } .levels { top: 24px; gap: 8px; } .lead { padding: 24px 24px 0 112px; } .parts { padding: 0 24px 24px 112px; } .side { border-left: 0; border-top: 1px solid var(--line-2); } .form > .side { padding: 24px 24px 40px 112px; }
+  .form { grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto auto 1fr; } .levels { padding: 24px 0; } .lead { padding: 24px 24px 0 0; } .parts { padding: 0 24px 24px 0; } .form > .side { grid-column: 1 / -1; grid-row: 3; } .side { border-left: 0; border-top: 1px solid var(--line-2); } .form > .side { padding: 24px 24px 40px 132px; }
   .info { display: block; min-height: 0; } .info-t { padding: 24px 24px 28px; } .ex-body.has-p { display: block; } .has-p .p-box::after { display: none; }
   .has-p .ptabs { display: flex; margin: -24px 0 20px; border-bottom: 1.5px solid var(--key); } .has-p[data-tab="q"] .p-box, .has-p[data-tab="p"] .q-box { display: none; }
   .result { display: block; } .res-l { max-width: 400px; } .res-r { margin-top: 40px; } .res-r::before { display: none; }
@@ -223,9 +219,13 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   .site { min-height: 56px; padding: 4px 12px 4px 16px; gap: 8px; } .brand { font-size: 18px; gap: 8px; } .mk { width: 26px; height: 32px; font-size: 19px; } .tool-btn { padding: 0 8px; } .room-link, [data-view="exam"] .brand { display: none; }
   .sheet { margin-right: 4px; box-shadow: 2px 0 0 var(--edge), 3px 0 0 var(--edge-2), 4px 0 0 var(--edge); } .home, .info, .result, .fatal { min-height: calc(100vh - 56px); } .info { min-height: 0; }
   .top-x { gap: 8px; } .ex-name { padding: 0; border: 0; font-size: 16px; } .clock { gap: 10px; } .timer b { display: block; font-size: 20px; line-height: 1.2; text-align: right; } .timer span { display: block; font-size: 14px; line-height: 1.2; text-align: right; } .extra { padding: 0 10px; font-size: 16px; }
-  .announce { padding: 12px 16px; } .levels { position: static; display: flex; gap: 6px; padding: 0 16px; } .lv { flex: 1; } .lv span, .lv input:checked + span { width: 100%; height: 56px; padding: 0 0 6px; border-radius: 0 0 28px 28px; font-size: 18px; } .lv input:checked + span { height: 64px; } .levels { height: 64px; }
+  .announce { padding: 12px 16px; }
+  /* ดัชนีห้อยจากเส้นบน: แถวแรกฝึกตามชั้น แถวถัดไปข้อสอบเข้า */
+  .form { display: block; } .levels { display: flex; flex-wrap: wrap; gap: 14px 12px; min-height: 180px; padding: 6px 16px 0; align-content: start; } .lg { display: flex; flex-direction: column; flex: 2 1 auto; } .lg:not(:first-child) .lv { min-width: 88px; } .lg:first-child { flex: 1 0 100%; } .lg.solo { flex-grow: 1; }
+  .lg-t { width: auto; padding: 0 0 2px; font-size: 15px; } .lg-tabs { flex: 1; display: flex; gap: 6px; height: 58px; border-top: 3px solid var(--tab); } .lv { flex: 1 1 0; }
+  .lv span, .lv input:checked + span { width: 100%; height: 48px; padding: 0 0 4px; border-radius: 0 0 24px 24px; font-size: 17px; } .lv input:checked + span { height: 55px; }
+  .lg.solo .lg-tabs { height: auto; } .lg.solo .lv span { height: 70px; border-radius: 0 0 28px 28px; } .lg.solo .lv input:checked + span { height: 77px; }
   .lead { padding: 16px 16px 0; } .q[data-len="1"] .q-en { font-size: calc(36px * var(--fscale, 1)); } .q[data-len="2"] .q-en { font-size: calc(30px * var(--fscale, 1)); } .q[data-len="3"] .q-en { font-size: calc(26px * var(--fscale, 1)); } .q-en { font-size: calc(22px * var(--fscale, 1)); line-height: 1.3; } .q-th { font-size: calc(18px * var(--fscale, 1)); margin-top: 8px; } .q-by { font-size: 16px; padding-right: 140px; }
-  .fields { gap: 16px; margin-top: 20px; } .field legend { font-size: 16px; padding: 8px 0 4px; } .fds { gap: 6px; } .fd { flex: 1 1 auto; } .fd span { padding: 4px 12px 4px 8px; font-size: 16px; }
   .h-row { margin-top: 20px; } .h-row h1 { font-size: 23px; } .parts { padding: 0 16px 16px; } .row { min-height: 76px; padding: 10px 0; } .form > .side { padding: 20px 16px 32px; }
   .home-foot { display: block; text-align: center; background: var(--band); padding: 0 16px 16px; } .home-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-underline-offset: 4px; }
   .info-t { padding: 20px 16px 24px; } .info-t h2 { font-size: 36px; } .info-t .sub { margin: 8px 0 16px; font-size: 20px; } .info .side { padding: 20px 16px 32px; }

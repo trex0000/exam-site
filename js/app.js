@@ -198,24 +198,28 @@
       }).catch(function (e) { if (mine === turn) fail(e); });
     }
     getJSON('exams/index.json').then(function (idx) {
-      var banks = idx.banks || [], saved = null, fields = {};
+      var banks = idx.banks || [], saved = null, groups = {};
       who = setupWho(idx);
       try { saved = localStorage.getItem(LEVEL_KEY); } catch (e) { /* ignore */ }
       var start = banks.filter(function (b) { return b.level === saved; })[0] || banks[0];
-      // ชุดที่มี "group" แยกเป็นหัวข้อของตัวเอง ชุดที่ไม่มีอยู่ในดัชนีชั้นเรียนตามเดิม
-      function fieldOf(name) {
-        if (fields[name]) return fields[name];
-        var f = el('fieldset', 'field'), row = fields[name] = el('div', 'fds');
-        f.style.flexGrow = banks.filter(function (b) { return b.group === name; }).length + .4;
-        f.appendChild(el('legend', null, name)); f.appendChild(row);
-        $('field-tabs').appendChild(f);
+      // ดัชนีขอบซ้ายแบ่งกลุ่มตาม "group" ชุดที่ไม่มีอยู่ในกลุ่มฝึกตามชั้น
+      function groupOf(name) {
+        if (groups[name]) return groups[name];
+        var mine = banks.filter(function (b) { return (b.group || '') === name; });
+        var g = el('div', 'lg'), row = groups[name] = el('div', 'lg-tabs'), title = name || 'ฝึกตามชั้น';
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', title);
+        // กลุ่มที่มีชุดเดียวและชื่อชุดบอกหัวข้ออยู่แล้ว ไม่ต้องเขียนชื่อซ้ำ
+        if (mine.length === 1 && title.indexOf(mine[0].label) >= 0) g.classList.add('solo');
+        else g.appendChild(el('p', 'lg-t', title.replace(/^ข้อสอบเข้า/, 'สอบเข้า\u200b'))).setAttribute('aria-hidden', 'true');
+        g.appendChild(row);
+        tabs.appendChild(g);
         return row;
       }
       banks.forEach(function (b) {
-        var l = el('label', b.group ? 'fd' : 'lv');
+        var l = el('label', 'lv');
         l.appendChild(radio('level', b.level, b === start, function () { pick(b); }));
-        l.appendChild(el('span', null, b.label));
-        if (b.group) fieldOf(b.group).appendChild(l); else tabs.appendChild(l);
+        l.appendChild(el('span', null, b.label.replace(' ', '\n')));
+        groupOf(b.group || '').appendChild(l);
       });
       if (start) pick(start); else list.textContent = 'ยังไม่มีชุดข้อสอบ';
     }).catch(fail);

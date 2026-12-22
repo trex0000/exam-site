@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/teacher.css?v=4">
+  <link rel="stylesheet" href="css/teacher.css?v=5">
 </head>
 <body class="office">
   <header class="site">
@@ -135,8 +135,9 @@
           <div><h2>รายชื่อและพัฒนาการ</h2></div>
           <div class="head-btns"><button class="btn ghost" type="button" id="import-roster" title="สร้างรายชื่อจากชื่อที่เคยส่งคะแนนมา">ดึงชื่อจากคะแนน</button><button class="btn" type="button" id="add-student">+ เพิ่มนักเรียน</button></div>
         </div>
+        <p class="roster-tip" id="roster-tip" role="status" hidden></p>
         <div class="students-grid">
-          <div class="card panel"><div class="roster" id="roster"></div></div>
+          <div class="card panel"><input id="roster-q" type="search" aria-label="ค้นชื่อนักเรียน" placeholder="ค้นชื่อหรือชั้น" autocomplete="off"><div class="roster" id="roster"></div></div>
           <div class="card panel" id="student-detail"></div>
         </div>
       </section>
@@ -194,7 +195,7 @@
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="js/ui.js?v=3"></script>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/teacher.js?v=6"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/teacher.js?v=7"></script>
 </body>
 </html>

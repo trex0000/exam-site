@@ -131,40 +131,162 @@
 
   /* ---------------- ฟอร์มชื่อและชั้น (ใช้ทั้งหน้าแรกและหน้าข้อสอบ) ---------------- */
   function setupWho(idx) {
-    var grade = $('grade'), nick = $('nick'), err = $('info-error'), picked = false, roster = [];
+    var grade = $('grade'), nick = $('nick'), err = $('info-error'), picked = false, roster = [], mode = 'free', savedNick = '', told = '';
     grade.appendChild(new Option('เลือกระดับชั้น', ''));
     (idx.grades || []).forEach(function (g) { grade.appendChild(new Option(g, g)); });
     try {
       var saved = JSON.parse(localStorage.getItem(STUDENT_KEY) || 'null');
       if (saved) {
-        if (!nick.value) nick.value = saved.nick || '';
+        savedNick = String(saved.nick || '');
         grade.value = saved.grade || '';
         picked = !!grade.value;
       }
     } catch (e) { /* ignore */ }
 
-    // รายชื่อนักเรียนจากห้องพักครู: แนะนำชื่อตามระดับชั้นที่เลือก (ยังพิมพ์เองได้)
-    var list = document.createElement('datalist');
-    list.id = 'nick-list'; nick.parentNode.appendChild(list); nick.setAttribute('list', 'nick-list');
-    function fillRoster() {
-      list.textContent = '';
-      roster.filter(function (r) { return !grade.value || r.grade === grade.value; })
-        .forEach(function (r) { list.appendChild(new Option(r.nick)); });
+    /* ช่องชื่อมี 4 แบบ (mode)
+       pick  = ครูใส่รายชื่อแล้ว ต้องเลือกจากรายการ (พิมพ์เพื่อค้นหาได้ทั้งไทยและอังกฤษ)
+       free  = ยังไม่มีรายชื่อในแท็บ "รายชื่อ" หรือเป็นโหมดทดลอง พิมพ์เองได้
+       wait  = เปิดเว็บครั้งแรกในเครื่องนี้ กำลังโหลดรายชื่อ
+       fail  = โหลดรายชื่อไม่ได้ ต้องกดลองใหม่ */
+    var box = nick.parentNode, list = el('ul', 'nick-list'), help = el('p', 'nick-help'), again = button('btn ghost nick-again', 'โหลดรายชื่ออีกครั้ง', retry);
+    var open = false, at = -1, shown = [];
+    list.id = 'nick-list'; list.hidden = true; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'รายชื่อนักเรียน');
+    help.id = 'nick-help'; help.setAttribute('role', 'status'); help.hidden = again.hidden = true;
+    box.classList.add('nick-box'); box.appendChild(list); box.appendChild(help); box.appendChild(again);
+    nick.setAttribute('aria-describedby', 'nick-help');
+
+    function low(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+    function label(r) { return [r.nick, r.en, r.emoji].filter(Boolean).join(' '); }
+    function mine() { return roster.filter(function (r) { return r.grade === grade.value; }); }
+    // ข้อความในช่องตรงกับนักเรียนคนไหน (ชื่อเต็มที่เลือก ชื่อไทย หรือชื่ออังกฤษที่ไม่ซ้ำใครในชั้น)
+    function match() {
+      var t = low(nick.value), all = mine(), en;
+      if (!t) return null;
+      en = all.filter(function (r) { return low(r.en) === t; });
+      return all.filter(function (r) { return low(label(r)) === t || low(r.nick) === t; })[0] || (en.length === 1 ? en[0] : null);
     }
+    function close() { open = false; at = -1; list.hidden = true; nick.setAttribute('aria-expanded', 'false'); nick.removeAttribute('aria-activedescendant'); }
+    function focusItem(i) {
+      at = i;
+      each(list.querySelectorAll('[role=option]'), function (o, k) {
+        o.classList.toggle('on', k === i);
+        if (k === i) { nick.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); }
+      });
+      if (i < 0) nick.removeAttribute('aria-activedescendant');
+    }
+    function choose(r) {
+      nick.value = label(r); err.textContent = '';
+      nick.dispatchEvent(new Event('input', { bubbles: true })); // ให้ป้ายทำแล้ว/ทำค้างที่หน้าแรกเปลี่ยนตาม
+      close();
+    }
+    // all = แสดงทั้งชั้น (ตอนเปิดรายการโดยที่เลือกชื่อไว้แล้ว)
+    function show(all) {
+      if (mode !== 'pick') return;
+      var t = all ? '' : low(nick.value), now = match(), was = open;
+      shown = mine().filter(function (r) { return !t || low(label(r)).indexOf(t) >= 0; });
+      list.textContent = '';
+      shown.forEach(function (r, i) {
+        var o = el('li', now === r ? 'now' : '');
+        o.id = 'nick-o' + i; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', String(now === r));
+        o.appendChild(el('b', null, r.nick));
+        if (r.en) o.appendChild(el('span', 'en', r.en)).lang = 'en';
+        if (r.emoji) o.appendChild(el('span', 'emo', r.emoji)).setAttribute('aria-hidden', 'true');
+        o.addEventListener('click', function () { choose(r); });
+        list.appendChild(o);
+      });
+      if (!shown.length) {
+        var none = el('li', 'none-found', !grade.value ? 'เลือกระดับชั้นก่อน แล้วรายชื่อจะขึ้นตรงนี้' : mine().length ? 'ไม่พบชื่อนี้ในชั้น ' + grade.value + ' ถ้าไม่มีชื่อตัวเอง ให้บอกครู' : 'ชั้น ' + grade.value + ' ยังไม่มีรายชื่อ ให้บอกครูเพิ่มชื่อก่อน');
+        none.setAttribute('role', 'presentation'); list.appendChild(none);
+      }
+      open = true; list.hidden = false; nick.setAttribute('aria-expanded', 'true');
+      focusItem(shown.length && t && !now ? 0 : shown.indexOf(now));
+      if (!was) reveal();
+    }
+    // ช่องชื่ออยู่ล่างจอหรือแป้นพิมพ์บังอยู่: ย่อรายการให้พอดีแล้วเลื่อนหน้าขึ้นให้เห็นรายชื่อ
+    function reveal() {
+      if (!open) return;
+      var vv = window.visualViewport, top = vv ? vv.offsetTop : 0, high = vv ? vv.height : window.innerHeight, head = nick.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
+      list.style.maxHeight = Math.max(150, Math.min(316, high - head - 24)) + 'px';
+      var over = list.getBoundingClientRect().bottom + 8 - top - high, room = box.getBoundingClientRect().top - 8 - top;
+      if (over > 0 && room > 0) window.scrollBy({ top: Math.min(over, room), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', reveal);
+    function setMode(m) {
+      mode = m;
+      var pick = m === 'pick';
+      box.classList.toggle('picking', pick);
+      nick.disabled = m === 'wait' || m === 'fail';
+      nick.placeholder = pick ? 'พิมพ์ค้นหาหรือเลือกชื่อ' : m === 'free' ? 'เช่น ต้นข้าว' : '';
+      if (pick) { nick.setAttribute('role', 'combobox'); nick.setAttribute('aria-autocomplete', 'list'); nick.setAttribute('aria-controls', 'nick-list'); nick.setAttribute('aria-expanded', String(open)); }
+      else { ['role', 'aria-autocomplete', 'aria-controls', 'aria-expanded'].forEach(function (a) { nick.removeAttribute(a); }); close(); }
+      help.textContent = m === 'wait' ? 'กำลังโหลดรายชื่อ' : m === 'fail' ? 'โหลดรายชื่อไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่' : '';
+      help.hidden = !help.textContent; again.hidden = m !== 'fail';
+    }
+    // ใช้ข้อมูลล่าสุดกับช่องชื่อ ชื่อที่เลือกหรือจำไว้ยังอยู่ถ้ายังมีในรายการ
+    function use(pub) {
+      var before = mode === 'pick' ? match() : null, typed = mode === 'pick' || mode === 'free' ? nick.value : '', was = open;
+      if (!pub || pub.failed) { setMode(pub ? 'fail' : 'wait'); return; }
+      if (mode === 'wait' || mode === 'fail') calm();
+      roster = (pub.roster || []).filter(function (r) { return r && r.nick && r.grade; });
+      setMode(pub.strict ? 'pick' : 'free');
+      nick.value = before ? before.nick : typed || savedNick;
+      if (mode === 'pick') {
+        var r = match();
+        if (r) nick.value = label(r); else if (!was) nick.value = '';
+        if (was) show(!!r);
+      }
+      nick.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function load() {
+      if (!(window.examApi && window.examApi.hasBackend)) { use({ roster: [] }); return; }
+      use(window.examApi.peekPublic());
+      return window.examApi.getPublic().then(use);
+    }
+    // ปุ่มลองใหม่หายไประหว่างโหลด: พาโฟกัสกลับมาที่ช่องชื่อ หรือที่ปุ่มถ้ายังโหลดไม่ได้
+    function retry() {
+      calm();
+      load().then(function () { if (document.activeElement === document.body) (mode === 'fail' ? again : nick).focus(); });
+    }
+    nick.addEventListener('click', function () { if (open) return; show(!!match()); });
+    nick.addEventListener('focus', function () { if (mode === 'pick' && match()) nick.select(); });
+    nick.addEventListener('input', function () { mark(nick, false); calm(); show(); });
+    nick.addEventListener('keydown', function (e) {
+      if (mode !== 'pick' || e.isComposing) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!open) { show(!!match()); if (at < 0 && shown.length) focusItem(0); return; }
+        if (shown.length) focusItem((at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1) + shown.length) % shown.length);
+      } else if (e.key === 'Enter' && open) {
+        e.preventDefault(); if (shown[at] || shown.length === 1) choose(shown[at] || shown[0]);
+      } else if (e.key === 'Escape' && open) { e.preventDefault(); close(); }
+    });
+    // กันช่องเสียโฟกัสก่อนที่การกดชื่อในรายการจะทำงาน
+    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    nick.addEventListener('blur', function () { close(); if (mode === 'pick') { var r = match(); if (r) nick.value = label(r); } });
+    // ลบข้อความเตือนของฟอร์มนี้เมื่อเริ่มแก้ (ไม่ลบข้อความเตือนเรื่องพาร์ต)
+    function calm() { if (told && err.textContent === told) err.textContent = ''; told = ''; }
     function mark(node, bad) { if (bad) node.setAttribute('aria-invalid', 'true'); else node.removeAttribute('aria-invalid'); }
-    grade.addEventListener('change', function () { picked = !!grade.value; mark(grade, false); fillRoster(); });
-    nick.addEventListener('input', function () { mark(nick, false); });
-    if (window.examApi && window.examApi.hasBackend) window.examApi.getPublic().then(function (pub) { roster = (pub && pub.roster) || []; fillRoster(); });
+    grade.addEventListener('change', function () { picked = !!grade.value; mark(grade, false); calm(); regrade(); });
+    // เปลี่ยนชั้นแล้วชื่อเดิมไม่อยู่ในชั้นใหม่: ล้างช่องให้เลือกใหม่
+    function regrade() {
+      if (mode !== 'pick') return;
+      var r = match();
+      nick.value = r ? label(r) : '';
+    }
+    function nickNow() { var r; return mode === 'free' ? nick.value.trim() : mode === 'pick' && (r = match()) ? r.nick : ''; }
+    load();
 
     return {
-      peek: function () { return { grade: grade.value, nick: nick.value.trim() }; },
+      peek: function () { return { grade: grade.value, nick: nickNow() }; },
       // เดาชั้นจากชุดข้อสอบ แต่ไม่ทับค่าที่นักเรียนเลือกเองหรือที่จำไว้
-      follow: function (label) { if (!picked) { grade.value = label || ''; if (grade.selectedIndex < 0) grade.value = ''; fillRoster(); } },
+      follow: function (label) { if (!picked) { grade.value = label || ''; if (grade.selectedIndex < 0) grade.value = ''; regrade(); } },
       read: function () {
-        var s = { grade: grade.value, nick: nick.value.trim() };
+        var s = { grade: grade.value, nick: nickNow() };
         mark(nick, !s.nick); mark(grade, !s.grade);
-        err.textContent = !s.nick ? 'กรุณากรอกชื่อเล่น' : !s.grade ? 'กรุณาเลือกระดับชั้น' : '';
-        if (err.textContent) { (s.nick ? grade : nick).focus(); return null; }
+        err.textContent = !s.grade ? 'กรุณาเลือกระดับชั้น' : s.nick ? '' : mode === 'wait' ? 'รอโหลดรายชื่อสักครู่ แล้วกดเริ่มอีกครั้ง' : mode === 'fail' ? 'ยังโหลดรายชื่อไม่ได้ กดปุ่มโหลดรายชื่ออีกครั้ง'
+          : mode === 'free' ? 'กรุณากรอกชื่อเล่น' : nick.value.trim() ? 'ชื่อนี้ไม่อยู่ในรายการ เลือกชื่อจากรายการ ถ้าไม่มีให้บอกครู' : 'กรุณาเลือกชื่อจากรายการ';
+        told = err.textContent;
+        if (told) { (s.grade ? mode === 'fail' ? again : nick : grade).focus(); return null; }
         try { localStorage.setItem(STUDENT_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
         return s;
       }
@@ -215,6 +337,7 @@
       });
     }
     $('nick').addEventListener('input', paintMarks);
+    $('nick').addEventListener('change', paintMarks);
     $('grade').addEventListener('change', paintMarks);
     window.addEventListener('pageshow', function (e) { if (e.persisted) paintMarks(); });
     function fail(e) { list.textContent = ''; list.appendChild(el('p', 'error', e.message)); }

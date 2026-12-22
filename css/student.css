@@ -73,6 +73,13 @@ select option { background: var(--paper); color: var(--ink); } input::placeholde
 .keys { margin-top: auto; padding-top: 32px; } .keys h3 { font: 700 18px/1.5 var(--head); border-top: 3px solid var(--ink); padding-top: 8px; }
 .keys div { display: grid; grid-template-columns: 92px 1fr; padding: 7px 0; font-size: 16px; } .keys div + div { border-top: 1px solid var(--line-2); } .keys dt { font: 700 16px/1.6 var(--en); }
 
+/* ช่องเลือกชื่อ: พิมพ์ค้นหาแล้วเลือกจากรายการ */
+.nick-box { position: relative; } .nick-box.picking input { padding-right: 40px; cursor: pointer; background: linear-gradient(45deg, transparent 50%, var(--ink) 0) right 20px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 0) right 14px center / 7px 7px no-repeat, var(--paper); } .nick-box input:disabled { opacity: .6; }
+.nick-list { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin-top: 4px; max-height: 316px; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: 0 8px 20px rgba(24, 21, 26, .22); }
+.nick-list li { display: flex; align-items: center; gap: 0 10px; min-height: 48px; padding: 6px 12px; } .nick-list li + li { border-top: 1px solid var(--line); } .nick-list [role="option"] { cursor: pointer; } .nick-list b, .nick-list .en { min-width: 0; overflow-wrap: anywhere; } .nick-list .en { color: var(--ink-2); } .nick-list .emo { margin-left: auto; font-size: 22px; line-height: 1; }
+.nick-list .now b { color: var(--key); } .nick-list .on { background: var(--key); color: var(--on-key); } .nick-list .on b, .nick-list .on .en { color: inherit; } .nick-list .none-found { color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+.nick-help { margin-top: 6px; color: var(--ink-2); font-size: 17px; } .side .nick-again { margin-top: 8px; }
+
 /* ---------- หน้าแรก ---------- */
 .home { min-height: calc(100vh - 100px); display: flex; flex-direction: column; }
 .announce { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 12px 40px 12px 136px; background: var(--flag); color: var(--on-flag); } .announce b { white-space: nowrap; } .announce span { min-width: 0; white-space: pre-line; }
@@ -193,6 +200,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 
 @media (hover: hover) {
   .site .tool-btn:hover, .extra:not(:disabled):hover { background: var(--cover-2); } .tb .tool-btn:hover, .tool:not([aria-pressed="true"]):hover, .pick:hover, .btn.ghost:not(:disabled):hover, .quote-next:hover { background: var(--band); }
+  .nick-list [role="option"]:not(.on):hover { background: var(--band); }
   .lv:hover input:not(:checked) + span { background: var(--ink-2); color: var(--paper); } .row:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 /* คอมจอกว้าง: คำถามและปุ่มเปลี่ยนข้ออยู่ในจอเสมอขณะเลื่อนอ่านบทความยาว */

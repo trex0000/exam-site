@@ -72,7 +72,7 @@
 
   // ข้อมูลสาธารณะจากหลังบ้าน: รายชื่อนักเรียน + โจทย์ที่ครูแก้/ซ่อน/เพิ่ม
   // ถ้าโหลดไม่ได้ภายใน 5 วินาที เว็บยังใช้งานได้ด้วยโจทย์จากไฟล์ JSON ตามปกติ
-  var publicCache = null;
+  var publicCache = null, publicNow = null;
   // ข้อมูลสาธารณะจากห้องพักครู (โจทย์ที่ครูแก้/เพิ่ม, รายชื่อ, ประกาศ)
   // Apps Script ตื่นช้าได้ถึง ~10 วินาที จึงรอนานขึ้น และจำชุดล่าสุดไว้ใช้สำรอง
   var PUB_KEY = 'pub.cache';
@@ -87,11 +87,16 @@
       .then(function (d) { return d && d.ok && d.edits ? d : null; })
       .catch(function () { return null; });
     publicCache = Promise.race([req, timeout]).then(function (d) {
-      if (d) { try { localStorage.setItem(PUB_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } return d; }
+      if (d) { try { localStorage.setItem(PUB_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } return (publicNow = d); }
       publicCache = null; // ครั้งหน้าลองใหม่
-      return saved || { roster: [], edits: {} };
+      return saved || { failed: true, roster: [], edits: {} };
     });
     return publicCache;
+  }
+  // ข้อมูลสาธารณะเท่าที่มีตอนนี้ ไม่ต้องรอเน็ต (null = ยังไม่เคยโหลดได้ในเครื่องนี้)
+  function peekPublic() {
+    if (publicNow) return publicNow;
+    try { return JSON.parse(localStorage.getItem(PUB_KEY) || 'null'); } catch (e) { return null; }
   }
 
   // ห้องพักครู: ทุกคำขอต้องแนบรหัสครู
@@ -104,7 +109,7 @@
       .then(function (res) { if (!res || !res.ok) throw new Error((res && res.error) || 'server error'); return res; });
   }
 
-  window.examApi = { hasBackend: !!SCRIPT_URL, getPublic: getPublic, office: officeCall };
+  window.examApi = { hasBackend: !!SCRIPT_URL, getPublic: getPublic, peekPublic: peekPublic, office: officeCall };
   window.saveScore = saveScore;
   window.retryPendingScores = retryPendingScores;
 })();

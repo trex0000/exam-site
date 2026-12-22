@@ -19,6 +19,9 @@
   // ชุดข้อสอบเข้ามีชื่อพาร์ตซ้ำกับชุดฝึกตามชั้น จึงแสดงชื่อสนามกำกับ
   function setName(s) { return fieldBank(s) ? s.exam : s.part; }
 
+  // ชั้นที่เลือกได้ในรายชื่อ (ต้องตรงกับ grades ใน exams/index.json และ ROSTER_GRADES ใน Code.gs)
+  var GRADES = ['ป.6', 'ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
+
   var db, page = 'desk';
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -40,7 +43,7 @@
   function seed() {
     var r = 7; function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
     var students = [['ต้นข้าว', 'ม.2'], ['ใบเตย', 'ม.2'], ['ภูมิ', 'ม.2'], ['มิว', 'ป.6'], ['ข้าวหอม', 'ป.6'], ['ปลื้ม', 'ป.6'], ['ฟ้า', 'ม.6'], ['ไอซ์', 'ม.6'], ['บีม', 'ม.4'], ['น้ำหวาน', 'ม.5']]
-      .map(function (s) { return { id: uid(), nick: s[0], grade: s[1] }; });
+      .map(function (s, i) { return { id: uid(), nick: s[0], grade: s[1], en: ['Tonkhao', 'Baitoey', 'Phum', 'Mew', 'Khaohom', 'Pluem', 'Fah', 'Ice', 'Beam', 'Namwan'][i], emoji: ['🌾', '🍃', '⛰️', '🐱', '🍚', '😄', '☁️', '🧊', '💡', '🍯'][i] }; });
     var sets = { 'ป.6': ['vocabulary', 'grammar', 'cloze', 'error'], 'ม.2': ['vocabulary', 'reading', 'grammar'], 'ม.4': ['grammar', 'reading'], 'ม.5': ['reading', 'error'], 'ม.6': ['reading', 'text-completion', 'paragraph-organization'] };
     var scores = [], now = Date.now();
     students.forEach(function (s, si) {
@@ -88,6 +91,8 @@
   var api = window.examApi;
   var LIVE = !!(api && api.hasBackend) && !window.__officeDemo && !/[?&]demo=1/.test(location.search);
   var pin = '', sent = {}, saveTimer = null;
+  // แท็บ "รายชื่อ" ในชีต: tab = หลังบ้านรุ่นใหม่แล้ว, on = มีชื่อในแท็บ (เด็กต้องเลือกจากรายการ), skipped = แถวที่ใช้ไม่ได้
+  var rosterTab = { tab: false, on: false, skipped: 0 };
   var SAVE_KEYS = ['students', 'classes', 'todos', 'notes', 'topics', 'attendance', 'lessonNotes', 'settings', 'edits', 'wb'];
   function blank() {
     return { students: [], scores: [], classes: [], attendance: {}, todos: [], notes: [], topics: {}, lessonNotes: {},
@@ -119,7 +124,10 @@
   function status(text, cls) { var b = $('demo-banner'); b.textContent = text; b.className = 'demo-banner live ' + (cls || ''); }
   window.addEventListener('beforeunload', function (e) { if (LIVE && saveTimer && $('demo-banner').classList.contains('busy')) { flush(); e.preventDefault(); e.returnValue = ''; } });
   function loginError(msg) { var er = $('login-error'); er.textContent = msg; er.hidden = false; }
-  var ERR = { 'bad-pin': 'รหัสไม่ถูกต้อง', 'no-pin': 'ยังไม่ได้ตั้งรหัสครู: เปิด Google Sheet > เมนู "ห้องพักครู" > "ตั้งรหัสครู"', 'locked': 'ใส่รหัสผิดหลายครั้ง ระบบล็อกไว้ 15 นาที' };
+  var ERR = { 'bad-pin': 'รหัสไม่ถูกต้อง', 'no-pin': 'ยังไม่ได้ตั้งรหัสครู: เปิด Google Sheet > เมนู "ห้องพักครู" > "ตั้งรหัสครู"', 'locked': 'ใส่รหัสผิดหลายครั้ง ระบบล็อกไว้ 15 นาที',
+    'dup-student': 'มีชื่อนี้ในชั้นนี้แล้ว เติมอักษรย่อต่อท้ายให้ต่างกัน เช่น มิว บ.', 'student-gone': 'ไม่พบชื่อนี้ในแท็บรายชื่อแล้ว รีเฟรชหน้านี้เพื่อดูรายชื่อล่าสุด',
+    'roster-empty': 'แท็บ "รายชื่อ" ใน Google Sheet ยังว่าง วางรายชื่อทั้งหมดในชีตก่อน แล้วรีเฟรชหน้านี้ จึงเพิ่มหรือแก้จากที่นี่ได้',
+    'last-student': 'ลบชื่อสุดท้ายไม่ได้ ถ้ารายชื่อว่าง นักเรียนจะพิมพ์ชื่อเองได้อีก' };
   function liveLogin(p) {
     var btn = $('login-form').querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'กำลังเปิดห้อง…';
@@ -130,6 +138,7 @@
       SAVE_KEYS.forEach(function (k) { if (res[k] != null && k !== 'settings') db[k] = res[k]; });
       var st = res.settings || {}; db.gcal = !!st.gcal; db.announce = st.announce || ''; db.extraLimit = st.extraLimit || 'ไม่จำกัด';
       if (!db.wb || !Array.isArray(db.wb.pages) || !db.wb.pages.length) db.wb = { pages: [''], cur: 0 };
+      rosterTab = { tab: !!res.rosterTab, on: !!res.rosterOn, skipped: res.rosterSkipped || 0 };
       db.scores = (res.scores || []).sort(function (a, b) { return b.sentAt < a.sentAt ? -1 : 1; });
       SAVE_KEYS.forEach(function (k) { sent[k] = snapshot(k); });
       status('เชื่อมกับ Google Sheet แล้ว · บันทึกอัตโนมัติ', 'ok');
@@ -141,11 +150,12 @@
     }).then(function () { btn.disabled = false; btn.textContent = 'เข้าห้อง'; });
   }
   // ซ่อนแถว / แก้ชื่อในชีตคะแนน
+  // คืนค่า true เมื่อบันทึกสำเร็จ
   function scoreCall(extra) {
-    if (!LIVE) return Promise.resolve();
+    if (!LIVE) return Promise.resolve(true);
     status('กำลังบันทึก…', 'busy');
-    return api.office(pin, 'score', extra).then(function () { status('บันทึกลง Google Sheet แล้ว ✓', 'ok'); })
-      .catch(function () { status('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', 'bad'); toast('บันทึกไม่สำเร็จ'); });
+    return api.office(pin, 'score', extra).then(function () { status('บันทึกลง Google Sheet แล้ว ✓', 'ok'); return true; })
+      .catch(function () { status('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', 'bad'); toast('บันทึกไม่สำเร็จ'); return false; });
   }
 
   /* ---------- เข้าสู่ระบบ / สลับหน้า ---------- */
@@ -545,6 +555,8 @@
   }
   var sortKey = 'sentAt', sortDir = -1;
   function renderScores() {
+    // ย้ายคะแนนหรือแก้ชั้นนักเรียนแล้ว ชั้นใหม่ต้องมีให้กรองด้วย
+    uniq(db.scores.map(function (x) { return x.grade; })).sort().forEach(function (v) { var fg = $('f-grade'); if (![].some.call(fg.options, function (o) { return o.value === v; })) fg.appendChild(new Option(v, v)); });
     var t = $('score-table'); t.textContent = '';
     var cols = [['sentAt', 'เวลาส่ง'], ['nick', 'ชื่อเล่น'], ['grade', 'ชั้น'], ['part', 'ชุดข้อสอบ'], ['score', 'คะแนน'], ['timeUsed', 'เวลาที่ใช้'], ['', '']];
     var thead = el('thead'), tr = el('tr'), thAll = el('th', 'pick-col');
@@ -578,14 +590,14 @@
       }));
       r.appendChild(pc);
       r.appendChild(el('td', 'meta', shortDate(s.sentAt)));
-      r.appendChild(el('td', null, s.nick));
+      var who = el('td', null, s.nick); if (s.unlisted) who.appendChild(el('span', 'unlisted', 'ชื่อนอกรายการ')); r.appendChild(who);
       r.appendChild(el('td', null, s.grade));
       r.appendChild(el('td', null, setName(s)));
       var sc = el('td', 'num'); var pill = el('span', 'pill' + (pct >= .8 ? ' hi' : pct < .5 ? ' low' : ''), s.score + '/' + s.total); sc.appendChild(pill); r.appendChild(sc);
       r.appendChild(el('td', 'meta', s.timeUsed));
       var act = el('td', 'acts');
       act.appendChild(actBtn('eye', 'ดูคำตอบรายข้อ', function () { showAnswers(s); }));
-      act.appendChild(actBtn('pen', 'แก้ชื่อเล่น', function () { renameScore(s); }));
+      act.appendChild(actBtn('pen', canMove() ? 'ย้ายคะแนนให้นักเรียนในรายชื่อ' : 'แก้ชื่อเล่น', function () { renameScore(s); }));
       act.appendChild(actBtn(s.hidden ? 'undo' : 'eyeoff', s.hidden ? 'เลิกซ่อน' : 'ซ่อนแถวนี้ (เช่น แถวทดสอบ)', function () { s.hidden = !s.hidden; save(); scoreCall({ id: s.id, hidden: s.hidden }); renderScores(); renderDesk(); toast(s.hidden ? 'ซ่อนแถวแล้ว' : 'แสดงแถวแล้ว'); }));
       act.appendChild(actBtn('trash', 'ลบคะแนนถาวร', function () { deleteScores([s]); }));
       r.appendChild(act); tb.appendChild(r);
@@ -669,7 +681,40 @@
     i.type = 'checkbox'; i.checked = on; i.setAttribute('aria-label', label); i.addEventListener('change', function () { fn(i.checked); });
     l.appendChild(i); return l;
   }
+  function canMove() { return db.students.length > 0 && (!LIVE || rosterTab.on); }
+  // มีรายชื่อแล้ว: เลือกว่าคะแนนนี้เป็นของนักเรียนคนไหน (เปลี่ยนทั้งชื่อและชั้น) แทนการพิมพ์ชื่อใหม่
+  function moveScore(s) {
+    var f = el('form', 'mform'), n = db.scores.filter(function (x) { return x.nick === s.nick && x.grade === s.grade; }).length;
+    f.appendChild(el('p', null, 'คะแนนชื่อ "' + s.nick + '" ชั้น ' + s.grade + ' เป็นของนักเรียนคนไหน'));
+    f.appendChild(el('label', null, 'นักเรียนในรายชื่อ')).htmlFor = 'mv-to';
+    var sel = el('select'); sel.id = 'mv-to'; sel.required = true; sel.appendChild(new Option('เลือกชื่อ', ''));
+    GRADES.forEach(function (g) {
+      var in_ = db.students.filter(function (x) { return x.grade === g; }); if (!in_.length) return;
+      var og = el('optgroup'); og.label = g; in_.forEach(function (x) { og.appendChild(new Option(fullName(x), x.id)); }); sel.appendChild(og);
+    });
+    var now = db.students.filter(function (x) { return x.nick === s.nick && x.grade === s.grade; })[0]; if (now) sel.value = now.id;
+    f.appendChild(sel);
+    var all = el('label', 'check-inline'), box = el('input'); box.type = 'checkbox'; box.checked = true;
+    all.appendChild(box); all.appendChild(document.createTextNode(' ย้ายทุกแถวที่ใช้ชื่อนี้ (' + n + ' แถว)')); f.appendChild(all);
+    var err = el('p', 'error'); err.setAttribute('role', 'alert'); f.appendChild(err);
+    var act = el('div', 'mactions'), ok = el('button', 'btn', 'ย้ายคะแนน'); ok.type = 'submit'; act.appendChild(ok); f.appendChild(act);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var to = db.students.filter(function (x) { return x.id === sel.value; })[0], old = s.nick, g = s.grade, every = box.checked; if (!to || ok.disabled) return;
+      ok.disabled = true; ok.textContent = 'กำลังย้าย…'; err.textContent = '';
+      // รอชีตตอบก่อน ถ้าบันทึกไม่สำเร็จ หน้าจอต้องไม่แสดงว่าย้ายแล้ว
+      scoreCall({ id: s.id, nick: to.nick, grade: to.grade, all: every }).then(function (saved) {
+        if (!saved) { err.textContent = 'ย้ายไม่สำเร็จ ลองใหม่อีกครั้ง'; ok.disabled = false; ok.textContent = 'ย้ายคะแนน'; return; }
+        db.scores.forEach(function (x) {
+          if (x !== s && !(every && x.nick === old && x.grade === g)) return;
+          x.nick = to.nick; x.grade = to.grade; if (x.unlisted) { x.unlisted = false; x.hidden = false; }
+        });
+        save(); if (f.isConnected) closeModal(); renderScores(); renderDesk(); renderRoster(); toast('ย้ายคะแนนให้ ' + to.nick + ' แล้ว');
+      });
+    });
+    openModal('ย้ายคะแนน', f); setTimeout(function () { sel.focus(); }, 0);
+  }
   function renameScore(s) {
+    if (canMove()) { moveScore(s); return; }
     var f = el('form', 'mform');
     f.innerHTML = '<label>ชื่อเล่นที่ถูกต้อง</label><input name="nick" aria-label="ชื่อเล่น" required maxlength="40"><label class="check-inline"><input type="checkbox" name="all" checked> แก้ทุกแถวที่ใช้ชื่อนี้</label><div class="mactions"><button class="btn" type="submit">บันทึก</button></div>';
     f.nick.value = s.nick;
@@ -701,8 +746,15 @@
     });
     save(); renderRoster(); toast(added ? 'เพิ่ม ' + added + ' คนจากประวัติการส่งคะแนน' : 'ไม่มีชื่อใหม่ให้เพิ่ม');
   }
+  function fullName(s) { return [s.nick, s.en, s.emoji].filter(Boolean).join(' '); }
   function renderRoster() {
-    var box = $('roster'); box.textContent = '';
+    var box = $('roster'), q = $('roster-q').value.trim().toLowerCase(); box.textContent = '';
+    $('import-roster').hidden = LIVE && rosterTab.on; // มีรายชื่อจริงแล้ว ไม่ดึงชื่อกวนจากคะแนนกลับเข้ามา
+    var tip = $('roster-tip');
+    tip.textContent = rosterTab.skipped ? 'แท็บ "รายชื่อ" ใน Google Sheet มี ' + rosterTab.skipped + ' แถวที่ใช้ไม่ได้ ตรวจว่าชั้นเป็น ป.6 ถึง ม.6 มีชื่อเล่น และชื่อไม่ซ้ำในชั้นเดียวกัน'
+      : LIVE && !rosterTab.tab ? 'ตอนนี้นักเรียนยังพิมพ์ชื่อเองได้ จนกว่าจะ Deploy โค้ด Code.gs รุ่นใหม่ใน Apps Script'
+      : LIVE && !rosterTab.on ? 'แท็บ "รายชื่อ" ใน Google Sheet ยังว่าง นักเรียนจึงยังพิมพ์ชื่อเองได้ เปิดแท็บได้จากเมนู "ห้องพักครู" ในชีต' : '';
+    tip.hidden = !tip.textContent;
     if (!db.students.length) {
       box.appendChild(el('p', 'meta', 'ยังไม่มีรายชื่อนักเรียน กด "+ เพิ่มนักเรียน" หรือ "ดึงชื่อจากคะแนน" ด้านบน'));
       $('student-detail').textContent = '';
@@ -711,27 +763,40 @@
     }
     var grades = uniq(db.students.map(function (s) { return s.grade; })).sort();
     grades.forEach(function (g) {
-      box.appendChild(el('div', 'roster-g', g));
-      db.students.filter(function (s) { return s.grade === g; }).forEach(function (s) {
+      var found = db.students.filter(function (s) { return s.grade === g && (!q || (fullName(s) + ' ' + g).toLowerCase().indexOf(q) >= 0); });
+      if (!found.length) return;
+      box.appendChild(el('div', 'roster-g', g + ' (' + found.length + ')'));
+      found.forEach(function (s) {
         var mine = db.scores.filter(function (x) { return !x.hidden && x.nick === s.nick && x.grade === s.grade; });
         var b = el('button', 'roster-item' + (selStudent === s.id ? ' on' : '')); b.type = 'button';
-        b.appendChild(el('span', null, s.nick));
+        b.appendChild(el('span', null, fullName(s)));
         b.appendChild(el('span', 'meta', mine.length + ' ครั้ง'));
-        b.addEventListener('click', function () { selStudent = s.id; renderRoster(); });
+        b.addEventListener('click', function () {
+          selStudent = s.id; renderRoster();
+          var on = box.querySelector('.roster-item.on'), det = $('student-detail');
+          if (on) on.focus({ preventScroll: true });
+          // จอแคบ: รายละเอียดอยู่ใต้รายชื่อทั้งหมด เลื่อนลงไปให้เห็นคนที่เพิ่งเลือก
+          if (det.getBoundingClientRect().top >= box.getBoundingClientRect().bottom) det.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
         box.appendChild(b);
       });
     });
-    if (!selStudent && db.students[0]) { selStudent = db.students[0].id; return renderRoster(); }
+    if (!box.children.length) box.appendChild(el('p', 'meta', 'ไม่พบชื่อที่ค้นหา'));
+    if (!db.students.some(function (s) { return s.id === selStudent; })) { selStudent = db.students[0].id; return renderRoster(); }
     renderStudent();
   }
   function renderStudent() {
     var box = $('student-detail'); box.textContent = '';
     var s = db.students.filter(function (x) { return x.id === selStudent; })[0]; if (!s) return;
     var mine = db.scores.filter(function (x) { return !x.hidden && x.nick === s.nick && x.grade === s.grade; }).sort(function (a, b) { return a.sentAt < b.sentAt ? -1 : 1; });
-    var head = el('div', 'panel-head'); head.appendChild(el('h3', null, s.nick + ' · ' + s.grade));
+    var head = el('div', 'panel-head'); head.appendChild(el('h3', null, fullName(s) + ' · ' + s.grade));
     var avg = mine.length ? Math.round(100 * mine.reduce(function (a, x) { return a + x.score / x.total; }, 0) / mine.length) : 0;
     head.appendChild(el('span', 'meta', 'ทำ ' + mine.length + ' ครั้ง · เฉลี่ย ' + avg + '%'));
     box.appendChild(head);
+    var ops = el('div', 'student-ops'), ed = withIcon(el('button', 'btn ghost sm'), 'pen', 'แก้ไข'), rm = withIcon(el('button', 'btn ghost sm'), 'trash', 'ลบชื่อ');
+    ed.type = rm.type = 'button';
+    ed.addEventListener('click', function () { studentForm(s); }); rm.addEventListener('click', function () { removeStudent(s, mine.length); });
+    ops.appendChild(ed); ops.appendChild(rm); box.appendChild(ops);
     if (!mine.length) { box.appendChild(el('p', 'meta', 'ยังไม่เคยส่งข้อสอบ')); return; }
     box.appendChild(el('div', 'chart-title', 'พัฒนาการ (% คะแนนแต่ละครั้ง)'));
     box.appendChild(lineChart(mine));
@@ -785,15 +850,77 @@
     wrap.appendChild(svg); wrap.appendChild(tip);
     return wrap;
   }
-  function studentForm() {
+  // เพิ่ม แก้ ลบ ผ่านแท็บ "รายชื่อ" ในชีต (หลังบ้านรุ่นเก่ายังไม่มีแท็บ จึงบันทึกแบบเดิมไปก่อน)
+  function studentCall(mode, s, was) {
+    if (LIVE && rosterTab.tab) {
+      status('กำลังบันทึก…', 'busy');
+      return api.office(pin, 'student', { mode: mode, student: s, was: was || s }).then(function (res) {
+        db.students = res.students || []; sent.students = snapshot('students');
+        rosterTab.on = db.students.length > 0; rosterTab.skipped = res.skipped || 0;
+        status('บันทึกลง Google Sheet แล้ว ✓', 'ok');
+      }, function (e) { status('บันทึกรายชื่อไม่สำเร็จ', 'bad'); throw e; });
+    }
+    var dup = mode !== 'delete' && db.students.some(function (x) { return x.id !== s.id && x.grade === s.grade && x.nick.toLowerCase() === s.nick.toLowerCase(); });
+    if (dup) return Promise.reject(new Error('dup-student'));
+    if (mode === 'delete') db.students = db.students.filter(function (x) { return x.id !== s.id; });
+    else if (mode === 'add') { s.id = uid(); db.students.push(s); }
+    else db.students = db.students.map(function (x) { return x.id === s.id ? s : x; });
+    save();
+    return Promise.resolve();
+  }
+  function studentForm(old) {
     var f = el('form', 'mform');
-    f.innerHTML = '<div class="row2"><div><label>ชื่อเล่น</label><input name="nick" aria-label="ชื่อเล่น" required maxlength="40"></div><div><label>ระดับชั้น</label><select name="grade" aria-label="ระดับชั้น"></select></div></div><p class="meta">นักเรียนจะเลือกชื่อตัวเองจากรายการตอนเริ่มทำข้อสอบ ไม่ต้องพิมพ์เอง</p><div class="mactions"><button class="btn" type="submit">เพิ่ม</button></div>';
-    ['ป.4', 'ป.5', 'ป.6', 'ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'].forEach(function (g) { f.grade.appendChild(new Option(g, g)); });
+    f.innerHTML = '<div class="row2"><div><label for="st-nick">ชื่อเล่น</label><input id="st-nick" name="nick" required maxlength="30"></div><div><label for="st-grade">ระดับชั้น</label><select id="st-grade" name="grade"></select></div></div>' +
+      '<div class="row2"><div><label for="st-en">ชื่ออังกฤษ</label><input id="st-en" name="en" maxlength="30" autocomplete="off"></div><div><label for="st-emoji">อีโมจิ</label><input id="st-emoji" name="emoji" maxlength="16" autocomplete="off"></div></div>' +
+      '<p class="meta"></p><p class="error" role="alert"></p><div class="mactions"><button class="btn" type="submit"></button></div>';
+    GRADES.forEach(function (g) { f.grade.appendChild(new Option(g, g)); });
+    if (old) {
+      if (GRADES.indexOf(old.grade) < 0) f.grade.appendChild(new Option(old.grade, old.grade));
+      f.nick.value = old.nick; f.grade.value = old.grade; f.en.value = old.en || ''; f.emoji.value = old.emoji || '';
+    }
+    f.querySelector('.meta').textContent = old ? 'ถ้าเปลี่ยนชื่อเล่นหรือชั้น คะแนนเดิมจะย้ายตามไปด้วย' : 'นักเรียนเลือกชื่อนี้จากรายการตอนเริ่มทำข้อสอบ ใช้แค่ชื่อเล่น ไม่ต้องใส่นามสกุล';
+    var ok = f.querySelector('.btn'), err = f.querySelector('.error'), okText = ok.textContent = old ? 'บันทึก' : 'เพิ่ม';
     f.addEventListener('submit', function (e) {
-      e.preventDefault(); var s = { id: uid(), nick: f.nick.value.trim(), grade: f.grade.value }; if (!s.nick) return;
-      db.students.push(s); selStudent = s.id; save(); closeModal(); renderRoster(); toast('เพิ่ม ' + s.nick + ' แล้ว');
+      e.preventDefault();
+      if (ok.disabled) return;
+      var s = { id: old ? old.id : '', nick: f.nick.value.replace(/\s+/g, ' ').trim(), grade: f.grade.value, en: f.en.value.replace(/\s+/g, ' ').trim(), emoji: f.emoji.value.trim() };
+      if (!s.nick) { err.textContent = 'กรุณาใส่ชื่อเล่น'; f.nick.focus(); return; }
+      ok.disabled = true; ok.textContent = 'กำลังบันทึก…'; err.textContent = '';
+      studentCall(old ? 'edit' : 'add', s, old).then(function () {
+        var renamed = old && (old.nick !== s.nick || old.grade !== s.grade), movable = !LIVE || rosterTab.tab;
+        if (renamed) db.scores.forEach(function (x) {
+          if (x.nick !== old.nick || x.grade !== old.grade) return;
+          if (!movable && x.grade !== s.grade) return; // หลังบ้านรุ่นเก่าเปลี่ยนชั้นของคะแนนไม่ได้
+          x.nick = s.nick; x.grade = s.grade; x._moved = true;
+        });
+        // หลังบ้านรุ่นเก่า: แก้ชื่อในคะแนนด้วยคำสั่งเดิม
+        if (renamed && LIVE && !rosterTab.tab) { var one = db.scores.filter(function (x) { return x._moved; })[0]; if (one) scoreCall({ id: one.id, nick: s.nick, all: true }); }
+        db.scores.forEach(function (x) {
+          delete x._moved;
+          if (x.unlisted && x.nick === s.nick && x.grade === s.grade) { x.unlisted = false; x.hidden = false; }
+        });
+        if (!LIVE) save();
+        var me = db.students.filter(function (x) { return x.nick === s.nick && x.grade === s.grade; })[0]; if (me) selStudent = me.id;
+        if (!old) $('roster-q').value = ''; // ชื่อที่เพิ่งเพิ่มต้องเห็นในรายการ แม้ค้นหาค้างไว้
+        closeModal(); renderRoster(); renderScores(); renderDesk(); toast(old ? 'บันทึก ' + s.nick + ' แล้ว' : 'เพิ่ม ' + s.nick + ' แล้ว');
+      }).catch(function (e2) { err.textContent = ERR[e2.message] || 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; ok.disabled = false; ok.textContent = okText; });
     });
-    openModal('เพิ่มนักเรียน', f);
+    openModal(old ? 'แก้ไขนักเรียน' : 'เพิ่มนักเรียน', f);
+  }
+  function removeStudent(s, n) {
+    var box = el('div'), err = el('p', 'error'), act = el('div', 'mactions'), no = el('button', 'btn ghost', 'ยกเลิก'), yes = el('button', 'btn danger', 'ลบชื่อ');
+    box.appendChild(el('p', null, fullName(s) + ' ชั้น ' + s.grade + ' จะเลือกชื่อนี้ทำข้อสอบไม่ได้อีก' + (n ? ' คะแนนเดิม ' + n + ' ครั้งยังอยู่ในหน้าคะแนน' : '')));
+    err.setAttribute('role', 'alert'); box.appendChild(err);
+    no.type = yes.type = 'button'; no.addEventListener('click', closeModal);
+    yes.addEventListener('click', function () {
+      if (yes.disabled) return;
+      yes.disabled = true; yes.textContent = 'กำลังลบ…'; err.textContent = '';
+      studentCall('delete', s).then(function () {
+        selStudent = null; lastFocus = $('add-student'); closeModal(); renderRoster(); renderDesk(); toast('ลบ ' + s.nick + ' ออกจากรายชื่อแล้ว');
+      }).catch(function (e) { err.textContent = ERR[e.message] || 'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'; yes.disabled = false; yes.textContent = 'ลบชื่อ'; });
+    });
+    act.appendChild(no); act.appendChild(yes); box.appendChild(act);
+    openModal('ลบชื่อนี้ออกจากรายชื่อใช่ไหม', box); setTimeout(function () { no.focus(); }, 0);
   }
 
   /* =============== คลังโจทย์ (อ่านคลังจริงจาก data/*.json) =============== */
@@ -995,7 +1122,8 @@
     $('cal-next').addEventListener('click', function () { calMonth.setMonth(calMonth.getMonth() + 1); renderCal(); });
     $('cal-today').addEventListener('click', function () { calMonth = new Date(); calMonth.setDate(1); calSel = ymd(new Date()); renderCal(); });
     $('add-class').addEventListener('click', function () { classForm(null); });
-    $('add-student').addEventListener('click', studentForm);
+    $('add-student').addEventListener('click', function () { studentForm(null); });
+    $('roster-q').addEventListener('input', renderRoster);
     $('add-q').addEventListener('click', function () { questionForm(null); });
     $('csv').addEventListener('click', csv);
     $('pick-del').addEventListener('click', function () { deleteScores(picked.slice()); });

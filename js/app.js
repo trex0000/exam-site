@@ -43,6 +43,7 @@
       var n = $(s); if (n) n.hidden = (s !== id);
     });
     document.body.setAttribute('data-view', id.replace('screen-', ''));
+    if (id !== 'screen-exam') document.body.classList.remove('two'); // หน้าอื่นเลื่อนทั้งหน้าตามปกติ
     window.scrollTo(0, 0);
   }
   // ข้อความแจ้งสั้นๆ ด้านล่างจอ
@@ -771,6 +772,7 @@
   function renderPassage(p, activeBlank) {
     var box = $('passage'), card = $('q-card'), isNew = shownPassage !== (p ? p.id : null);
     card.classList.toggle('has-p', !!p);
+    document.body.classList.toggle('two', !!p); // จอกว้าง: บทอ่านกับคำถามเลื่อนแยกกัน (ดู .two ใน student.css)
     box.hidden = !p;
     shownPassage = p ? p.id : null;
     if (!p) return isNew;
@@ -791,34 +793,91 @@
     return isNew;
   }
 
+  // จอนี้แสดงบทอ่านกับคำถามเป็นสองช่องที่เลื่อนแยกกันอยู่หรือไม่ (ขนาดจอกำหนดใน student.css ที่เดียว)
+  function twoPane() { return document.body.classList.contains('two') && getComputedStyle($('passage')).overflowY === 'auto'; }
+  // บทที่ยาวกว่าช่อง: กด Tab มาที่บทอ่านแล้วเลื่อนด้วยปุ่มขึ้นลงได้
+  function paneFocus() {
+    var box = $('passage');
+    if (twoPane() && box.scrollHeight > box.clientHeight + 1) box.tabIndex = 0; else box.removeAttribute('tabindex');
+  }
+
   /* ---------- ปากกา: canvas ซ้อนบนเนื้อหา เลื่อนไปพร้อมกับข้อความ ---------- */
   function makePen() {
-    var c = el('canvas', 'pen'), drawing = false, lastX = 0, lastY = 0;
+    var c = el('canvas', 'pen');
     c.setAttribute('aria-hidden', 'true');
-    function pos(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
     c.addEventListener('pointerdown', function (e) {
       if (tool !== 'pen') return;
       e.preventDefault();
+      // กำลังเขียนด้วยปากกา แล้วฝ่ามือแตะจอ: ไม่ถือเป็นนิ้วที่สอง
+      if (stroke && stroke.type === 'pen' && e.pointerType === 'touch') return;
+      if (e.isPrimary) fingers = {}; // นิ้วแรกเสมอ ล้างของเก่าเผื่อเครื่องไม่แจ้งตอนยกนิ้ว
+      fingers[e.pointerId] = e.clientY;
+      if (Object.keys(fingers).length > 1) { stroke = null; pan = { y: midY(), on: false }; return; }
+      pan = null;
       fitPen(c);
-      drawing = true; c.setPointerCapture(e.pointerId);
-      var p = pos(e); lastX = p[0]; lastY = p[1];
-      var g = c.getContext('2d'); g.beginPath(); g.arc(lastX, lastY, ink.penW / 2, 0, 7); g.fillStyle = penColor(); g.fill();
+      stroke = { c: c, id: e.pointerId, type: e.pointerType, at: Date.now(), pts: [penPos(c, e)], inked: false };
+      if (e.pointerType !== 'touch') inkStroke();
+      try { c.setPointerCapture(e.pointerId); } catch (err) { /* นิ้วยกไปแล้ว */ }
     });
     c.addEventListener('pointermove', function (e) {
-      if (!drawing) return;
-      var p = pos(e), g = c.getContext('2d');
-      g.strokeStyle = penColor(); g.lineWidth = ink.penW; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(lastX, lastY); g.lineTo(p[0], p[1]); g.stroke();
-      lastX = p[0]; lastY = p[1]; c.dataset.ink = '1';
+      if (pan && e.pointerId in fingers) { fingers[e.pointerId] = e.clientY; panMove(c); return; }
+      if (!stroke || stroke.c !== c || e.pointerId !== stroke.id) return;
+      if (e.pointerType === 'mouse' && !e.buttons) { stroke = null; return; }
+      var p = penPos(c, e), a = stroke.pts[0];
+      stroke.pts.push(p);
+      // นิ้ว: รอครู่เดียวก่อนลงหมึก ถ้ามีนิ้วที่สองตามมาแปลว่าจะเลื่อนหน้า จะได้ไม่มีรอยติด
+      if (stroke.inked || (Date.now() - stroke.at > 60 && Math.abs(p[0] - a[0]) + Math.abs(p[1] - a[1]) > 3)) inkStroke();
     });
-    function end() { drawing = false; }
-    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    c.addEventListener('pointerup', function (e) {
+      if (stroke && stroke.c === c && e.pointerId === stroke.id) { if (!stroke.inked) inkStroke(); stroke = null; }
+      delete fingers[e.pointerId];
+      pan = null; // เหลือนิ้วเดียว: ต้องยกแล้วแตะใหม่จึงจะวาดต่อ
+    });
+    // เบราว์เซอร์รับช่วงไปเลื่อนหรือซูมหน้า
+    c.addEventListener('pointercancel', function (e) {
+      if (stroke && e.pointerId === stroke.id) stroke = null;
+      delete fingers[e.pointerId]; pan = null;
+    });
     return c;
+  }
+  // เส้นที่กำลังเขียน (ทีละเส้น นิ้วเดียว) / นิ้วที่แตะกระดานอยู่ / การเลื่อนด้วยสองนิ้ว
+  var stroke = null, fingers = {}, pan = null;
+  function penPos(c, e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  // ลงหมึกจุดที่ค้างไว้ทั้งหมด แตะเฉยๆ ได้จุดหนึ่งจุด
+  function inkStroke() {
+    var g = stroke.c.getContext('2d'), p = stroke.pts, i;
+    if (!stroke.inked) { g.beginPath(); g.arc(p[0][0], p[0][1], ink.penW / 2, 0, 7); g.fillStyle = penColor(); g.fill(); }
+    if (p.length > 1) {
+      g.strokeStyle = penColor(); g.lineWidth = ink.penW; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]);
+      for (i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]);
+      g.stroke();
+    }
+    stroke.pts = [p[p.length - 1]]; stroke.inked = true; stroke.c.dataset.ink = '1';
+  }
+  function midY() { var k = Object.keys(fingers), s = 0; k.forEach(function (x) { s += fingers[x]; }); return s / k.length; }
+  // ปกติเบราว์เซอร์เลื่อนด้วยสองนิ้วให้เอง (แล้วส่ง pointercancel มา) เครื่องที่ไม่เลื่อนให้ เลื่อนเองตรงนี้
+  function panMove(c) {
+    var y = midY(), d = pan.y - y;
+    if (!pan.on && Math.abs(d) < 24) return;
+    pan.on = true; pan.y = y;
+    if (twoPane()) c.closest('.p-box, .q-box').scrollTop += d; else window.scrollBy(0, d);
   }
   function penColor() {
     return ink.pen === 'ink' ? getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#26303c' : ink.pen;
   }
   function saveInk() { try { localStorage.setItem('ui.ink', JSON.stringify(ink)); } catch (e) { /* ignore */ } }
+
+  // เบราว์เซอร์ไม่ส่ง click บางครั้ง (เพิ่งตวัดเส้นเร็วๆ หรือมีนิ้ว/ฝ่ามือวางค้างบนจอ)
+  // ถ้ายกนิ้วบนปุ่มแล้ว click ไม่มาใน 0.35 วินาที ให้ปุ่มทำงานเอง
+  function sureTap(b, fn) {
+    var wait = null;
+    b.addEventListener('click', function (e) { clearTimeout(wait); fn(e); });
+    b.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'mouse' || !b.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
+      clearTimeout(wait); wait = setTimeout(function () { if (b.isConnected) fn(e); }, 350);
+    });
+  }
 
   // แถบเลือกสี/ขนาด แสดงเมื่อเปิดปากกาหรือไฮไลต์
   function renderOpts() {
@@ -850,6 +909,11 @@
       b.addEventListener('click', function () { ink[sKey] = z[1]; saveInk(); renderOpts(); });
       box.appendChild(b);
     });
+    // ทางออกที่เห็นชัด อยู่บนจอเสมอเพราะแถบเครื่องมือเกาะขอบบน
+    var stop = button('t-stop', null);
+    sureTap(stop, function (e) { setTool(tool); if (e.type === 'click' && !e.detail) $('t-' + (isPen ? 'pen' : 'hl')).focus(); });
+    stop.appendChild(icon('x')); stop.appendChild(el('span', null, isPen ? 'เลิกวาด' : 'เลิกไฮไลต์'));
+    box.appendChild(stop);
   }
   // ปรับขนาด canvas ให้เท่าเนื้อหา โดยไม่ลบลายเส้นเดิม
   function fitPen(c) {
@@ -901,16 +965,20 @@
   }
 
   function setTool(t) {
+    var bar = $('toolbar'), card = $('q-card'), stuck = bar.classList.contains('stick') && window.pageYOffset > 0 && bar.getBoundingClientRect().top <= 0, y = card.getBoundingClientRect().top;
     tool = tool === t ? null : t;
+    stroke = pan = null; fingers = {};
     ['hl', 'pen'].forEach(function (k) {
       var b = $('t-' + k), on = tool === k;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
     $('q-card').setAttribute('data-tool', tool || '');
+    bar.classList.toggle('stick', !!tool); // เปิดเครื่องมืออยู่: แถบเกาะขอบบน เลื่อนไปไหนก็กดเลิกได้
     renderOpts();
+    if (stuck) window.scrollBy(0, card.getBoundingClientRect().top - y); // แถบเตี้ยลง เนื้อหาต้องอยู่ที่เดิม
     if (tool === 'pen') Array.prototype.forEach.call(document.querySelectorAll('#q-card canvas.pen'), fitPen);
     if (tool === 'hl') say('ลากคลุมข้อความเพื่อไฮไลต์ กดที่ไฮไลต์เพื่อลบ');
-    if (tool === 'pen') say('วาดบนบทความหรือโจทย์ได้เลย กดปากกาอีกครั้งเพื่อเลิกวาด');
+    if (tool === 'pen') say((window.matchMedia('(pointer: coarse)').matches ? 'วาดด้วยนิ้วเดียว เลื่อนหน้าด้วยสองนิ้ว ' : 'วาดบนบทความหรือโจทย์ได้เลย ') + 'เสร็จแล้วกด "เลิกวาด"');
   }
 
   function setupTools() {
@@ -922,7 +990,7 @@
       if (highlightSelection()) { if (tool !== 'hl') setTool('hl'); return; }
       setTool('hl');
     });
-    $('t-pen').addEventListener('click', function () { setTool('pen'); });
+    sureTap($('t-pen'), function () { setTool('pen'); });
     $('t-clear').addEventListener('click', function () {
       var card = $('q-card');
       Array.prototype.forEach.call(card.querySelectorAll('mark.hl'), unmark);
@@ -942,6 +1010,7 @@
     docBound = true;
     window.addEventListener('resize', function () {
       Array.prototype.forEach.call(document.querySelectorAll('#q-card canvas.pen'), fitPen);
+      paneFocus();
     });
     document.addEventListener('keydown', onKey);
     var selTimer = null;
@@ -1050,12 +1119,17 @@
     $('ex-end-no').textContent = i + 1;
     refresh(); followSheet();
 
+    // สองช่องเลื่อนแยกกัน: คำถามเริ่มบนสุดทุกข้อ บทเดิมค้างตำแหน่งที่อ่านอยู่
+    var two = twoPane(), box = $('passage');
+    if (two) { document.querySelector('.q-box').scrollTop = 0; if (isNew) box.scrollTop = 0; }
+    paneFocus();
     // จอกว้างบทเดิม: อยู่ตำแหน่งเดิมในบทอ่าน ที่เหลือกลับขึ้นบน
     if (isNew || !q.passage || $('open-sheet').offsetWidth) window.scrollTo(0, 0);
     var on = q.passage && $('passage').querySelector('.blank.on');
     if (on && on.offsetWidth) {
-      var r = on.getBoundingClientRect();
-      if (r.top < 10 || r.bottom > window.innerHeight - 100) on.scrollIntoView({ block: 'center' });
+      var r = on.getBoundingClientRect(), f = box.getBoundingClientRect();
+      if (two) { if (r.top < f.top + 10 || r.bottom > f.bottom - 10) box.scrollTop += (r.top + r.bottom - f.top - f.bottom) / 2; }
+      else if (r.top < 10 || r.bottom > window.innerHeight - 100) on.scrollIntoView({ block: 'center' });
     }
   }
 
@@ -1101,6 +1175,7 @@
   // กระดาษคำตอบชุดยาวเลื่อนในตัวเอง: ให้เห็นแถวของข้อที่ทำอยู่เสมอ
   function followSheet() {
     var nav = $('qnav'), row = nav.children[cur];
+    if (row && nav.scrollHeight <= nav.clientHeight + 1) nav = $('aside'); // จอเตี้ย: ทั้งแถบขวาเลื่อนแทน
     if (!row || nav.scrollHeight <= nav.clientHeight + 1) return;
     var a = nav.getBoundingClientRect(), b = row.getBoundingClientRect();
     if (b.top < a.top) nav.scrollTop -= a.top - b.top + 32; else if (b.bottom > a.bottom) nav.scrollTop += b.bottom - a.bottom + 32;

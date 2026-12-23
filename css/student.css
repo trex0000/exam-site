@@ -209,15 +209,20 @@ dialog { border: 0; padding: 0; margin: auto; width: min(480px, calc(100vw - 32p
 /* ---------- ไฮไลต์และปากกา ---------- */
 mark.hl { color: inherit; background: linear-gradient(to bottom, transparent calc(100% - var(--hh, 100%)), var(--hc) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 [data-tool="hl"] .mark-zone { cursor: text; -webkit-user-select: text; user-select: text; } [data-tool="hl"] mark.hl { cursor: pointer; }
-canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 3; } [data-tool="pen"] canvas.pen { pointer-events: auto; touch-action: none; cursor: crosshair; } [data-tool="pen"] .p-inner, [data-tool="pen"] #q-body { outline: 2px dashed var(--ink-2); outline-offset: 4px; }
+canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 3; } [data-tool="pen"] canvas.pen { pointer-events: auto; touch-action: pinch-zoom; cursor: crosshair; } [data-tool="pen"] .p-inner, [data-tool="pen"] #q-body { outline: 2px dashed var(--ink-2); outline-offset: 4px; }
+/* เปิดปากกา/ไฮไลต์อยู่: แถบเครื่องมือเกาะขอบบนเหนือกระดานวาด ปุ่มเลิกจึงกดได้เสมอ */
+.tb.stick { position: sticky; top: 0; z-index: 6; margin-inline: -8px; padding-inline: 8px; background: var(--paper); box-shadow: 0 1px 0 var(--line-2); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.t-stop { min-height: 44px; margin-left: auto; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--key); border-radius: var(--r); color: var(--key); font-size: 17px; font-weight: 600; white-space: nowrap; }
+/* ตอนวาด iOS ต้องไม่เลือกข้อความหรือขึ้นเมนู (ช่องพิมพ์ข้อเขียนยังเลือกข้อความได้) */
+[data-tool="pen"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } [data-tool="pen"] .w-area { -webkit-user-select: text; user-select: text; }
 
 @media (hover: hover) {
   .site .tool-btn:hover, .extra:not(:disabled):hover { background: var(--cover-2); } .tb .tool-btn:hover, .tool:not([aria-pressed="true"]):hover, .pick:hover, .btn.ghost:not(:disabled):hover, .quote-next:hover { background: var(--band); }
   .nick-list [role="option"]:not(.on):hover { background: var(--band); }
   .lv:hover input:not(:checked) + span { background: var(--ink-2); color: var(--paper); } .row:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
-/* คอมจอกว้าง: คำถามและปุ่มเปลี่ยนข้ออยู่ในจอเสมอขณะเลื่อนอ่านบทความยาว */
-@media (min-width: 1200px) and (min-height: 700px) and (pointer: fine) { .has-p .q-box { position: sticky; top: 12px; } .mv { position: sticky; bottom: 0; z-index: 4; background: var(--paper); margin: 12px 0 8px; padding: 12px 0; } .ex-body:not(.has-p) .pick { min-height: 84px; } }
+/* คอมจอกว้าง: ปุ่มเปลี่ยนข้ออยู่ในจอเสมอ */
+@media (min-width: 1200px) and (min-height: 700px) and (pointer: fine) { .mv { position: sticky; bottom: 0; z-index: 4; background: var(--paper); margin: 12px 0 8px; padding: 12px 0; } .ex-body:not(.has-p) .pick { min-height: 84px; } }
 
 /* ---------- แท็บเล็ตและจอสัมผัส ---------- */
 @media (max-width: 1199px), (pointer: coarse) {
@@ -255,7 +260,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   .h-row { margin-top: 20px; } .h-row h1 { font-size: 23px; } .parts { padding: 0 16px 16px; } .row { min-height: 76px; padding: 10px 0; } .form > .side { padding: 20px 16px 32px; }
   .home-foot { display: block; text-align: center; background: var(--band); padding: 0 16px 16px; } .home-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-underline-offset: 4px; }
   .info-t { padding: 20px 16px 24px; } .info-t h2 { font-size: 36px; } .info-t h2.th-title { font-size: 32px; } .facts .pl { flex-wrap: wrap; } .w-text { min-height: 260px; } .info-t .sub { margin: 8px 0 16px; font-size: 20px; } .info .side { padding: 20px 16px 32px; }
-  .work { padding: 4px 16px 120px; } .tb { gap: 0; justify-content: space-between; padding-bottom: 4px; } .tb .lbl, .tool .sw { display: none; } .tool { padding: 0 8px; } .head-tools { margin: 0; } .site .head-tools { margin-left: auto; } .opt-label { margin: 0 2px; font-size: 14px; } .swatch, .size-btn { width: 40px; } .tool-opts { justify-content: space-between; }
+  .work { padding: 4px 16px 120px; } .tb { gap: 0; justify-content: space-between; padding-bottom: 4px; } .tb .lbl, .tool .sw { display: none; } .tool { padding: 0 8px; } .head-tools { margin: 0; } .site .head-tools { margin-left: auto; } .opt-label { margin: 0 2px; font-size: 14px; } .swatch, .size-btn { width: 40px; } .tool-opts { justify-content: space-between; } .t-stop { flex: 1 0 100%; margin: 2px 0 0; }
   .ex-body { padding-top: 16px; } .has-p .ptabs { margin: -16px 0 16px; } .p-text { font-size: calc(18px * var(--fscale, 1)); } .p-title { font-size: calc(23px * var(--fscale, 1)); } .q-text, .has-p .q-text { font-size: calc(20px * var(--fscale, 1)); margin-bottom: 16px; } .c-text, .has-p .c-text { font-size: calc(18px * var(--fscale, 1)); } .pick { min-height: 64px; }
   .mv .btn { padding: 8px 12px; gap: 6px; font-size: 17px; white-space: nowrap; } .mv .open { flex: 1; font-size: 16px; } .mv, .has-p + .mv { gap: 8px; } .mv .prev { min-width: 48px; } .mv .prev .lb, .mv .next .ic { display: none; }
   .dlg-in { padding: 16px; } .result { padding: 20px 16px 48px; } .score b { font-size: 104px; } .filter button { padding: 0 8px; } .fatal { padding: 32px 16px; }
@@ -266,4 +271,22 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   [data-view="exam"] .site { min-height: 48px; padding-block: 2px; } .work { padding: 0 24px 76px; } .tb { padding-bottom: 2px; } .ex-body, .ex-body.has-p { padding-top: 12px; } .ex-body.has-p { display: grid; gap: 28px; } .ex-body.has-p .ptabs { display: none; } .ex-body.has-p .p-box, .ex-body.has-p .q-box { display: block; }
   .p-text { font-size: calc(18px * var(--fscale, 1)); } .q-text, .has-p .q-text { font-size: calc(20px * var(--fscale, 1)); margin-bottom: 8px; } .pick { min-height: 48px; } .c-text, .has-p .c-text { font-size: calc(18px * var(--fscale, 1)); } .mv, .has-p + .mv { padding-block: 4px calc(4px + env(safe-area-inset-bottom)); } .mv .btn { min-height: 44px; padding-block: 4px; }
 }
+/* ---------- บทอ่านคู่กับคำถาม (คอมและไอแพด): หน้าพอดีจอ สองช่องเลื่อนแยกกัน ----------
+   body.two ใส่จาก app.js เฉพาะข้อที่มีบทอ่าน จอแคบกว่า 860px และมือถือแนวนอนใช้แบบเดิม */
+@media (min-width: 860px) and (min-height: 480px) {
+  .two { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; } .two .site { flex: none; } .two main { flex: 1; min-height: 0; display: flex; }
+  .two .exam { flex: 1; min-width: 0; min-height: 0; grid-template-rows: minmax(0, 1fr); } .two .work { min-height: 0; }
+  .two .ex-body { position: relative; min-height: 0; padding-top: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  /* ระยะเผื่อรอบช่อง: แถบเลื่อนอยู่ในร่องกลาง และเส้นประตอนวาดไม่ถูกตัด */
+  .two .p-box, .two .q-box { min-height: 0; margin: 0 -20px 0 -8px; padding: 24px 8px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; } .two .p-box:focus-visible { outline-offset: -3px; }
+  @media (pointer: coarse) { .two .p-box, .two .q-box { margin-right: -8px; } }
+  .two .p-box::after { display: none; } .two .ex-body::after { content: ''; position: absolute; top: 24px; bottom: 0; left: calc((100% - 64px) * 1.1 / 2.1 + 32px); border-right: 1px solid var(--line-2); }
+  .two .aside { min-height: 0; overflow-y: auto; overscroll-behavior: contain; } .two.full-exam .aside #ans { max-height: 100%; }
+}
+/* จอคอมเตี้ย: เลื่อนเฉพาะแถวข้อในกระดาษคำตอบ ปุ่มส่งอยู่ในจอเสมอ (แบบเดียวกับชุดเต็ม) */
+@media (min-width: 1200px) and (min-height: 480px) and (max-height: 799px) {
+  .two .aside #ans { display: flex; flex-direction: column; max-height: 100%; } .two .aside #ans > * { flex: none; } .two .aside #ans > .omr { flex: 0 1 auto; min-height: 96px; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-flow: column; grid-template: repeat(var(--rows), 32px) / 1fr 1fr; gap: 0 12px; }
+}
+@media (min-width: 1200px) and (min-height: 480px) and (pointer: fine) { .two .mv { position: static; margin: 0; padding: 12px 0; } }
+@media (min-width: 860px) and (max-width: 1199px) and (min-height: 480px), (min-width: 860px) and (min-height: 480px) and (pointer: coarse) { .two .work { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

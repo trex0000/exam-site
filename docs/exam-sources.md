@@ -1,6 +1,6 @@
 # แนวข้อสอบและแหล่งอ้างอิง (ค้นเมื่อ 19–20 ธ.ค. 2569)
 
-โจทย์ทุกข้อใน `data/m1-*.json`, `data/entrance-m4.json`, `data/tgat1.json` และ `data/alevel.json` **แต่งใหม่ทั้งหมด** โดยยึดโครงสร้างและแนวข้อสอบจากแหล่งด้านล่าง ไม่ได้คัดลอกข้อสอบจริง
+โจทย์ทุกข้อใน `data/m1-*.json`, `data/entrance-m4.json`, `data/triam-m4.json`, `data/tgat1.json` และ `data/alevel.json` **แต่งใหม่ทั้งหมด** โดยยึดโครงสร้างและแนวข้อสอบจากแหล่งด้านล่าง ไม่ได้คัดลอกข้อสอบจริง
 
 ## 1) สอบเข้า ม.4 (โรงเรียนชั้นนำ)
 
@@ -14,6 +14,18 @@
 
 **สรุปแนวที่ใช้แต่งชุด `entrance-m4`** (ระดับ A2–B1, 60 ข้อ):
 Vocabulary 10 (ความหมาย, word form, collocation, phrasal verb, idiom) · Grammar 10 (Present Perfect, Passive, Conditional 1, Relative clause, Comparison, Gerund/Infinitive, Past Continuous, Modal, Reported speech, Quantifier) · Conversation 10 · Cloze 2 บทความ × 5 · Error Identification 10 · Reading 2 ชิ้น × 5 (ประกาศ + เรื่องเล่า)
+
+**แนวที่ใช้แต่งชุด `triam-m4` "เตรียมอุดม ม.4 (ทดลอง)"** (ค้นเมื่อ 23 ธ.ค. 2569):
+โรงเรียนไม่ได้เผยแพร่จำนวนข้อ เวลา หรือพาร์ตของวิชาอังกฤษ ข้อมูลด้านล่างมาจากคำบอกเล่าของผู้เข้าสอบ (แหล่งรอง) และไม่มีการนำโจทย์จริงมาใช้
+
+| ปี | สิ่งที่ผู้เข้าสอบเล่า | แหล่ง |
+|---|---|---|
+| 2561 | ราว 50 ข้อ: Reading 20, Cloze 10, Conversation 10, Error 5, Grammar 5 | [Dek-D](https://www.dek-d.com/board/view/3843255/) |
+| 2562 | 50 ข้อต่อฉบับ ปรนัย 4 ตัวเลือกทั้งหมด | [Dek-D](https://www.dek-d.com/board/education/3913622/) |
+| 2564 | 40 ข้อ 100 คะแนน: Cloze ราว 15, Reading ราว 12, Conversation ราว 6, Error ราว 5, การ์ตูน 2 | [Dek-D](https://www.dek-d.com/board/view/4008178) |
+| 2566 | 40 ข้อ ข้อละ 2.5 คะแนน | [Dek-D](https://www.dek-d.com/board/education/4083032/) |
+
+ชุดนี้ใช้ปรนัย 50 ข้อ (Conversation 10, Reading 15, Vocabulary 12, Grammar 13 โดย Cloze และ Error แทรกอยู่ใน Vocabulary/Grammar) และ Writing 1 ข้อ ใน 60 นาที ข้อ Writing เป็นส่วนที่เพิ่มเอง ไม่พบหลักฐานว่าข้อสอบจริงมีข้อเขียน
 
 ## 2) สอบเข้ามหาวิทยาลัย
 

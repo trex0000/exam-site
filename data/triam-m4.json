@@ -1,0 +1,409 @@
+{
+ "passages": [
+  {
+   "id": "tud-conv-P01",
+   "type": "cloze",
+   "title": "The Silent Interview",
+   "text": "Ploy: Hi, Ben. Have you got a minute? It's about the school podcast.\nBen: Sure. (1) ___\nPloy: Not exactly. Mrs Harris was a great guest, but when I played the file back, there was no sound at all.\nBen: Oh no. Did you forget to switch the microphone on?\nPloy: (2) ___ I checked it twice before we started. I think the cable is broken.\nBen: Could you ask Mrs Harris for another interview?\nPloy: I'd rather not. She gave up her whole lunch break for us, and she's moving to Singapore tomorrow.\nBen: (3) ___ Did you write anything down while she was talking?\nPloy: Four pages, actually.\nBen: Great. We could turn your notes into a script and read it out ourselves.\nPloy: That might work, but listeners may think we made it all up.\nBen: (4) ___\nPloy: Good idea. That way, everyone will know where the words came from.\nBen: I'll book the recording room for four o'clock.\nPloy: (5) ___ I have a piano lesson until ten past.\nBen: Half past four, then. See you there!"
+  },
+  {
+   "id": "tud-read-P01",
+   "type": "reading",
+   "title": "Greenhill Climbing Wall: School Holiday Sessions",
+   "text": "Session | Days | Time | Price\nBeginners | Mon, Wed | 9.00–10.30 | 150 baht\nImprovers | Tue, Thu | 9.00–11.00 | 200 baht\nOpen Climbing | Sat | 13.00–17.00 | 120 baht\n\nPrices are per session and include a helmet. Shoe hire: 40 baht per session.\nTo join Improvers, you must have completed four Beginners sessions or passed our free skills check (Saturdays at noon).\nClimbers under 16 may join Open Climbing only with an adult. The other sessions are led by our instructors, so no adult is needed.\nBook online by 6 p.m. the day before. No bookings or changes by phone.\nCancel at least 24 hours before for a full refund. After that, you may change to another day, but no money will be returned."
+  },
+  {
+   "id": "tud-read-P02",
+   "type": "reading",
+   "title": "The White Orchid",
+   "text": "When Mr Dan, who lived next door, went away for three weeks, he left me his key and a page of instructions. I was to water the orchids on his balcony every other day. \"The white one is difficult,\" he warned. \"She doesn't forgive people easily.\"\n\nFor ten days I did exactly as I was told. Then my exams began, and I forgot about the balcony completely. When I finally went back, most of the plants had survived, but the white orchid had dropped every flower, and its leaves were soft and yellow.\n\nI took my savings to the flower market, found a white orchid of almost the same size, and put it in the old pot. The dying plant went into a box beside my bedroom window because I could not bring myself to throw it away. Every other night I gave it a little water.\n\nOn his first day back, Mr Dan walked along the balcony and stopped at the white orchid. \"She's looking well,\" he said slowly. \"Younger, even.\" Then he thanked me and made tea. I drank mine without tasting it.\n\nThe next morning I carried the box to his door and told him everything. He lifted out the plant and turned it towards the light. At the base was a tiny green shoot.\n\n\"I've nearly killed this one twice myself,\" he said, \"but I never admitted it to anyone.\" Then he put his key back in my hand. \"Same time next year?\""
+  },
+  {
+   "id": "tud-read-P03",
+   "type": "reading",
+   "title": "Article",
+   "text": "Ask a teenager how to get to the nearest train station, and they will probably reach for a phone. Navigation apps are fast, free and usually right, and it would be foolish to pretend that life was better without them.\n\nEven so, something is lost when a small blue dot does all the thinking. A person who follows an app needs to notice only the next corner. A person who works out the way alone has to look up, compare, remember and sometimes guess. The first traveller arrives; the second one also learns the place.\n\nSuda Meechai, a geography teacher, turned this idea into a lesson. She sent two groups of students across an old part of town to the same museum. One group used an app. The other was given a paper map and told not to ask for help. The app group arrived first, as everybody had expected. Back in the classroom, however, Suda asked both groups to draw the route from memory. Those who had used the map filled their pages with temples, noodle shops and a bridge they had crossed twice by mistake. Most of the app group could produce little more than a line with a museum at the end of it.\n\nSuda does not ask her students to delete their apps. \"I use one myself when I'm late,\" she admits. Instead, she suggests looking at the whole route before leaving and taking the phone out only when you are really stuck. The journey may take a few minutes longer, but that, she says, is the price of having a map that never runs out of battery."
+  },
+  {
+   "id": "tud-voc-P01",
+   "type": "cloze",
+   "title": "The Umbrella Repairer",
+   "text": "Mr Chai has repaired umbrellas in the same narrow shop for forty years. When he started, customers would queue outside as soon as the rains (1) ___. Today most people simply throw a broken umbrella away, since a new one often costs less than the repair. His income has fallen, but he (2) ___ to close the shop. \"Things deserve a second chance,\" he says.\n\nLately, his work has attracted (3) ___ from an unexpected group: teenagers. A student filmed him fixing a torn umbrella with great (4) ___, placing each tiny metal piece in exactly the right position, and the video spread quickly. Now several young people come every Saturday to learn the (5) ___. Mr Chai charges them nothing. All he asks is that they teach it to someone else one day."
+  },
+  {
+   "id": "tud-gram-P01",
+   "type": "cloze",
+   "title": "A Letter in a Cookbook",
+   "text": "Last year my sister bought an old cookbook at a second-hand shop. While she (1) ___ through it that evening, an envelope fell out. The letter inside (2) ___ many years earlier by a woman called Malee, but nobody had ever posted it. It was a birthday message to her daughter, (3) ___ address was still clear on the envelope. I thought we should throw it away, but my sister disagreed. \"If somebody found a letter meant for me, I (4) ___ to read it,\" she said. So we put the letter into a new envelope and sent it off, (5) ___ no answer at all. Three weeks later, a card arrived. The daughter, now a grandmother herself, said that it was the best present she had ever received."
+  }
+ ],
+ "questions": [
+  {
+   "id": "tud-conv-0001", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "asking-about-problems", "cefr": "B1", "difficulty": 1, "passageId": "tud-conv-P01",
+   "question": "(1)",
+   "choices": ["When did you record it?", "Who did you talk to?", "Did the interview go badly?", "Shall we play it to the whole class?"],
+   "answer": 2,
+   "explanation_th": "Ploy ตอบ Not exactly (ก็ไม่เชิง) แล้วบอกว่าแขกดีมากแต่ไฟล์ไม่มีเสียง คำถามจึงต้องถามว่าสัมภาษณ์ออกมาไม่ดีหรือ ส่วน When และ Who ตอบด้วย Not exactly ไม่ได้ และ Shall we...? เป็นการชวน ไม่เข้ากับคำตอบ"
+  },
+  {
+   "id": "tud-conv-0002", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "denying-politely", "cefr": "B1", "difficulty": 2, "passageId": "tud-conv-P01",
+   "question": "(2)",
+   "choices": ["That can't be the reason.", "I'm afraid I did.", "It was Mrs Harris who forgot.", "There wasn't time to check it."],
+   "answer": 0,
+   "explanation_th": "Ploy บอกว่าเช็กไมค์สองรอบแล้วและคิดว่าสายเสีย จึงต้องบอกว่าสาเหตุไม่ใช่เรื่องลืมเปิดไมค์ ส่วน I'm afraid I did คือยอมรับว่าลืม การโทษ Mrs Harris ขัดกับเรื่องสายเสีย และ There wasn't time... ขัดกับที่บอกว่าเช็กแล้ว"
+  },
+  {
+   "id": "tud-conv-0003", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "suggesting-solutions", "cefr": "B1", "difficulty": 2, "passageId": "tud-conv-P01",
+   "question": "(3)",
+   "choices": ["Then it's lucky that the sound was recorded.", "Then let's meet her here again on Friday.", "Then she won't mind doing it once more.", "Then we'll have to use what we've got."],
+   "answer": 3,
+   "explanation_th": "สัมภาษณ์ใหม่ไม่ได้ และ Ben ถามต่อว่าจดอะไรไว้ไหม จึงหมายถึงต้องใช้สิ่งที่มีอยู่ การนัดวันศุกร์ผิดเพราะเธอย้ายไปสิงคโปร์พรุ่งนี้ และไฟล์ไม่มีเสียง จึงพูดว่าโชคดีที่อัดเสียงไว้ไม่ได้"
+  },
+  {
+   "id": "tud-conv-0004", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "responding-to-concerns", "cefr": "B2", "difficulty": 3, "passageId": "tud-conv-P01",
+   "question": "(4)",
+   "choices": ["So let's leave her name out of it.", "Not if we explain it at the start.", "Not if we play music between the parts.", "In that case, let's read more slowly."],
+   "answer": 1,
+   "explanation_th": "Ploy ตอบว่าแบบนั้นทุกคนจะรู้ว่าคำพูดมาจากไหน วิธีแก้จึงต้องเป็นการอธิบายตั้งแต่ต้นรายการ การไม่บอกชื่อให้ผลตรงข้าม ส่วนใส่ดนตรีหรืออ่านช้าลงไม่ได้บอกที่มาของคำพูด"
+  },
+  {
+   "id": "tud-conv-0005", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "rearranging-time", "cefr": "B1", "difficulty": 2, "passageId": "tud-conv-P01",
+   "question": "(5)",
+   "choices": ["Could we make it a bit later?", "That's the perfect time for me.", "Would three o'clock be better?", "Shall I bring the notes with me?"],
+   "answer": 0,
+   "explanation_th": "Ploy เรียนเปียโนถึงสี่โมงสิบนาที และ Ben เลื่อนเป็นสี่โมงครึ่ง จึงต้องขอเลื่อนให้ช้าลง ส่วน three o'clock เป็นการขอให้เร็วขึ้น ไม่เข้ากับที่ Ben ตอบว่า Half past four, then และ perfect time ขัดกับเหตุผลที่ Ploy ให้"
+  },
+  {
+   "id": "tud-conv-0006", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "encouraging", "cefr": "B1", "difficulty": 1, "passageId": null,
+   "question": "Fah: I've been practising this speech for weeks, but I'm still terrified.\nMax: ___\nFah: Thanks. I hope you're right.",
+   "choices": ["You should have practised much harder.", "I'm terrified of giving speeches as well.", "You can borrow my speech if you like.", "You'll be fine once you get started."],
+   "answer": 3,
+   "explanation_th": "Fah ตอบว่าหวังว่าเธอจะพูดถูก Max จึงต้องให้กำลังใจโดยบอกว่าเดี๋ยวก็ทำได้ดี ประโยค I'm terrified... as well เป็นการเล่าเรื่องตัวเอง ไม่ใช่สิ่งที่จะหวังให้เป็นจริง"
+  },
+  {
+   "id": "tud-conv-0007", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "refusing-permission", "cefr": "B1", "difficulty": 2, "passageId": null,
+   "question": "Nina: Do you mind if I open the window? It's a bit hot in here.\nLeo: ___ I've got a bad cold, and that wind is freezing.",
+   "choices": ["Not at all. Please go ahead and open it.", "I'd rather you did, actually.", "I'd rather you didn't, actually.", "I'm sorry. I didn't mean to."],
+   "answer": 2,
+   "explanation_th": "Leo เป็นหวัดและลมเย็นมาก จึงไม่อยากให้เปิด I'd rather you didn't = ไม่เปิดจะดีกว่า ส่วน I'd rather you did แปลว่าอยากให้เปิด ระวัง Do you mind...? ถ้าตอบ Not at all แปลว่าไม่รังเกียจ คืออนุญาต และ I didn't mean to ใช้ขอโทษเรื่องที่ทำไปโดยไม่ตั้งใจ"
+  },
+  {
+   "id": "tud-conv-0008", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "making-a-complaint", "cefr": "B1", "difficulty": 2, "passageId": null,
+   "question": "Customer: The zip on this jacket broke the first time I wore it.\nAssistant: I'm so sorry about that. ___\nCustomer: The same one again, please. I really like the colour.",
+   "choices": ["Do you still have the receipt with you today?", "Would you like a refund or a new jacket?", "What don't you like about the colour?", "How long have you been wearing it?"],
+   "answer": 1,
+   "explanation_th": "ลูกค้าตอบว่าขอตัวเดิมอีกตัว แสดงว่าพนักงานให้เลือกระหว่างคืนเงินกับเปลี่ยนตัวใหม่ คำถามเรื่องใบเสร็จเป็นเรื่องที่ร้านถามได้จริง แต่คำตอบ The same one again ไม่ตรงคำถาม"
+  },
+  {
+   "id": "tud-conv-0009", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "speaker-intention", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Coach: Practice started at seven, Tom. It's half past.\nTom: I know, and I've got no excuse. I forgot to set my alarm.\nCoach: Well, at least you're honest. Just don't make a habit of it.\n\nWhat does the coach mean?",
+   "choices": ["Tom is forgiven but must not do it again.", "Tom should set his alarm earlier every day.", "Tom has invented a reason for being late.", "Tom's habit of getting up early is useful."],
+   "answer": 0,
+   "explanation_th": "Don't make a habit of it = อย่าทำแบบนี้จนเป็นนิสัย โค้ชจึงยกโทษให้ครั้งนี้แต่ห้ามทำอีก โค้ชชมว่า Tom ซื่อสัตย์ จึงไม่ได้คิดว่าเขาแต่งเรื่อง และไม่ได้สั่งเรื่องเวลาตั้งปลุก"
+  },
+  {
+   "id": "tud-conv-0010", "level": "triam-m4", "exam": "entrance-m4", "part": "conversation", "topic": "implied-meaning", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Dad: You're very quiet. How did the maths test go?\nKit: Well, let's just say I won't be asking you to frame my paper.\nDad: Oh dear. Never mind. We can go through it together tonight.\n\nWhat does Kit mean?",
+   "choices": ["He has not taken the test yet.", "He has lost his test paper.", "He found the test too easy.", "He did badly in the test."],
+   "answer": 3,
+   "explanation_th": "คนเรามักใส่กรอบผลงานที่ภูมิใจ Kit พูดว่าจะไม่ขอให้ใส่กรอบ จึงบอกอ้อม ๆ ว่าทำได้ไม่ดี และพ่อก็ปลอบว่า Oh dear. Never mind. ถ้าข้อสอบง่ายหรือกระดาษหาย พ่อคงไม่ชวนมาดูข้อสอบด้วยกัน"
+  },
+  {
+   "id": "tud-read-0001", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "detail-calculation", "cefr": "B1", "difficulty": 1, "passageId": "tud-read-P01",
+   "question": "Win wants to join one Beginners session. He has no helmet or climbing shoes, so he will hire shoes there. How much will he pay in total?",
+   "choices": ["150 baht", "190 baht", "200 baht", "240 baht"],
+   "answer": 1,
+   "explanation_th": "Beginners 150 บาท + เช่ารองเท้า 40 บาท = 190 บาท หมวกรวมอยู่ในราคาแล้ว ตอบ 150 คือลืมค่ารองเท้า ส่วน 240 คือใช้ราคา Improvers"
+  },
+  {
+   "id": "tud-read-0002", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "applying-information", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P01",
+   "question": "Mint, 15, has climbed for years at another wall but has never been to Greenhill. She wants to join an Improvers session without taking any Beginners sessions. What must she do first?",
+   "choices": ["bring an adult with her to the session", "reserve her place by telephone", "pay extra for her own instructor", "pass the skills check on a Saturday"],
+   "answer": 3,
+   "explanation_th": "จะเข้า Improvers ต้องเรียน Beginners ครบ 4 ครั้งหรือผ่าน skills check วันเสาร์ กฎเรื่องพาผู้ใหญ่มาด้วยใช้กับ Open Climbing เท่านั้น และที่นี่ไม่รับจองทางโทรศัพท์"
+  },
+  {
+   "id": "tud-read-0003", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "applying-information", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P01",
+   "question": "Ken has booked an Improvers session for 9.00 on Thursday. At 3 p.m. on Wednesday, he learns that he cannot come. What can he do?",
+   "choices": ["get all of his money back", "get half of his money back", "move his booking to a different day", "give his place to a friend by phone"],
+   "answer": 2,
+   "explanation_th": "จากบ่ายสามวันพุธถึงเก้าโมงวันพฤหัสเหลือไม่ถึง 24 ชั่วโมง จึงไม่ได้เงินคืนเลย ทำได้แค่เปลี่ยนวัน ประกาศไม่มีเรื่องคืนครึ่งหนึ่ง และไม่รับเปลี่ยนแปลงทางโทรศัพท์"
+  },
+  {
+   "id": "tud-read-0004", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "true-statement", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P01",
+   "question": "According to the notice, what is true about Open Climbing?",
+   "choices": ["Its price includes a helmet.", "It is led by an instructor.", "Only adults can take part in it.", "It is held on two days a week."],
+   "answer": 0,
+   "explanation_th": "ทุกราคารวมหมวกแล้ว Open Climbing จึงรวมด้วย ส่วนครูฝึกนำเฉพาะ Beginners กับ Improvers เด็กอายุต่ำกว่า 16 เข้าได้ถ้ามีผู้ใหญ่มาด้วย และจัดเฉพาะวันเสาร์"
+  },
+  {
+   "id": "tud-read-0005", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "detail", "cefr": "B1", "difficulty": 1, "passageId": "tud-read-P02",
+   "question": "Why did the white orchid lose its flowers?",
+   "choices": ["It was given far too much water.", "It was not watered for some time.", "It was moved away from the light.", "It was already dying when Mr Dan left."],
+   "answer": 1,
+   "explanation_th": "ผู้เขียนมีหน้าที่รดน้ำ แต่พอสอบก็ลืมเรื่องระเบียงไปเลย ต้นไม้จึงขาดน้ำ ไม่ใช่รดมากไป และเรื่องไม่ได้บอกว่าต้นนี้ป่วยอยู่ก่อน แค่บอกว่าดูแลยาก"
+  },
+  {
+   "id": "tud-read-0006", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "cause-reason", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P02",
+   "question": "Why did the writer buy a white orchid at the market?",
+   "choices": ["to hide what had happened to the old one", "to give Mr Dan a surprise present on his return", "to take the place of a plant that was stolen", "to add more colour to the empty balcony"],
+   "answer": 0,
+   "explanation_th": "ผู้เขียนหาต้นที่ขนาดเกือบเท่ากันมาใส่กระถางเดิม แสดงว่าต้องการปิดบังว่าต้นเก่ากำลังตาย ไม่ใช่ของขวัญ เพราะไม่ได้บอก Mr Dan และไม่มีต้นไหนถูกขโมย"
+  },
+  {
+   "id": "tud-read-0007", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "inference", "cefr": "B2", "difficulty": 3, "passageId": "tud-read-P02",
+   "question": "When Mr Dan said \"Younger, even,\" he most likely ___.",
+   "choices": ["was pleased with the writer's careful work", "could not see the flowers clearly", "wished he had bought a younger plant", "suspected the plant had been changed"],
+   "answer": 3,
+   "explanation_th": "เขาหยุดดูและพูดช้า ๆ ว่าต้นไม้ดู 'เด็กลง' ซึ่งต้นเดิมเป็นไปไม่ได้ จึงบอกเป็นนัยว่าสงสัยว่าต้นถูกเปลี่ยน ถ้าอ่านแค่ She's looking well จะเข้าใจผิดว่าเป็นคำชมล้วน ๆ"
+  },
+  {
+   "id": "tud-read-0008", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "feeling", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P02",
+   "question": "The sentence \"I drank mine without tasting it\" suggests that the writer felt ___.",
+   "choices": ["bored", "guilty", "offended", "relieved"],
+   "answer": 1,
+   "explanation_th": "ดื่มชาโดยไม่รู้รสเพราะใจกังวลเรื่องที่ปิดบังไว้ และเช้าวันต่อมาก็ไปสารภาพ จึงเป็นความรู้สึกผิด (guilty) ไม่ใช่โล่งใจ (relieved) เพราะยังไม่ได้บอกความจริง"
+  },
+  {
+   "id": "tud-read-0009", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "inference", "cefr": "B2", "difficulty": 3, "passageId": "tud-read-P02",
+   "question": "What does Mr Dan show by giving the key back to the writer?",
+   "choices": ["He has not understood the confession.", "He wants to be paid for the damage.", "He still trusts the writer.", "He has decided to give up his orchids."],
+   "answer": 2,
+   "explanation_th": "คืนกุญแจพร้อมถามว่า Same time next year? คือขอให้มาดูแลต้นไม้อีกปีหน้า แสดงว่ายังไว้ใจ เขาเข้าใจคำสารภาพดีเพราะเล่าว่าตัวเองก็เกือบทำต้นนี้ตายเหมือนกัน"
+  },
+  {
+   "id": "tud-read-0010", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "best-title", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P03",
+   "question": "What is the best title for this article?",
+   "choices": ["Why Paper Maps Are Faster Than Phones", "How to Choose a Good Navigation App", "A Small Museum Worth Visiting", "What We Miss When Apps Lead the Way"],
+   "answer": 3,
+   "explanation_th": "ทั้งบทความพูดถึงสิ่งที่เสียไปเมื่อให้แอปคิดแทน คือไม่ได้รู้จักเส้นทาง แผนที่กระดาษไม่ได้เร็วกว่า เพราะกลุ่มที่ใช้แอปถึงก่อน ส่วนพิพิธภัณฑ์เป็นแค่จุดหมายในตัวอย่าง"
+  },
+  {
+   "id": "tud-read-0011", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "reference", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P03",
+   "question": "In paragraph 2, \"the second one\" refers to ___.",
+   "choices": ["the person who follows an app", "the person who finds the way alone", "the next corner on the route", "the teacher who planned the lesson"],
+   "answer": 1,
+   "explanation_th": "ย่อหน้านี้พูดถึงคนสองแบบตามลำดับ คนแรกทำตามแอป คนที่สองหาทางเอง the second one (traveller) จึงเป็นคนหาทางเอง ส่วนครูเพิ่งถูกพูดถึงในย่อหน้าถัดไป"
+  },
+  {
+   "id": "tud-read-0012", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "detail", "cefr": "B1", "difficulty": 1, "passageId": "tud-read-P03",
+   "question": "What is true about the students who used the paper map?",
+   "choices": ["They remembered more of the area.", "They reached the museum before the others.", "They asked local people for directions.", "They could draw only a line and a museum."],
+   "answer": 0,
+   "explanation_th": "กลุ่มแผนที่กระดาษวาดวัด ร้านก๋วยเตี๋ยว และสะพานได้ แสดงว่าจำพื้นที่ได้มากกว่า พวกเขาถึงทีหลังและถูกสั่งไม่ให้ถามใคร ส่วนที่วาดได้แค่เส้นคือกลุ่มแอป"
+  },
+  {
+   "id": "tud-read-0013", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "vocabulary-in-context", "cefr": "B1", "difficulty": 2, "passageId": "tud-read-P03",
+   "question": "In the last paragraph, \"stuck\" is closest in meaning to ___.",
+   "choices": ["unable to find your way", "tired of walking so far", "caught in heavy traffic", "worried about being late"],
+   "answer": 0,
+   "explanation_th": "บริบทคือให้หยิบโทรศัพท์มาดูแอปแผนที่เมื่อไปต่อไม่ถูก stuck จึงหมายถึงหาทางไม่เจอ ความหมาย 'ติดอยู่ในรถติด' ใช้ที่อื่นได้ (stuck in traffic) แต่บทความไม่ได้พูดถึงรถติด"
+  },
+  {
+   "id": "tud-read-0014", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "figurative-meaning", "cefr": "B2", "difficulty": 3, "passageId": "tud-read-P03",
+   "question": "In the last sentence, \"a map that never runs out of battery\" refers to ___.",
+   "choices": ["a paper map given out by the school", "a phone with a much stronger battery", "a route kept in a person's memory", "an app that works without the internet"],
+   "answer": 2,
+   "explanation_th": "เป็นคำเปรียบเทียบ ผลของการสังเกตทางเองคือมีแผนที่อยู่ในความจำ ซึ่งไม่ต้องใช้แบตเตอรี่ ไม่ใช่แผนที่กระดาษ เพราะ Suda แนะนำให้ดูเส้นทางก่อนแล้วเดินเอง ไม่ได้แนะนำให้พกแผนที่"
+  },
+  {
+   "id": "tud-read-0015", "level": "triam-m4", "exam": "entrance-m4", "part": "reading", "topic": "inference", "cefr": "B2", "difficulty": 3, "passageId": "tud-read-P03",
+   "question": "What can we infer from the bridge that the map group crossed twice?",
+   "choices": ["The map they were given was already out of date.", "They wanted to enjoy the view from it again.", "The app group had chosen a safer way to walk.", "Going the wrong way helped them learn the route."],
+   "answer": 3,
+   "explanation_th": "พวกเขาข้ามสะพานสองครั้งเพราะหลงทาง แต่กลับวาดสะพานนั้นได้จากความจำ แสดงว่าความผิดพลาดช่วยให้จำเส้นทางได้ บทความบอกว่า by mistake จึงไม่ได้ตั้งใจกลับไปดูวิว และไม่ได้บอกว่าแผนที่เก่าหรือทางของกลุ่มแอปปลอดภัยกว่า"
+  },
+  {
+   "id": "tud-voc-0001", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "confusing-words", "cefr": "B1", "difficulty": 1, "passageId": null,
+   "question": "Going to bed late every night soon began to ___ his performance at school.",
+   "choices": ["effect", "affect", "effort", "afford"],
+   "answer": 1,
+   "explanation_th": "หลัง to ต้องเป็นกริยาที่แปลว่า ส่งผลต่อ คือ affect ส่วน effect ที่แปลว่า ผลกระทบ เป็นคำนาม effort = ความพยายาม และ afford = มีเงินพอจ่าย"
+  },
+  {
+   "id": "tud-voc-0002", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "word-form", "cefr": "B2", "difficulty": 2, "passageId": null,
+   "question": "The old school bus was replaced because parents had serious doubts about its ___.",
+   "choices": ["reliable", "reliably", "reliability", "reliance"],
+   "answer": 2,
+   "explanation_th": "หลัง its ต้องเป็นคำนาม reliability = ความไว้ใจได้ ส่วน reliance ก็เป็นคำนาม แต่แปลว่าการพึ่งพาสิ่งอื่น (reliance on) จึงไม่เข้ากับรถบัส"
+  },
+  {
+   "id": "tud-voc-0003", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "collocation", "cefr": "B2", "difficulty": 2, "passageId": null,
+   "question": "When you choose a new school, you should ___ into account how long the journey will be.",
+   "choices": ["take", "make", "keep", "hold"],
+   "answer": 0,
+   "explanation_th": "สำนวนคือ take something into account = นำมาพิจารณาด้วย กริยาอื่นใช้กับ into account ในความหมายนี้ไม่ได้ อย่าสับสนกับ keep in mind"
+  },
+  {
+   "id": "tud-voc-0004", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "phrasal-verb", "cefr": "B1", "difficulty": 2, "passageId": null,
+   "question": "Because of the storm, the football final was ___ until the following Saturday.",
+   "choices": ["put out", "put up", "put down", "put off"],
+   "answer": 3,
+   "explanation_th": "put off = เลื่อนออกไป เข้ากับ until the following Saturday ส่วน put out = ดับไฟ put up = ติดตั้งหรือให้ที่พัก และ put down = วางลง"
+  },
+  {
+   "id": "tud-voc-0005", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "context-clue", "cefr": "B2", "difficulty": 2, "passageId": null,
+   "question": "The teacher's instructions were so ___ that every group understood them in a different way.",
+   "choices": ["precise", "obvious", "vague", "strict"],
+   "answer": 2,
+   "explanation_th": "แต่ละกลุ่มเข้าใจไม่เหมือนกัน แสดงว่าคำสั่งคลุมเครือ (vague) ส่วน precise = แม่นยำ และ obvious = ชัดเจน ให้ผลตรงข้าม strict = เข้มงวด ไม่ได้ทำให้เข้าใจต่างกัน"
+  },
+  {
+   "id": "tud-voc-0006", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "confusing-words", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "We chose a small car because it is more ___ and uses very little petrol.",
+   "choices": ["economical", "economic", "economy", "economics"],
+   "answer": 0,
+   "explanation_th": "economical = ประหยัด ใช้กับรถที่กินน้ำมันน้อย ส่วน economic = เกี่ยวกับเศรษฐกิจ economy = เศรษฐกิจ และ economics = วิชาเศรษฐศาสตร์"
+  },
+  {
+   "id": "tud-voc-0007", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "idiom", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Both clubs look fun, so I'm still in two ___ about which one to join.",
+   "choices": ["hearts", "heads", "minds", "thoughts"],
+   "answer": 2,
+   "explanation_th": "สำนวน be in two minds about = ลังเล ตัดสินใจไม่ได้ ใช้คำอื่นแทน minds ไม่ได้ แม้ภาษาไทยจะพูดว่า 'สองจิตสองใจ' ซึ่งชวนให้เลือก hearts"
+  },
+  {
+   "id": "tud-voc-0008", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "phrasal-verb", "cefr": "B2", "difficulty": 3, "passageId": "tud-voc-P01",
+   "question": "(1)",
+   "choices": ["set out", "set in", "set up", "set off"],
+   "answer": 1,
+   "explanation_th": "set in ใช้กับฝนหรืออากาศไม่ดีที่เริ่มแล้วจะอยู่ต่ออีกนาน set out และ set off = ออกเดินทาง ส่วน set up = จัดตั้ง จึงไม่ใช้กับฝน"
+  },
+  {
+   "id": "tud-voc-0009", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "verb-meaning-pattern", "cefr": "B1", "difficulty": 2, "passageId": "tud-voc-P01",
+   "question": "(2)",
+   "choices": ["refuses", "denies", "avoids", "rejects"],
+   "answer": 0,
+   "explanation_th": "refuse to do = ไม่ยอมทำ ใช้ตามด้วย to ได้ ส่วน deny และ avoid ตามด้วย V-ing และ reject ตามด้วยคำนาม จึงใช้หน้า to close ไม่ได้"
+  },
+  {
+   "id": "tud-voc-0010", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "collocation", "cefr": "B2", "difficulty": 3, "passageId": "tud-voc-P01",
+   "question": "(3)",
+   "choices": ["intention", "influence", "impression", "interest"],
+   "answer": 3,
+   "explanation_th": "attract interest from = ได้รับความสนใจจาก ส่วน intention = ความตั้งใจ (หน้าตาคล้าย attention) influence = อิทธิพล และ impression = ความประทับใจ ใช้กับ make ไม่ใช่ attract"
+  },
+  {
+   "id": "tud-voc-0011", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "context-clue", "cefr": "B2", "difficulty": 3, "passageId": "tud-voc-P01",
+   "question": "(4)",
+   "choices": ["prediction", "permission", "precision", "hesitation"],
+   "answer": 2,
+   "explanation_th": "คำใบ้คือ in exactly the right position จึงเป็น precision = ความแม่นยำ ส่วน prediction = การทำนาย และ permission = การอนุญาต หน้าตาคล้ายกันแต่ความหมายไม่เกี่ยว hesitation = ความลังเล ไม่เข้ากับการวางชิ้นส่วนได้ตรงจุด"
+  },
+  {
+   "id": "tud-voc-0012", "level": "triam-m4", "exam": "entrance-m4", "part": "vocabulary", "topic": "word-meaning", "cefr": "B2", "difficulty": 2, "passageId": "tud-voc-P01",
+   "question": "(5)",
+   "choices": ["labour", "craft", "career", "staff"],
+   "answer": 1,
+   "explanation_th": "craft = งานฝีมือที่ต้องฝึก จึงใช้กับ learn และสอนต่อให้คนอื่นได้ ส่วน labour = แรงงาน career = เส้นทางอาชีพ (ใช้กับ build/start) และ staff = พนักงาน"
+  },
+  {
+   "id": "tud-gram-0001", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "other-another", "cefr": "B1", "difficulty": 1, "passageId": null,
+   "question": "I have two sisters. One is a nurse, and ___ is still at university.",
+   "choices": ["another", "other", "the others", "the other"],
+   "answer": 3,
+   "explanation_th": "มีพี่น้องแค่สองคน คนที่เหลือจึงเจาะจงและมีคนเดียว ใช้ the other ส่วน another ใช้เมื่อยังมีคนอื่นอีก และ the others เป็นพหูพจน์ ใช้กับ is ไม่ได้"
+  },
+  {
+   "id": "tud-gram-0002", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "wish-past", "cefr": "B2", "difficulty": 2, "passageId": null,
+   "question": "I wish I ___ to my brother's advice last year, but it's too late now.",
+   "choices": ["listened", "have listened", "had listened", "would listen"],
+   "answer": 2,
+   "explanation_th": "wish ที่เสียดายเรื่องในอดีต (last year) ใช้ had + กริยาช่องที่ 3 ส่วน listened ใช้กับเรื่องสมมติในปัจจุบัน และ would listen ใช้กับสิ่งที่อยากให้เปลี่ยนต่อจากนี้"
+  },
+  {
+   "id": "tud-gram-0003", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "inversion", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Not only ___ the race, but she also broke the school record.",
+   "choices": ["she won", "she did win", "won she", "did she win"],
+   "answer": 3,
+   "explanation_th": "เมื่อขึ้นต้นประโยคด้วย Not only ต้องสลับกริยาช่วยมาไว้หน้าประธาน และใช้กริยาช่องที่ 1 จึงเป็น did she win ส่วน she won เรียงแบบประโยคบอกเล่าธรรมดา"
+  },
+  {
+   "id": "tud-gram-0004", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "error-subject-verb-agreement", "cefr": "B1", "difficulty": 2, "passageId": null,
+   "question": "Which underlined part is incorrect? The list of students [who] have passed the test [are] on the board [near] the office, [so] please check it today.",
+   "choices": ["who", "are", "near", "so"],
+   "answer": 1,
+   "explanation_th": "ประธานตัวจริงคือ The list (เอกพจน์) ต้องแก้ are เป็น is อย่าหลงไปผันตาม students ส่วน who have passed ถูกแล้วเพราะ who แทน students"
+  },
+  {
+   "id": "tud-gram-0005", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "error-parallel-structure", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Which underlined part is incorrect? The new app helps students [to plan] their revision, [record] their marks and, [most importantly], [sharing] notes with friends.",
+   "choices": ["to plan", "record", "most importantly", "sharing"],
+   "answer": 3,
+   "explanation_th": "สิ่งที่แอปช่วยทำมี 3 อย่างเรียงกัน ต้องใช้รูปเดียวกันคือ to plan, record และ share จึงแก้ sharing เป็น share ส่วน record ไม่ต้องมี to ซ้ำเพราะใช้ to ตัวแรกร่วมกันได้"
+  },
+  {
+   "id": "tud-gram-0006", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "error-connector", "cefr": "B1", "difficulty": 2, "passageId": null,
+   "question": "Which underlined part is incorrect? [During] our trip to the island, nobody [could] swim [because of] the sea was [too] rough.",
+   "choices": ["During", "could", "because of", "too"],
+   "answer": 2,
+   "explanation_th": "หลัง because of ต้องเป็นคำนาม แต่ the sea was too rough เป็นประโยค จึงแก้เป็น because ส่วน During + คำนาม (our trip) ใช้ถูกแล้ว"
+  },
+  {
+   "id": "tud-gram-0007", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "error-pronoun-reference", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Which underlined part is incorrect? Because [it] had been left out in the rain all night, the books [were] [too] wet [to read].",
+   "choices": ["it", "were", "too", "to read"],
+   "answer": 0,
+   "explanation_th": "ต้องอ่านถึงครึ่งหลังจึงรู้ว่าสิ่งที่ตากฝนคือ the books (พหูพจน์) จึงแก้ it เป็น they ส่วน were ถูกแล้วเพราะประธานคือ the books และ too wet to read = เปียกเกินกว่าจะอ่านได้"
+  },
+  {
+   "id": "tud-gram-0008", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "error-indirect-question", "cefr": "B2", "difficulty": 3, "passageId": null,
+   "question": "Which underlined part is incorrect? The guide asked us [what time] [did we want] to leave the hotel [so that] he could book a taxi [in advance].",
+   "choices": ["what time", "did we want", "so that", "in advance"],
+   "answer": 1,
+   "explanation_th": "คำถามที่ซ้อนอยู่ในประโยคบอกเล่าต้องเรียงประธาน + กริยา ไม่ใช้ did จึงแก้เป็น what time we wanted ส่วน so that = เพื่อที่จะ ใช้ถูกแล้ว"
+  },
+  {
+   "id": "tud-gram-0009", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "past-continuous", "cefr": "B1", "difficulty": 1, "passageId": "tud-gram-P01",
+   "question": "(1)",
+   "choices": ["looks", "has looked", "was looking", "was looked"],
+   "answer": 2,
+   "explanation_th": "While + เหตุการณ์ที่กำลังดำเนินอยู่ในอดีตใช้ past continuous แล้วมี fell out แทรกเข้ามา ส่วน was looked เป็น passive ซึ่งผิดเพราะพี่สาวเป็นคนเปิดดูเอง"
+  },
+  {
+   "id": "tud-gram-0010", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "past-perfect-passive", "cefr": "B2", "difficulty": 2, "passageId": "tud-gram-P01",
+   "question": "(2)",
+   "choices": ["had been written", "has been written", "had written", "was writing"],
+   "answer": 0,
+   "explanation_th": "จดหมายถูกเขียน (มี by a woman) และเกิดก่อนวันที่พบหลายปี (many years earlier) จึงใช้ past perfect passive ส่วน had written เป็น active และ has been ใช้กับเวลาที่โยงถึงปัจจุบัน"
+  },
+  {
+   "id": "tud-gram-0011", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "relative-clause-whose", "cefr": "B1", "difficulty": 1, "passageId": "tud-gram-P01",
+   "question": "(3)",
+   "choices": ["which", "whom", "who's", "whose"],
+   "answer": 3,
+   "explanation_th": "หมายถึงที่อยู่ของลูกสาว แสดงความเป็นเจ้าของหน้าคำนาม address จึงใช้ whose ส่วน who's ออกเสียงเหมือนกันแต่ย่อมาจาก who is หรือ who has"
+  },
+  {
+   "id": "tud-gram-0012", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "second-conditional", "cefr": "B1", "difficulty": 2, "passageId": "tud-gram-P01",
+   "question": "(4)",
+   "choices": ["will want", "would want", "had wanted", "want"],
+   "answer": 1,
+   "explanation_th": "If + past simple (found) เป็นการสมมติ อีกประโยคจึงใช้ would + กริยาช่องที่ 1 ส่วน will want ใช้คู่กับ If + present simple"
+  },
+  {
+   "id": "tud-gram-0013", "level": "triam-m4", "exam": "entrance-m4", "part": "grammar", "topic": "participle-phrase", "cefr": "B2", "difficulty": 3, "passageId": "tud-gram-P01",
+   "question": "(5)",
+   "choices": ["expecting", "expected", "expect", "to expect"],
+   "answer": 0,
+   "explanation_th": "หลังจุลภาคเป็นวลีขยายประธาน we ซึ่งเป็นผู้คาดเอง จึงใช้ V-ing คือ expecting ส่วน expected ใช้ไม่ได้เพราะไม่มีคำเชื่อม and และ to expect แปลว่าส่งไปเพื่อที่จะคาดหวัง ซึ่งไม่ได้ความ"
+  },
+  {
+   "id": "tud-writ-0001", "level": "triam-m4", "exam": "entrance-m4", "part": "writing", "type": "writing", "topic": "email-reply", "cefr": "B1", "difficulty": 2, "passageId": null,
+   "question": "Read the email from your friend Alex and write a reply in English (60–80 words). Answer all three questions and give at least one reason. Do not use your real name. Sign your email as \"Sam\".\n\nMarks (10): content 4, organisation 2, grammar 2, vocabulary and spelling 2.\nEvery word counts, including the greeting and the name at the end.\n40–59 words or more than 100 words: 1 mark off. Fewer than 40 words: 5 marks at most.\n\nHi Sam,\nGuess what? I'm going to spend a week at your school in July, and I can't wait! I need your help with three things. First, which club or activity should I try? Second, what should I do so that I don't get into trouble at your school? Finally, where could we go together one day after school?\nWrite back soon,\nAlex",
+   "minWords": 60,
+   "maxWords": 80,
+   "points": 10,
+   "rubric_th": [
+    "เนื้อหาครบตามโจทย์ (4 คะแนน): ตอบครบ 3 คำถาม ข้อละ 1 คะแนน และมีเหตุผลอย่างน้อย 1 ข้อ 1 คะแนน",
+    "การเรียงและเชื่อมความ (2 คะแนน): 2 = มีคำขึ้นต้นและลงท้ายอีเมล เรียงเรื่องตามง่าย ใช้คำเชื่อมเหมาะสม, 1 = ขาดคำขึ้นต้นหรือลงท้าย หรือประโยคไม่ค่อยเชื่อมกัน, 0 = เรียงสับสนจนตามเรื่องไม่ได้",
+    "ไวยากรณ์ (2 คะแนน): 2 = ผิดเล็กน้อย, 1 = ผิดหลายจุดแต่ยังเข้าใจได้, 0 = ผิดจนอ่านไม่เข้าใจ",
+    "คำศัพท์และการสะกด (2 คะแนน): 2 = ใช้คำหลากหลายและสะกดถูกเกือบหมด, 1 = ใช้คำซ้ำหรือสะกดผิดหลายคำ, 0 = ใช้คำผิดจนสื่อความไม่ได้",
+    "จำนวนคำ (นับทุกคำ รวมคำขึ้นต้นและชื่อลงท้าย): 60–80 คำ = ตามโจทย์, 81–100 คำ = ไม่หัก, 40–59 คำ หรือเกิน 100 คำ = หัก 1 คะแนนจากคะแนนรวม, ไม่ถึง 40 คำ = ได้รวมไม่เกิน 5 คะแนน",
+    "ไม่ตรงโจทย์หรือไม่ใช่ภาษาอังกฤษ = 0 คะแนน"
+   ],
+   "sample": "Hi Alex,\nI'm so happy that you're coming! You should try our cooking club because you will learn to make Thai desserts and meet friendly students. To stay out of trouble, please arrive before eight and keep your phone in your bag during lessons. One day after school, we could walk to the riverside park. It's quiet, and the evening view is beautiful. Let me know what food you like.\nSee you soon,\nSam",
+   "explanation_th": "ครูเป็นคนให้คะแนนข้อนี้ ตรวจตัวเองก่อนส่งว่าตอบครบ 3 เรื่องหรือยัง (ชมรมหรือกิจกรรม, สิ่งที่ควรทำเพื่อไม่ให้ผิดกฎ, ที่เที่ยวหลังเลิกเรียน) มีเหตุผลอย่างน้อย 1 ข้อ และมีคำขึ้นต้นกับลงท้ายอีเมล"
+  }
+ ]
+}

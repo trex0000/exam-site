@@ -13,10 +13,12 @@
     'conversation': { name: 'Conversation', th: 'บทสนทนา', min: 1 },
     'cloze': { name: 'Cloze Test', th: 'เติมคำในบทความ', min: 1.5 },
     'error': { name: 'Error Identification', th: 'หาจุดผิด', min: 1 },
-    'reading': { name: 'Reading Comprehension', th: 'การอ่าน', min: 1.5 },
+    'reading': { name: 'Reading Comprehension', short: 'Reading', th: 'การอ่าน', min: 1.5 },
     'question-response': { name: 'Question–Response', th: 'ถาม–ตอบ', min: 1 },
     'text-completion': { name: 'Text Completion', th: 'เติมข้อความในบทความ', min: 1.5 },
-    'paragraph-organization': { name: 'Paragraph Organization', th: 'เรียงประโยคเป็นย่อหน้า', min: 1.5 }
+    'paragraph-organization': { name: 'Paragraph Organization', th: 'เรียงประโยคเป็นย่อหน้า', min: 1.5 },
+    'writing': { name: 'Writing', th: 'เขียนตอบ', min: 12 },
+    'full': { name: 'ข้อสอบเต็มชุด', th: 'ทำทุกพาร์ตต่อกันในครั้งเดียว', min: 1.5 } // ชุดที่มี full:true ใน exams/index.json (ชื่อนี้ใช้ในชีต ต้องตรงกับ FULL_NAME ใน teacher.js)
   };
   var EXAMS = { 'entrance-m1': 'สอบเข้า ม.1', 'entrance-m4': 'สอบเข้า ม.4', 'tgat1': 'TGAT1', 'a-level-eng': 'A-Level', 'practice': 'ฝึกเสริม' };
   var GROUP_SIZE = 10; // พาร์ตที่ไม่มีบทความ แบ่งแท็บละ 10 ข้อ
@@ -127,7 +129,30 @@
     });
     return order.map(function (p) { return { part: p, questions: by[p] }; });
   }
-  function setMinutes(set) { return Math.round(set.questions.length * partInfo(set.part).min); }
+  function setMinutes(set) { return set.minutes || Math.round(set.questions.length * partInfo(set.part).min); }
+  function shortName(p) { return partInfo(p).short || partInfo(p).name; }
+  // ชุดที่นักเรียนเลือกทำได้: ปกติ 1 พาร์ต = 1 ชุด ส่วนชุด full:true รวมทุกพาร์ตเป็นชุดเดียว จับเวลาตาม minutes
+  function setsFor(b, bank) {
+    var sets = setsOf(bank);
+    if (!b.full || !sets.length) return sets;
+    var parts = sets.filter(function (s) { return s.part !== 'writing'; }).concat(sets.filter(function (s) { return s.part === 'writing'; }));
+    parts.forEach(function (s) { s.questions = byPassage(s.questions); });
+    return [{ part: 'full', minutes: b.minutes, parts: parts, questions: parts.reduce(function (all, s) { return all.concat(s.questions); }, []) }];
+  }
+  // ข้อที่ใช้บทเดียวกันอยู่ติดกัน ที่เหลือคงลำดับในไฟล์ (ต้องตรงกับ fullOrder ใน teacher.js)
+  function byPassage(qs) {
+    var seen = {}, out = [];
+    qs.forEach(function (q) {
+      if (!q.passageId) { out.push(q); return; }
+      if (seen[q.passageId]) return;
+      seen[q.passageId] = true;
+      out = out.concat(qs.filter(function (x) { return x.passageId === q.passageId; }));
+    });
+    return out;
+  }
+  // นับคำอังกฤษ: well-known, don't และ 10:30 นับเป็น 1 คำ
+  function wordCount(s) { return (String(s || '').match(/[\p{L}\p{M}\p{N}]+(?:['’.:\-][\p{L}\p{M}\p{N}]+)*/gu) || []).length; }
+  function goalText(q) { return q.minWords && q.maxWords ? q.minWords + '–' + q.maxWords + ' คำ' : ''; }
 
   /* ---------------- ฟอร์มชื่อและชั้น (ใช้ทั้งหน้าแรกและหน้าข้อสอบ) ---------------- */
   function setupWho(idx) {
@@ -317,7 +342,7 @@
       sum.textContent = '';
       if (!s) { sum.appendChild(el('span', null, 'ยังไม่ได้เลือกพาร์ต')); return; }
       sum.appendChild(el('b', null, bankNow.label + ' ' + partInfo(s.part).name));
-      sum.appendChild(el('span', null, s.questions.length + ' ข้อ ประมาณ ' + setMinutes(s) + ' นาที'));
+      sum.appendChild(el('span', null, s.questions.length + ' ข้อ ' + (s.minutes ? '' : 'ประมาณ ') + setMinutes(s) + ' นาที'));
       var ex = uniq(s.questions.map(function (q) { return EXAMS[q.exam]; }));
       if (ex.length) sum.appendChild(el('span', null, 'แนว ' + ex.join(', ')));
     }
@@ -346,20 +371,22 @@
       bankNow = b; partNow = null; total(null);
       try { localStorage.setItem(LEVEL_KEY, b.level); } catch (e) { /* ignore */ }
       note.textContent = b.note || '';
-      $('set-title').textContent = !b.group ? 'ฝึกตามชั้น ' + b.label : b.group.indexOf(b.label) >= 0 ? b.group : b.group + ' ' + b.label;
+      $('set-title').textContent = b.full ? b.label : !b.group ? 'ฝึกตามชั้น ' + b.label : b.group.indexOf(b.label) >= 0 ? b.group : b.group + ' ' + b.label;
       who.follow(b.group ? '' : b.label); // สนามสอบไม่ใช่ชั้นเรียน: ล้างชั้นที่เดาไว้ ให้นักเรียนเลือกเอง (ค่าที่เลือกหรือจำไว้ไม่ถูกทับ)
       list.textContent = '';
       list.appendChild(loadingDots());
       getJSON(b.file).then(function (bank) { return withEdits(bank, b.level); }).then(function (bank) {
         if (mine !== turn) return;
         list.textContent = '';
-        setsOf(bank).forEach(function (s) {
-          var info = partInfo(s.part), row = el('label', 'row'), tx = el('span', 'tx');
-          row.appendChild(radio('part', s.part, false, function () { partNow = s.part; err.textContent = ''; total(s); }));
+        setsFor(b, bank).forEach(function (s) {
+          var info = partInfo(s.part), row = el('label', 'row' + (s.parts ? ' full' : '')), tx = el('span', 'tx');
+          row.appendChild(radio('part', s.part, !!s.parts, function () { partNow = s.part; err.textContent = ''; total(s); }));
+          if (s.parts) { partNow = s.part; total(s); } // มีรายการเดียว เลือกให้เลย
           row.appendChild(el('span', 'bub'));
-          tx.appendChild(el('span', 'nm', info.name)).lang = 'en';
+          var nm = tx.appendChild(el('span', 'nm', info.name)); if (!s.parts) nm.lang = 'en';
           tx.appendChild(el('span', 'th', info.th));
           tx.appendChild(el('span', 'mt', s.questions.length + ' ข้อ ' + setMinutes(s) + ' นาที'));
+          if (s.parts) { tx.appendChild(partList(s.parts)); tx.appendChild(el('span', 'full-note', WRITE_NOTE)); }
           row.appendChild(tx);
           list.appendChild(row);
         });
@@ -413,6 +440,19 @@
     });
   }
 
+  // ชุดเต็ม: รายชื่อพาร์ตตามลำดับที่ทำ พร้อมจำนวนข้อ (ใช้ทั้งหน้าแรกและหน้าก่อนเริ่ม)
+  var WRITE_NOTE = 'ส่วน Writing เว็บเพิ่มเองเพื่อให้ฝึกเขียน ครูเป็นคนตรวจ ไม่รวมในคะแนนปรนัย', FULL_NOTE = 'โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง ' + WRITE_NOTE;
+  function partList(parts) {
+    var box = el('span', 'plist');
+    parts.forEach(function (s) {
+      var x = el('span', 'pl');
+      x.appendChild(el('b', null, shortName(s.part))).lang = 'en';
+      x.appendChild(el('span', null, s.questions.length + ' ข้อ'));
+      box.appendChild(x);
+    });
+    return box;
+  }
+
   function loadingDots() {
     var d = el('div', 'loading');
     d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('i'));
@@ -441,22 +481,29 @@
       var b = (idx.banks || []).filter(function (x) { return x.level === level; })[0];
       if (!b) throw new Error('no bank');
       return getJSON(b.file).then(function (bank) { return withEdits(bank, b.level); }).then(function (bank) {
-        var set = setsOf(bank).filter(function (s) { return s.part === part; })[0];
-        if (!set) throw new Error('no part');
+        var set = setsFor(b, bank).filter(function (s) { return s.part === part; })[0];
+        if (!set) throw new Error(b.full ? 'full only' : 'no part');
         setupInfo(idx, buildExam(b, bank, set));
       });
-    }).catch(function () { fail('ไม่พบชุดข้อสอบนี้'); });
+    }).catch(function (e) { fail(e.message === 'full only' ? 'ชุดนี้ทำแยกพาร์ตไม่ได้ ให้เลือก "ข้อสอบเต็มชุด" จากหน้าแรก' : 'ไม่พบชุดข้อสอบนี้'); });
   }
 
   // แปลงชุดฝึกเป็นข้อสอบ: พาร์ตที่มีบทความแบ่งแท็บตามบทความ ที่เหลือแบ่งแท็บละ 10 ข้อ
   function buildExam(b, bank, set) {
     var info = partInfo(set.part), passages = {}, groups = [], byPassage = {};
     bank.passages.forEach(function (p) { passages[p.id] = p; });
-    set.questions.forEach(function (q, i) {
+    function toItem(q) {
       var item = {
-        id: q.id, type: q.type === 'fill' ? 'fill' : 'choice', q: q.question, choices: q.choices, answer: q.answer,
+        id: q.id, type: q.type === 'fill' || q.type === 'writing' ? q.type : 'choice', q: q.question, choices: q.choices, answer: q.answer,
         explain: q.explanation_th, passage: q.passageId ? passages[q.passageId] || null : null, part: q.part
       };
+      if (item.type === 'writing') { item.minWords = q.minWords; item.maxWords = q.maxWords; item.points = q.points; item.rubric = q.rubric_th || []; item.sample = q.sample; }
+      return item;
+    }
+    // ชุดเต็ม: 1 แท็บ = 1 พาร์ต
+    if (set.parts) groups = set.parts.map(function (s) { return { name: shortName(s.part), questions: s.questions.map(toItem) }; });
+    else set.questions.forEach(function (q, i) {
+      var item = toItem(q);
       if (item.passage) {
         if (!byPassage[q.passageId]) {
           byPassage[q.passageId] = { name: 'บทที่ ' + (Object.keys(byPassage).length + 1), questions: [] };
@@ -472,7 +519,7 @@
     return {
       title: b.label + ' · ' + info.name, partName: info.name, level: b.label, levelCode: b.level, part: set.part, topic: info.th, group: b.group || '',
       exams: uniq(set.questions.map(function (q) { return EXAMS[q.exam]; })),
-      timeLimitMin: setMinutes(set), parts: groups.filter(Boolean), count: set.questions.length
+      timeLimitMin: setMinutes(set), parts: groups.filter(Boolean), count: set.questions.length, full: set.parts || null
     };
   }
 
@@ -481,11 +528,16 @@
     document.title = ex.title + ' · ห้องเรียนเด็กRex';
     $('info-level').textContent = ex.level;
     $('info-title').textContent = ex.partName;
+    if (ex.full) { $('info-title').lang = 'th'; $('info-title').className = 'th-title'; }
     $('info-topic').textContent = ex.topic;
-    [['จำนวน', ex.count + ' ข้อ'], ['เวลา', 'ประมาณ ' + ex.timeLimitMin + ' นาที'], ['แนวข้อสอบ', ex.exams.join(', ')]].forEach(function (x) {
+    [['จำนวน', ex.count + ' ข้อ'], ['เวลา', (ex.full ? '' : 'ประมาณ ') + ex.timeLimitMin + ' นาที'], ['แนวข้อสอบ', ex.exams.join(', ')]].forEach(function (x) {
       if (!x[1]) return;
       var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); $('info-facts').appendChild(d);
     });
+    if (ex.full) {
+      var pd = el('div'); pd.appendChild(el('dt', null, 'พาร์ต')); pd.appendChild(el('dd')).appendChild(partList(ex.full)); $('info-facts').appendChild(pd);
+      $('info-facts').parentNode.appendChild(el('p', 'full-note', FULL_NOTE));
+    }
     var who = setupWho(idx);
     if (!ex.group) who.follow(ex.level); // เดาจากระดับของชุดข้อสอบ (สนามสอบไม่ใช่ชั้นเรียน ให้นักเรียนเลือกเอง)
 
@@ -541,6 +593,9 @@
     else delete map[k];
     writeMap(DRAFT_KEY, map, 20);
   }
+  // ระหว่างพิมพ์ข้อเขียน: เก็บร่างหลังหยุดพิมพ์ครู่หนึ่ง (ปิดหน้าหรือเปลี่ยนข้อก็เก็บให้อยู่แล้ว)
+  var WRITE_MAX = 3000, draftTimer = null;
+  function saveDraftSoon() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); }
   // คืนค่าลำดับข้อที่ค้างไว้
   function restoreDraft(d) {
     var at = 0;
@@ -548,8 +603,8 @@
       var x = d.qs[f.q.id];
       if (f.q.id === d.cur) at = i;
       if (!x || x.s !== sig(f.q)) return;
-      var okA = f.q.type === 'fill' ? typeof x.a === 'string' : posInt(x.a) === x.a && x.a < f.q.choices.length;
-      answers[i] = okA ? x.a : null;
+      var okA = f.q.type !== 'choice' ? typeof x.a === 'string' : posInt(x.a) === x.a && x.a < f.q.choices.length;
+      answers[i] = !okA ? null : f.q.type === 'writing' ? x.a.slice(0, WRITE_MAX) : x.a;
       flags[i] = !!x.f;
       if (Array.isArray(x.o) && x.o.length) { outs[i] = {}; x.o.forEach(function (c) { outs[i][c] = true; }); }
     });
@@ -576,6 +631,8 @@
     $('exam-title').textContent = exam.level + ' ' + exam.partName;
     $('exam-who').textContent = student.nick + ' ' + student.grade;
     $('ex-end-name').textContent = exam.partName;
+    document.body.classList.toggle('full-exam', !!exam.full);
+    $('qnav').style.setProperty('--rows', Math.ceil(flat.length / 2));
 
     // แท็บบท/ช่วงข้อ และกระดาษคำตอบ: กดเลขเพื่อไปข้อนั้น หรือฝนวงได้เลย
     $('tabs').hidden = $('res-parts').hidden = exam.parts.length < 2; // ช่วงเดียวทั้งชุด ไม่ต้องมีแท็บ
@@ -588,6 +645,7 @@
       var r = el('div', 'omr-r');
       r.appendChild(button('omr-n', String(i + 1), function () { closeDlg($('dlg-sheet')); go(i); }));
       if (f.q.type === 'fill') r.appendChild(el('span', 'omr-fill'));
+      else if (f.q.type === 'writing') r.appendChild(button('omr-w', '', function () { closeDlg($('dlg-sheet')); go(i); }));
       else f.q.choices.forEach(function (_, c) {
         var b = button('o', choiceKey(f.q, c), function () { pick(c, i); });
         b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' ตอบ ' + choiceKey(f.q, c));
@@ -902,7 +960,7 @@
     if (k === 'ArrowRight') { go(cur + 1); e.preventDefault(); return; }
     if (k === 'ArrowLeft') { go(cur - 1); e.preventDefault(); return; }
     if (k === 'f' || k === 'F') { flags[cur] = !flags[cur]; refresh(); return; }
-    if (!q || q.type === 'fill') return;
+    if (!q || q.type !== 'choice') return;
     var idx = '1234'.indexOf(k);
     if (idx < 0 && q.part !== 'paragraph-organization') idx = 'abcd'.indexOf(k.toLowerCase());
     if (idx >= 0 && idx < q.choices.length) { pick(idx); e.preventDefault(); }
@@ -932,12 +990,13 @@
     var item = flat[i], q = item.q, group = exam.parts[item.part];
     var blankNo = (/^\((\d+)\)$/.exec(String(q.q).trim()) || [])[1];
     var isNew = renderPassage(q.passage, blankNo);
+    $('q-card').classList.toggle('is-w', q.type === 'writing');
     // บทใหม่ที่ยังไม่ได้ตอบ: จอแคบเปิดบทอ่านให้ก่อน
     if (isNew || !q.passage) passageTab(q.passage && answers[i] == null ? 0 : 1);
 
     var no = $('part-name');
     no.textContent = 'ข้อ ' + (i + 1);
-    no.appendChild(el('span', null, q.passage ? group.name + ' ข้อที่ ' + (group.questions.indexOf(q) + 1) + ' จาก ' + group.questions.length : 'จาก ' + flat.length));
+    no.appendChild(el('span', null, exam.full ? group.name + ' ข้อที่ ' + (group.questions.indexOf(q) + 1) + ' จาก ' + group.questions.length : q.passage ? group.name + ' ข้อที่ ' + (group.questions.indexOf(q) + 1) + ' จาก ' + group.questions.length : 'จาก ' + flat.length));
     var qn = $('question');
     qn.textContent = '';
     var qt = qNodes[i];
@@ -966,6 +1025,8 @@
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(cur + 1); });
       area.appendChild(inp);
       setTimeout(function () { inp.focus(); }, 0);
+    } else if (q.type === 'writing') {
+      area.appendChild(writeBox(q, i));
     } else {
       q.choices.forEach(function (c, ci) {
         var row = el('div', 'choice'), b = button('pick', null, function () { pick(ci); });
@@ -987,7 +1048,7 @@
     $('prev').disabled = i === 0;
     next.textContent = last ? 'ส่งคำตอบ' : 'ข้อถัดไป'; if (!last) next.appendChild(icon('right'));
     $('ex-end-no').textContent = i + 1;
-    refresh();
+    refresh(); followSheet();
 
     // จอกว้างบทเดิม: อยู่ตำแหน่งเดิมในบทอ่าน ที่เหลือกลับขึ้นบน
     if (isNew || !q.passage || $('open-sheet').offsetWidth) window.scrollTo(0, 0);
@@ -998,7 +1059,55 @@
     }
   }
 
+  // ข้อเขียน: ช่องพิมพ์ + จำนวนคำเทียบเป้า (เตือนอย่างเดียว ส่งได้เสมอ)
+  function writeBox(q, i) {
+    var box = el('div', 'w-area'), head = el('div', 'w-head'), lab = el('label', null, 'คำตอบของคุณ'), cnt = el('p', 'w-cnt'), hint = el('p', 'w-hint'), ta = el('textarea', 'w-text');
+    ta.id = 'w-text'; lab.htmlFor = 'w-text'; cnt.id = 'w-cnt'; hint.id = 'w-hint';
+    ta.lang = 'en'; ta.rows = 10; ta.maxLength = WRITE_MAX; ta.placeholder = 'พิมพ์คำตอบภาษาอังกฤษที่นี่';
+    ta.setAttribute('aria-describedby', 'w-cnt w-hint');
+    // ไม่ให้เครื่องแก้คำผิดหรือเดาคำให้ เพราะเป็นข้อสอบเขียน
+    [['spellcheck', 'false'], ['autocorrect', 'off'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['data-gramm', 'false']].forEach(function (a) { ta.setAttribute(a[0], a[1]); });
+    ta.value = answers[i] || '';
+    function paint() {
+      var n = wordCount(ta.value), left = WRITE_MAX - ta.value.length, goal = goalText(q), ok = goal && n >= q.minWords && n <= q.maxWords;
+      cnt.textContent = ''; cnt.appendChild(el('b', null, n)); cnt.appendChild(document.createTextNode(' คำ' + (goal ? ' เป้าหมาย ' + goal : '')));
+      hint.classList.toggle('ok', !!ok);
+      hint.textContent = left <= 0 ? 'ครบ ' + WRITE_MAX + ' ตัวอักษรแล้ว พิมพ์เพิ่มไม่ได้' : left < 200 ? 'พิมพ์ได้อีก ' + left + ' ตัวอักษร'
+        : !goal || !n ? 'กลับมาแก้ได้จนกว่าจะส่งคำตอบ' : ok ? 'จำนวนคำอยู่ในเป้าหมายแล้ว' : n < q.minWords ? 'เขียนอีกอย่างน้อย ' + (q.minWords - n) + ' คำ' : 'เกินเป้าหมาย ' + (n - q.maxWords) + ' คำ ยังส่งได้ แต่ลองตัดให้สั้นลง';
+    }
+    ta.addEventListener('input', function () {
+      var had = answers[i] != null;
+      answers[i] = ta.value.trim() ? ta.value : null;
+      paint();
+      if (had !== (answers[i] != null)) refresh(); else saveDraftSoon();
+    });
+    // แป้นพิมพ์มือถือเด้งขึ้น: ย่อช่องให้พอดีที่เหลือ แล้วเลื่อนให้เห็นทั้งช่องและจำนวนคำ
+    var vv = window.visualViewport;
+    function fit() {
+      if (!ta.isConnected) { vv.removeEventListener('resize', fit); document.body.classList.remove('kb'); return; }
+      var kb = document.activeElement === ta && window.innerHeight - vv.height > 120;
+      ta.style.maxHeight = kb ? Math.max(96, vv.height - head.offsetHeight - 24) + 'px' : '';
+      ta.style.minHeight = ta.style.maxHeight;
+      document.body.classList.toggle('kb', kb); // เพิ่มที่ว่างท้ายหน้า ให้เลื่อนช่องพิมพ์ขึ้นพ้นแป้นพิมพ์ได้
+      if (kb) window.scrollBy(0, box.getBoundingClientRect().top - vv.offsetTop - 8);
+    }
+    if (vv) { vv.addEventListener('resize', fit); ta.addEventListener('focus', fit); ta.addEventListener('blur', fit); }
+    head.appendChild(lab); head.appendChild(cnt);
+    box.appendChild(head); box.appendChild(ta); box.appendChild(hint);
+    paint();
+    return box;
+  }
+
+  // กระดาษคำตอบชุดยาวเลื่อนในตัวเอง: ให้เห็นแถวของข้อที่ทำอยู่เสมอ
+  function followSheet() {
+    var nav = $('qnav'), row = nav.children[cur];
+    if (!row || nav.scrollHeight <= nav.clientHeight + 1) return;
+    var a = nav.getBoundingClientRect(), b = row.getBoundingClientRect();
+    if (b.top < a.top) nav.scrollTop -= a.top - b.top + 32; else if (b.bottom > a.bottom) nav.scrollTop += b.bottom - a.bottom + 32;
+  }
+
   function refresh() {
+    clearTimeout(draftTimer);
     var done = answers.filter(function (a) { return a != null; }).length;
     $('bar').style.transform = 'scaleX(' + (done / flat.length) + ')';
     var cnt = $('answered');
@@ -1010,6 +1119,10 @@
       n.setAttribute('aria-label', 'ไปข้อ ' + (i + 1) + (answers[i] == null ? ' ยังไม่ตอบ' : ' ตอบแล้ว') + (flags[i] ? ' ปักธงไว้' : ''));
       if (i === cur) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current');
       if (flat[i].q.type === 'fill') r.lastChild.textContent = answers[i] || '';
+      else if (flat[i].q.type === 'writing') {
+        r.lastChild.textContent = answers[i] == null ? 'ยังไม่เขียน' : 'เขียนแล้ว';
+        r.lastChild.classList.toggle('on', answers[i] != null);
+      }
       else each(r.querySelectorAll('.o'), function (o, c) { o.setAttribute('aria-pressed', String(answers[i] === c)); });
     });
     var fb = $('t-flag');
@@ -1028,6 +1141,7 @@
   }
 
   function isCorrect(q, a) {
+    if (q.type === 'writing') return null; // ครูตรวจเอง ไม่ถูกและไม่ผิด
     if (a == null) return false;
     if (q.type === 'fill') {
       var accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
@@ -1064,6 +1178,10 @@
       body.appendChild(box);
     }
     nums('ยังไม่ได้ตอบ', blank); nums('ปักธงไว้', flagged);
+    flat.forEach(function (f, i) {
+      var n = wordCount(answers[i]), q = f.q;
+      if (q.type === 'writing' && answers[i] != null && goalText(q) && (n < q.minWords || n > q.maxWords)) body.appendChild(el('p', null, 'ข้อ ' + (i + 1) + ' Writing เขียนไว้ ' + n + ' คำ เป้าหมาย ' + goalText(q)));
+    });
     body.appendChild(el('p', null, blank.length || flagged.length ? 'ต้องการส่งเลยไหม' : 'ตอบครบทุกข้อแล้ว ส่งแล้วจะแก้คำตอบไม่ได้'));
     openDlg($('dlg-send'));
   }
@@ -1077,27 +1195,36 @@
     moveTools(false);
     var secs = elapsed();
 
-    var groupScores = exam.parts.map(function (p) { return { name: p.name, score: 0, total: 0 }; });
-    var detail = [], wrong = [], score = 0, oks = [];
+    var groupScores = exam.parts.map(function (p) { return { name: p.name, score: 0, total: 0, wait: false }; });
+    var detail = [], wrong = [], essays = [], score = 0, max = 0, oks = []; // max = คะแนนเต็มเฉพาะข้อที่เว็บตรวจได้
     flat.forEach(function (f, i) {
       var ok = oks[i] = isCorrect(f.q, answers[i]);
       var gs = groupScores[f.part];
-      gs.total++; if (ok) { gs.score++; score++; }
+      if (ok === null) {
+        gs.wait = true;
+        detail.push((i + 1) + ':' + (answers[i] == null ? '-' : 'เขียน') + ' ✎');
+        // " ; " เป็นตัวคั่นรายการในชีต ห้ามอยู่ในข้อความนักเรียน
+        essays.push(('Writing (' + wordCount(answers[i]) + ' คำ) ' + (answers[i] == null ? '-' : answers[i].trim())).replace(/ (?:; )+/g, ', '));
+        return;
+      }
+      max++; gs.total++; if (ok) { gs.score++; score++; }
       detail.push((i + 1) + ':' + answerKey(f.q, answers[i]) + (ok ? ' ✓' : ' ✗'));
       if (!ok) wrong.push('ข้อ ' + (i + 1) + ' ตอบ ' + answerLabel(f.q, answers[i]) + ' → เฉลย ' + answerLabel(f.q, f.q.answer, true));
     });
 
-    var pct = Math.round(100 * score / flat.length);
+    if (exam.full) wrong.unshift('คะแนนรายพาร์ต ' + groupScores.filter(function (g) { return g.total; }).map(function (g) { return g.name + ' ' + g.score + '/' + g.total; }).join(', '));
+    wrong = wrong.concat(essays);
+    var pct = max ? Math.round(100 * score / max) : 0;
     $('res-set').textContent = exam.level + ' ' + exam.partName;
     $('res-who').textContent = student.nick + ' ชั้น ' + student.grade;
-    $('res-total').textContent = 'จาก ' + flat.length + ' ข้อ';
+    $('res-total').textContent = 'จาก' + (essays.length ? 'ปรนัย ' : ' ') + max + ' ข้อ';
     $('res-cheer').textContent = pct >= 80 ? 'เก่งมาก!' : pct >= 50 ? 'ดีแล้ว พยายามต่อนะ' : 'ไม่เป็นไร ลองทบทวนแล้วทำใหม่นะ';
     $('res-pct').textContent = pct + '%';
     $('res-time').textContent = fmtTime(secs) + (extraMin ? ' (ขอเพิ่ม ' + extraMin + ' นาที)' : '');
     groupScores.forEach(function (g) {
-      var d = el('div'); d.appendChild(el('dt', null, g.name)); d.appendChild(el('dd', null, g.score + '/' + g.total)); $('res-parts').appendChild(d);
+      var d = el('div'); d.appendChild(el('dt', null, g.name)); d.appendChild(el('dd', g.wait ? 'wait' : null, g.wait ? 'รอครูตรวจ' : g.score + '/' + g.total)); $('res-parts').appendChild(d);
     });
-    renderReview(oks, flat.length - score);
+    renderReview(oks, max - score, essays.length);
     show('screen-result');
     celebrate(score, pct);
 
@@ -1105,12 +1232,12 @@
     lastPayload = {
       grade: student.grade, nick: student.nick,
       exam: exam.level + ' ' + exam.partName, timeUsed: fmtTime(secs) + (extraMin ? ' (ขอเพิ่ม +' + extraMin + ' นาที)' : ''),
-      parts: [{ part: exam.partName, score: score, total: flat.length, answers: detail.join(' | '), wrong: wrong.join(' ; ') || '-' }]
+      parts: [{ part: exam.partName, score: score, total: max, answers: detail.join(' | '), wrong: wrong.join(' ; ') || '-' }]
     };
     send();
     dropDraft(); // ส่งแล้ว (คะแนนอยู่ในคิวของ api.js) ไม่ต้องเก็บที่ทำค้าง
     var done = readMap(DONE_KEY);
-    done[whoKey(student, exam.levelCode, exam.part)] = { at: Date.now(), score: score, total: flat.length };
+    done[whoKey(student, exam.levelCode, exam.part)] = { at: Date.now(), score: score, total: max };
     writeMap(DONE_KEY, done, 300);
   }
 
@@ -1167,27 +1294,50 @@
   }
 
   // กระดาษคำตอบที่ตรวจแล้ว + รายการเฉลย กรองดูเฉพาะข้อที่ต้องทบทวนได้
-  function renderReview(oks, wrongCount) {
-    var only = wrongCount > 0, list = $('review'), filter = $('filter');
-    [['ข้อที่ต้องทบทวน ' + wrongCount, true], ['ทุกข้อ ' + flat.length, false]].forEach(function (x) {
-      filter.appendChild(button('', x[0], function () { only = x[1]; draw(); }));
+  function renderReview(oks, wrongCount, essayCount) {
+    var view = wrongCount > 0 ? 'todo' : 'all', list = $('review'), filter = $('filter');
+    [['ข้อที่ต้องทบทวน ' + wrongCount, 'todo'], ['ทุกข้อ ' + flat.length, 'all']].concat(essayCount ? [['Writing', 'essay']] : []).forEach(function (x) {
+      filter.appendChild(button('', x[0], function () { view = x[1]; draw(); })).setAttribute('data-v', x[1]);
     });
     flat.forEach(function (f, i) {
-      var q = f.q, r = button('omr-r ' + (oks[i] ? 'ok' : 'no'), null, function () { if (oks[i]) only = false; draw(i); });
-      r.setAttribute('aria-label', 'ดูเฉลยข้อ ' + (i + 1) + (oks[i] ? ' ถูก' : ' ผิด'));
+      var q = f.q, essay = oks[i] === null, r = button('omr-r ' + (essay ? 'wait' : oks[i] ? 'ok' : 'no'), null, function () { if (!fits(i)) view = essay ? 'essay' : 'all'; draw(i); });
+      r.setAttribute('aria-label', 'ดูเฉลยข้อ ' + (i + 1) + (essay ? ' รอครูตรวจ' : oks[i] ? ' ถูก' : ' ผิด'));
       r.appendChild(el('span', 'omr-n', i + 1));
+      if (essay) { r.appendChild(el('span', 'omr-fill', 'รอครูตรวจ')); $('res-omr').appendChild(r); return; }
       if (q.type === 'fill') r.appendChild(el('span', 'omr-fill', answers[i] || ''));
       else q.choices.forEach(function (_, c) { r.appendChild(el('span', 'o' + (c === answers[i] ? ' mine' : '') + (c === q.answer && !oks[i] ? ' key' : ''), choiceKey(q, c))); });
       r.appendChild(icon(oks[i] ? 'check' : 'x'));
       $('res-omr').appendChild(r);
     });
+    function fits(i) { return view === 'all' || (view === 'essay' ? oks[i] === null : oks[i] === false); }
     function tag(ok, text) { var t = el('span', 'tag'); t.appendChild(icon(ok ? 'check' : 'x')); t.appendChild(document.createTextNode(text)); return t; }
+    // เฉลยข้อเขียน: คำตอบของนักเรียน เกณฑ์ และคำตอบตัวอย่าง (ข้อความนักเรียนใส่ด้วย textContent เท่านั้น)
+    function essayItem(f, i) {
+      var q = f.q, a = answers[i], it = el('li', 'it'), h = el('h3', null, 'ข้อ ' + (i + 1)), v = el('span', 'verdict wait');
+      it.id = 'it' + i; it.tabIndex = -1;
+      v.appendChild(icon('pen')); v.appendChild(document.createTextNode(a == null ? 'ไม่ได้เขียน' : 'รอครูตรวจ')); h.appendChild(v);
+      h.appendChild(el('span', 'from', exam.parts[f.part].name + ' ไม่รวมในคะแนนปรนัย'));
+      it.appendChild(h);
+      it.appendChild(el('div', 'rv-q rv-w', q.q));
+      function block(title, text, cls) { it.appendChild(el('h4', null, title)); var d = it.appendChild(el('div', cls, text)); d.lang = 'en'; }
+      block('คำตอบของคุณ' + (a == null ? '' : ' ' + wordCount(a) + ' คำ'), a == null ? '(ไม่ได้เขียน)' : a, 'essay mine');
+      if (q.rubric.length) {
+        it.appendChild(el('h4', null, 'เกณฑ์ให้คะแนน' + (q.points ? ' เต็ม ' + q.points + ' คะแนน' : '')));
+        var ul = it.appendChild(el('ul', 'rubric')); q.rubric.forEach(function (x) { ul.appendChild(el('li', null, x)); });
+      }
+      if (q.sample) block('คำตอบตัวอย่าง ' + wordCount(q.sample) + ' คำ', q.sample, 'essay');
+      if (q.explain) it.appendChild(why(q.explain));
+      return it;
+    }
+    function why(text) { var w = el('div', 'why'); w.appendChild(el('b', null, 'คำอธิบาย')); w.appendChild(document.createTextNode(text)); return w; }
     function item(f, i) {
+      if (oks[i] === null) return essayItem(f, i);
       var q = f.q, a = answers[i], it = el('li', 'it'), h = el('h3', null, 'ข้อ ' + (i + 1));
       it.id = 'it' + i; it.tabIndex = -1;
       var v = tag(oks[i], oks[i] ? 'ถูก' : a == null ? 'ไม่ได้ตอบ' : 'ผิด'); v.className = 'verdict ' + (oks[i] ? 'ok' : 'no');
       h.appendChild(v);
       if (q.passage) h.appendChild(el('span', 'from', exam.parts[f.part].name + (q.passage.title ? ' ' + q.passage.title : '')));
+      else if (exam.full) h.appendChild(el('span', 'from', exam.parts[f.part].name));
       it.appendChild(h);
       var qt = el('div', 'rv-q');
       if (/^\(\d+\)$/.test(String(q.q).trim())) qt.textContent = 'ช่องที่ ' + q.q; else richText(qt, q.q);
@@ -1207,13 +1357,13 @@
         ul.appendChild(li);
       });
       it.appendChild(ul);
-      if (q.explain) { var w = el('div', 'why'); w.appendChild(el('b', null, 'คำอธิบาย')); w.appendChild(document.createTextNode(q.explain)); it.appendChild(w); }
+      if (q.explain) it.appendChild(why(q.explain));
       return it;
     }
     function draw(focus) {
-      each(filter.children, function (b, n) { b.setAttribute('aria-pressed', String((n === 0) === only)); });
+      each(filter.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view)); });
       list.textContent = '';
-      flat.forEach(function (f, i) { if (!only || !oks[i]) list.appendChild(item(f, i)); });
+      flat.forEach(function (f, i) { if (fits(i)) list.appendChild(item(f, i)); });
       if (!list.children.length) list.appendChild(el('li', 'none', 'ตอบถูกทุกข้อ ไม่มีข้อที่ต้องทบทวน'));
       var n = focus != null && $('it' + focus);
       if (n) { n.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); n.focus({ preventScroll: true }); }

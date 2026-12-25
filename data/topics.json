@@ -6,6 +6,7 @@
    "th": "ปัจจุบันทั่วไปกับกำลังทำ",
    "tip": "เรื่องที่ทำเป็นประจำหรือเป็นจริงเสมอใช้ V1 (he/she/it เติม s) ส่วนสิ่งที่กำลังเกิดตอนนี้ใช้ is/am/are + V-ing",
    "example": "She walks to school every day. / She is walking now.",
+   "slides": { "title": "Present tenses", "url": "https://www.canva.com/design/DAHeubDDe0k/Tz195EMCOoppOEIGqCcOIw/view" },
    "topics": [
     "present-simple",
     "present-continuous"
@@ -154,6 +155,7 @@
    "th": "V-ing หรือ to V",
    "tip": "enjoy, avoid, finish และหลังคำบุพบทใช้ V-ing ส่วน want, decide, hope ใช้ to + V1 ควรจำเป็นกลุ่ม",
    "example": "She enjoys reading. / She wants to read.",
+   "slides": { "title": "Gerund and infinitive", "url": "https://www.canva.com/design/DAHeuAVo5vk/NWkGQLGhuN2UBA5blBMi-w/view" },
    "topics": [
     "gerund-infinitive",
     "infinitive",
@@ -180,6 +182,7 @@
    "th": "ประโยคขยายและการลดรูป",
    "tip": "who ใช้กับคน which ใช้กับของ whose แสดงเจ้าของ ลดรูปเป็น V-ing เมื่อคำที่ขยายทำเอง และเป็น V3 เมื่อถูกทำ",
    "example": "The man standing there is my uncle.",
+   "slides": { "title": "Relative clauses", "url": "https://www.canva.com/design/DAHeuEDK4n0/zFDXhnOcSwccZNUxWs4btw/view" },
    "topics": [
     "relative-clauses",
     "reduced-relative-clauses",

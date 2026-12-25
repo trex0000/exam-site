@@ -11,6 +11,30 @@
    "type": "reading",
    "title": "Rainbow Lunch Week",
    "text": "Hi Jane,\n\nHow are you? I want to tell you about our Rainbow Lunch Week. My friends and I started it because we ate fried chicken and chips nearly every day, and we often felt sleepy in class.\n\nEach day, everyone brings food of one colour, and then we share it. Monday was red, so I brought tomatoes. Tuesday was orange, and Bua made carrot cake with her dad. Wednesday was green. Ken does not like vegetables, so he brought green apples! Today was the hardest day because the colour was purple. I looked in our kitchen for a long time. In the end, Mum cooked purple sweet potatoes. At lunch, they were all gone in five minutes!\n\nTomorrow is yellow day. I am going to bring some sweet fruit from the tree behind our house. Can you guess what it is?\n\nYour friend,\nMali"
+  },
+  {
+   "id": "stw-read-P03",
+   "type": "reading",
+   "title": "Green Leaf Nature Camp",
+   "text": "GREEN LEAF NATURE CAMP\nFor students aged 10 to 12\n\nSaturday\n9.00 Meet at the school gate\n10.30 Walk in the forest\n14.00 Make a bird house\n19.00 Stories around the campfire\n\nSunday\n6.00 Watch birds by the river\n9.00 Plant trees\n11.00 Go home\n\nPrice: 300 baht (food and tent included)\nBring: a hat, a torch, strong shoes and warm clothes for the night\nDo not bring: phones or games. If you need to call home, ask a teacher.\n\nThere are only 40 places, and last year the camp was full in two days. To join, write your name on the list in Room 5."
+  },
+  {
+   "id": "stw-read-P04",
+   "type": "reading",
+   "title": "The Smallest Goalkeeper",
+   "text": "Nam loved football, but she was the smallest girl in Grade 6. When she asked to be the team's goalkeeper, some boys laughed at her. \"The ball is bigger than you!\" they said.\n\nNam did not answer. Every evening, she went to the field behind her house. Her grandfather kicked the ball, and she tried to catch it. At first, she missed nearly every ball. After two months, she missed only a few.\n\nOn the day of the big match, the team's goalkeeper hurt his hand. The coach looked at Nam. \"Are you ready?\" he asked. Her heart was beating fast, but she put on the gloves. In the last minute, a tall player kicked the ball hard. Nam jumped and caught it! The same boys ran onto the field and carried her on their shoulders."
+  },
+  {
+   "id": "stw-read-P05",
+   "type": "reading",
+   "title": "The Box behind Our Classroom",
+   "text": "There is a strange box behind our classroom. If you are very quiet, you can hear something moving inside. It is our worm farm!\n\nEvery day after lunch, two students collect banana skins and old vegetables from the canteen. They put the food in the box and cover it with wet paper. The worms eat the food and turn it into rich, dark soil. We never give them meat because it smells bad and brings rats.\n\nWe use the soil in the school garden. This year our tomatoes are as big as tennis balls, and the canteen cook buys them from us. With the money, we bought new garden tools. In the beginning, some students said \"Yuck!\" and ran away. Now there is a long list of students who want to feed the worms."
+  },
+  {
+   "id": "stw-read-P06",
+   "type": "reading",
+   "title": "Kite Day",
+   "text": "Dear Diary,\n\nToday was Kite Day at school. I got up at six and looked out of the window. The trees were not moving at all. \"Oh no,\" I thought.\n\nAt nine o'clock, everyone stood on the field with their kites. Mine was a green fish with a long tail. Big's kite was a huge dragon, and it took him three weeks to make. We ran and ran, but the kites fell down again and again. Big looked at the ground and said nothing.\n\nThen, just before lunch, my hat flew off my head! \"Run!\" shouted our teacher. Ten minutes later, the sky was full of colours. Big's dragon flew the highest, and he could not stop laughing. We forgot about lunch, and the rice was cold when we ate it. I didn't mind at all.\n\nPim"
   }
  ],
  "questions": [
@@ -583,6 +607,1146 @@
    ],
    "answer": 2,
    "explanation_th": "พรุ่งนี้เป็นวันสีเหลือง และเป็นผลไม้หวานจากต้นไม้หลังบ้าน จึงเป็นมะม่วง (Mangoes) ส่วนแคร์รอตเป็นผักสีส้มและไม่ได้ขึ้นบนต้นไม้ และองุ่นหวานก็จริง แต่ขึ้นบนเถา ไม่ใช่ต้นไม้"
+  },
+  {
+   "id": "stw-conv-0007",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "family-talk",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Dad: Where's your sister?\nPoom: ___\nDad: Please tell her to come in. It's getting dark.",
+   "choices": [
+    "She is eleven years old.",
+    "She's in the garden, Dad.",
+    "She's doing fine, thanks.",
+    "She likes playing outside."
+   ],
+   "answer": 1,
+   "explanation_th": "Where ถามว่าอยู่ที่ไหน จึงตอบว่าอยู่ในสวน ส่วน She likes playing outside บอกว่าชอบทำอะไร ไม่ได้บอกว่าตอนนี้อยู่ที่ไหน"
+  },
+  {
+   "id": "stw-conv-0008",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "family-talk",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Mum: How was Sports Day, dear?\nOil: ___\nMum: Wow! I'm so proud of you.",
+   "choices": [
+    "It's on Friday morning.",
+    "I don't like running.",
+    "I won the long jump!",
+    "I lost my shoes there."
+   ],
+   "answer": 2,
+   "explanation_th": "แม่พูดว่า I'm so proud of you (ภูมิใจในตัวลูก) แสดงว่า Oil บอกข่าวดีคือชนะกระโดดไกล ส่วนทำรองเท้าหายไม่ใช่เรื่องที่แม่จะภูมิใจ"
+  },
+  {
+   "id": "stw-conv-0009",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "at-the-doctor",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Nurse: How do you feel now?\nBank: ___\nNurse: That's good. You can go back to class.",
+   "choices": [
+    "Much better, thank you.",
+    "My head still hurts a lot.",
+    "I feel really sick.",
+    "Worse than this morning."
+   ],
+   "answer": 0,
+   "explanation_th": "พยาบาลตอบว่า That's good และให้กลับห้องเรียนได้ แสดงว่า Bank ดีขึ้นมากแล้ว ส่วน Worse แปลว่าแย่ลง พยาบาลจะไม่พูดว่าดี"
+  },
+  {
+   "id": "stw-conv-0010",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "at-the-doctor",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Doctor: When did your stomach start to hurt?\nJoy: ___",
+   "choices": [
+    "Near my school.",
+    "Three times a day.",
+    "Because I ate a lot.",
+    "After lunch today."
+   ],
+   "answer": 3,
+   "explanation_th": "When ถามว่าเมื่อไร จึงตอบ After lunch today. (หลังอาหารเที่ยงวันนี้) ส่วน Because I ate a lot ใช้ตอบคำถาม Why"
+  },
+  {
+   "id": "stw-conv-0011",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offering-help",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Teacher: These boxes of balls are so heavy!\nTem: ___\nTeacher: Yes, please. Take this one.",
+   "choices": [
+    "Do you like ball games?",
+    "Are they your boxes?",
+    "Can you carry mine?",
+    "Shall I help you?"
+   ],
+   "answer": 3,
+   "explanation_th": "ครูตอบ Yes, please. ซึ่งใช้รับความช่วยเหลือ Tem จึงเสนอตัวช่วยว่า Shall I help you? ส่วน Can you carry mine? คือขอให้ครูช่วยถือของเรา"
+  },
+  {
+   "id": "stw-conv-0012",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offering-help",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Wan: Can I help you look for your cap?\nFilm: ___\nWan: OK. What colour is it?",
+   "choices": [
+    "No, I can't help you.",
+    "Oh, yes, please.",
+    "You're welcome, Wan.",
+    "I'm wearing it now."
+   ],
+   "answer": 1,
+   "explanation_th": "Wan ถามสีหมวกต่อ แสดงว่า Film รับความช่วยเหลือ จึงตอบ Oh, yes, please. ส่วน You're welcome ใช้ตอบเมื่อมีคนขอบคุณเรา"
+  },
+  {
+   "id": "stw-conv-0013",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "describing-people",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Bow: Which girl is your cousin?\nTar: ___\nBow: Oh, I see her. She's next to the goal.",
+   "choices": [
+    "The one with long hair.",
+    "She comes from Rayong.",
+    "She's my aunt's daughter.",
+    "Yes, she is my cousin."
+   ],
+   "answer": 0,
+   "explanation_th": "Which girl ถามว่าคนไหน ต้องบอกลักษณะให้มองหาได้ คือคนที่ผมยาว ส่วน She's my aunt's daughter อธิบายว่าเป็นญาติกันอย่างไร แต่ไม่ช่วยให้มองหาเจอ"
+  },
+  {
+   "id": "stw-conv-0014",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "describing-people",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Jo: What is the new player like?\nEarth: ___",
+   "choices": [
+    "He likes basketball a lot.",
+    "He would like some water.",
+    "He's friendly and funny.",
+    "He's waiting at the gym."
+   ],
+   "answer": 2,
+   "explanation_th": "What is he like? ถามว่าเขาเป็นคนอย่างไร จึงตอบนิสัยว่าเป็นมิตรและตลก like ในคำถามนี้ไม่ได้แปลว่าชอบ จึงไม่ตอบว่า He likes ..."
+  },
+  {
+   "id": "stw-conv-0015",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "accepting-an-apology",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Max: I'm so sorry I'm late for practice.\nCoach: ___\nMax: Thank you. It won't happen again.",
+   "choices": [
+    "Yes, please. Come early.",
+    "That's OK. Go and warm up.",
+    "You're welcome. Sit down.",
+    "Congratulations! Well done."
+   ],
+   "answer": 1,
+   "explanation_th": "That's OK ใช้ตอบรับคำขอโทษ แล้วโค้ชบอกให้ไปอบอุ่นร่างกาย ส่วน You're welcome ใช้ตอบคำขอบคุณ ไม่ใช่คำขอโทษ"
+  },
+  {
+   "id": "stw-conv-0016",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "accepting-an-apology",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Kate: Oh, sorry! Did I step on your foot?\nPan: ___",
+   "choices": [
+    "It's all right. It doesn't hurt.",
+    "You're welcome, Kate.",
+    "Yes, please. Thank you.",
+    "That's a good idea."
+   ],
+   "answer": 0,
+   "explanation_th": "It's all right แปลว่าไม่เป็นไร ใช้ตอบคำขอโทษ และบอกว่าไม่เจ็บ ส่วน You're welcome ใช้ตอบคำขอบคุณ"
+  },
+  {
+   "id": "stw-conv-0017",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "implied-meaning",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Gun: The lake looks nice. Let's swim!\nBeam: Look at that sign. It says \"Danger! Crocodiles!\"\nWhat does Beam mean?",
+   "choices": [
+    "They should look for crocodiles.",
+    "The lake is too cold to swim in.",
+    "Gun can't read the sign.",
+    "They should not swim there."
+   ],
+   "answer": 3,
+   "explanation_th": "ป้ายเตือนว่ามีจระเข้ อันตราย Beam จึงหมายความว่าไม่ควรว่ายน้ำที่นี่ ไม่ได้ชวนไปหาจระเข้"
+  },
+  {
+   "id": "stw-conv-0018",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "implied-meaning",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Ken: Can I borrow your tennis racket at four o'clock?\nLin: Oh, I have a match at four.\nWhat does Lin mean?",
+   "choices": [
+    "Ken can play in her match.",
+    "Ken can have the racket at four.",
+    "She needs the racket herself.",
+    "She doesn't have a racket."
+   ],
+   "answer": 2,
+   "explanation_th": "Lin มีแข่งตอนสี่โมงพอดี จึงหมายความว่าต้องใช้ไม้เอง ให้ยืมไม่ได้ เธอมีไม้อยู่แล้ว เพราะ Ken มาขอยืมไม้ของเธอ"
+  },
+  {
+   "id": "stw-gram-0009",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Our sports teacher ___ a whistle around his neck every day.",
+   "choices": [
+    "wear",
+    "wears",
+    "wearing",
+    "are wearing"
+   ],
+   "answer": 1,
+   "explanation_th": "every day คือทำเป็นประจำ และครูมีคนเดียว กริยาจึงเติม s เป็น wears ส่วน wear ใช้กับประธานหลายคน"
+  },
+  {
+   "id": "stw-gram-0010",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "demonstratives",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Look at ___ ducks over there on the lake!",
+   "choices": [
+    "this",
+    "that",
+    "it",
+    "those"
+   ],
+   "answer": 3,
+   "explanation_th": "ducks มีหลายตัวและอยู่ไกล (over there) จึงใช้ those ส่วน that ใช้กับของไกลแต่มีชิ้นเดียว"
+  },
+  {
+   "id": "stw-gram-0011",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-of-be",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The school garden ___ full of butterflies last week.",
+   "choices": [
+    "was",
+    "were",
+    "are",
+    "is"
+   ],
+   "answer": 0,
+   "explanation_th": "last week เป็นอดีต และ The school garden มีแห่งเดียว จึงใช้ was อย่าหลงใช้ were เพราะเห็นคำว่า butterflies"
+  },
+  {
+   "id": "stw-gram-0012",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "___ your brother play football after school?",
+   "choices": [
+    "Is",
+    "Do",
+    "Does",
+    "Are"
+   ],
+   "answer": 2,
+   "explanation_th": "คำถามที่มีกริยา play และประธานคนเดียว (your brother) ใช้ Does นำหน้า ส่วน Do ใช้กับ you, we, they และ Is ใช้คู่กับ play ไม่ได้"
+  },
+  {
+   "id": "stw-gram-0013",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "demonstratives",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Can you see ___ kite high up in the sky? It's mine.",
+   "choices": [
+    "these",
+    "those",
+    "that",
+    "they"
+   ],
+   "answer": 2,
+   "explanation_th": "kite มีตัวเดียวและอยู่ไกลบนฟ้า จึงใช้ that ส่วน those ใช้กับของไกลหลายชิ้น"
+  },
+  {
+   "id": "stw-gram-0014",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-of-be",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My friends ___ late for scout practice last Tuesday.",
+   "choices": [
+    "were",
+    "was",
+    "are",
+    "is"
+   ],
+   "answer": 0,
+   "explanation_th": "last Tuesday เป็นอดีต และ My friends มีหลายคน จึงใช้ were ส่วน are ใช้กับหลายคนเหมือนกันแต่เป็นปัจจุบัน"
+  },
+  {
+   "id": "stw-gram-0015",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "quantifiers",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "There aren't ___ frogs in the pond this year. We saw only two.",
+   "choices": [
+    "much",
+    "many",
+    "a little",
+    "a lot"
+   ],
+   "answer": 1,
+   "explanation_th": "frogs นับได้ จึงใช้ many ส่วน much ใช้กับของนับไม่ได้ และ a lot ต้องมี of ก่อนคำนาม"
+  },
+  {
+   "id": "stw-gram-0016",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "object-pronouns",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We won the match, so the coach gave ___ some ice cream.",
+   "choices": [
+    "we",
+    "he",
+    "they",
+    "us"
+   ],
+   "answer": 3,
+   "explanation_th": "หลังกริยา gave ต้องใช้สรรพนามรูปกรรม คือ us (พวกเรา) ส่วน we ใช้เป็นประธานหน้ากริยา"
+  },
+  {
+   "id": "stw-gram-0017",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "A: Where are the boys?\nB: They ___ a hole for the new tree at the moment.",
+   "choices": [
+    "are digging",
+    "is digging",
+    "digging",
+    "digs"
+   ],
+   "answer": 0,
+   "explanation_th": "at the moment แปลว่าตอนนี้ และประธานคือ They จึงใช้ are digging ส่วน digging อย่างเดียวขาด are"
+  },
+  {
+   "id": "stw-gram-0018",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "quantifiers",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "I found ___ shells on the beach this morning. I have four of them in my bag.",
+   "choices": [
+    "a little",
+    "a few",
+    "much",
+    "any"
+   ],
+   "answer": 1,
+   "explanation_th": "shells นับได้และมีไม่กี่ชิ้น จึงใช้ a few ส่วน a little ใช้กับของนับไม่ได้ และ any มักใช้ในประโยคปฏิเสธหรือคำถาม"
+  },
+  {
+   "id": "stw-gram-0019",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "object-pronouns",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The rabbits are hungry. Can you feed ___, please?",
+   "choices": [
+    "they",
+    "their",
+    "them",
+    "it"
+   ],
+   "answer": 2,
+   "explanation_th": "rabbits มีหลายตัวและอยู่หลังกริยา feed จึงใช้ them ส่วน they ใช้เป็นประธาน และ it ใช้กับสัตว์ตัวเดียว"
+  },
+  {
+   "id": "stw-gram-0020",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Nid can't play with us now because she ___ her bike.",
+   "choices": [
+    "wash",
+    "washing",
+    "are washing",
+    "is washing"
+   ],
+   "answer": 3,
+   "explanation_th": "now บอกว่ากำลังล้างจักรยานอยู่ ใช้ is + washing คู่กับ she ส่วน are washing ใช้กับหลายคน"
+  },
+  {
+   "id": "stw-gram-0021",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "conjunctions",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "___ it was raining hard, the boys kept playing football.",
+   "choices": [
+    "Because",
+    "So",
+    "But",
+    "Although"
+   ],
+   "answer": 3,
+   "explanation_th": "ฝนตกหนักแต่ยังเล่นต่อ เป็นเรื่องขัดกัน จึงขึ้นต้นด้วย Although (ถึงแม้ว่า) ส่วน Because จะแปลว่าเล่นต่อเพราะฝนตก ซึ่งไม่สมเหตุผล และ But ใช้ขึ้นต้นแบบนี้ไม่ได้"
+  },
+  {
+   "id": "stw-gram-0022",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "gerund-after-preposition",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Thank you for ___ me carry the tent.",
+   "choices": [
+    "help",
+    "helped",
+    "helping",
+    "to help"
+   ],
+   "answer": 2,
+   "explanation_th": "for เป็นคำบุพบท กริยาที่ตามหลังต้องเติม ing จึงเป็น helping ส่วน to help วางหลัง for ไม่ได้"
+  },
+  {
+   "id": "stw-gram-0023",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "conjunctions",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "We waited under a big tree ___ the rain stopped, and then we walked home.",
+   "choices": [
+    "until",
+    "so",
+    "because",
+    "or"
+   ],
+   "answer": 0,
+   "explanation_th": "until แปลว่าจนกระทั่ง คือรอใต้ต้นไม้จนฝนหยุด ส่วน so แปลว่าดังนั้น แต่ฝนไม่ได้หยุดเพราะเรายืนรอ"
+  },
+  {
+   "id": "stw-gram-0024",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "gerund-after-preposition",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Before ___ into the pool, you must take a shower.",
+   "choices": [
+    "jump",
+    "jumping",
+    "jumped",
+    "to jump"
+   ],
+   "answer": 1,
+   "explanation_th": "หลัง Before ที่ไม่มีประธานตามมา ใช้กริยาเติม ing คือ jumping ส่วน jump และ to jump วางหลัง Before แบบนี้ไม่ได้"
+  },
+  {
+   "id": "stw-read-0011",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": "stw-read-P03",
+   "question": "When will the students make a bird house?",
+   "choices": [
+    "On Saturday morning",
+    "On Sunday morning",
+    "On Saturday afternoon",
+    "On Sunday afternoon"
+   ],
+   "answer": 2,
+   "explanation_th": "ตารางวันเสาร์เขียนว่า 14.00 Make a bird house คือบ่ายสองโมงวันเสาร์ ส่วนเช้าวันอาทิตย์เป็นการดูนก ไม่ใช่ทำบ้านนก"
+  },
+  {
+   "id": "stw-read-0012",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P03",
+   "question": "What does \"food and tent included\" mean?",
+   "choices": [
+    "You don't pay more for them.",
+    "You must bring them from home.",
+    "You can buy them at the camp.",
+    "You have to share them with teachers."
+   ],
+   "answer": 0,
+   "explanation_th": "included แปลว่ารวมอยู่ในราคา 300 บาทแล้ว จึงไม่ต้องจ่ายเพิ่ม และในรายการของที่ต้องเอามาไม่มีอาหารกับเต็นท์"
+  },
+  {
+   "id": "stw-read-0013",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P03",
+   "question": "What is the weather at the camp probably like at night?",
+   "choices": [
+    "Hot",
+    "Sunny",
+    "Snowy",
+    "Cool"
+   ],
+   "answer": 3,
+   "explanation_th": "ประกาศให้เอา warm clothes for the night (เสื้อผ้าอุ่น ๆ สำหรับกลางคืน) มา แสดงว่ากลางคืนอากาศเย็น ส่วนหมวกใช้กันแดดตอนกลางวัน"
+  },
+  {
+   "id": "stw-read-0014",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P03",
+   "question": "What should students do if they really want to go to the camp?",
+   "choices": [
+    "Call the school at night",
+    "Write their names soon",
+    "Wait until next month",
+    "Buy their own tents"
+   ],
+   "answer": 1,
+   "explanation_th": "รับแค่ 40 คน และปีที่แล้วเต็มภายในสองวัน จึงควรรีบลงชื่อ ถ้ารอถึงเดือนหน้าอาจไม่มีที่ว่าง"
+  },
+  {
+   "id": "stw-read-0015",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P03",
+   "question": "Jib is eight years old and loves birds. Why can't she join the camp?",
+   "choices": [
+    "She is too young.",
+    "She has no bird house.",
+    "It is only for boys.",
+    "She doesn't have a phone."
+   ],
+   "answer": 0,
+   "explanation_th": "ค่ายรับเด็กอายุ 10 ถึง 12 ปี Jib อายุ 8 ปีจึงเด็กเกินไป เรื่องโทรศัพท์ไม่ใช่ปัญหา เพราะค่ายไม่ให้เอามาอยู่แล้ว"
+  },
+  {
+   "id": "stw-read-0016",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": "stw-read-P04",
+   "question": "Who helped Nam practise every evening?",
+   "choices": [
+    "Her football coach",
+    "Her best friend",
+    "Some tall boys",
+    "Her grandfather"
+   ],
+   "answer": 3,
+   "explanation_th": "ย่อหน้า 2 บอกว่า Her grandfather kicked the ball คือตาหรือปู่ช่วยเตะบอลให้ฝึก ส่วนโค้ชปรากฏในวันแข่งเท่านั้น"
+  },
+  {
+   "id": "stw-read-0017",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P04",
+   "question": "Why did Nam play in the big match?",
+   "choices": [
+    "She was the tallest player.",
+    "The goalkeeper was hurt.",
+    "The boys asked for her help.",
+    "Her grandfather called the coach."
+   ],
+   "answer": 1,
+   "explanation_th": "ผู้รักษาประตูของทีมเจ็บมือ (hurt his hand) โค้ชจึงให้ Nam ลงแทน เธอเป็นเด็กที่ตัวเล็กที่สุด ไม่ใช่สูงที่สุด"
+  },
+  {
+   "id": "stw-read-0018",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P04",
+   "question": "The words \"Her heart was beating fast\" show that Nam felt ___.",
+   "choices": [
+    "nervous",
+    "bored",
+    "sleepy",
+    "lazy"
+   ],
+   "answer": 0,
+   "explanation_th": "หัวใจเต้นเร็วก่อนลงแข่งนัดสำคัญแสดงว่าตื่นเต้นกังวล ใช้ nervous ส่วน bored แปลว่าเบื่อ หัวใจไม่เต้นเร็ว"
+  },
+  {
+   "id": "stw-read-0019",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P04",
+   "question": "How did the boys probably feel about Nam at the end?",
+   "choices": [
+    "They were angry with her.",
+    "They were afraid of her.",
+    "They were proud of her.",
+    "They were bored with her."
+   ],
+   "answer": 2,
+   "explanation_th": "เด็กผู้ชายวิ่งมาแบก Nam ขึ้นบ่า แสดงว่าภูมิใจในตัวเธอ ต่างจากตอนแรกที่เคยหัวเราะเยาะ"
+  },
+  {
+   "id": "stw-read-0020",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P04",
+   "question": "What is the lesson of this story?",
+   "choices": [
+    "Only tall people can play well.",
+    "Never play sports with boys.",
+    "Football is a dangerous game.",
+    "Practice can make you better."
+   ],
+   "answer": 3,
+   "explanation_th": "Nam ฝึกทุกเย็นจนรับลูกสำคัญได้ เรื่องจึงสอนว่าการฝึกฝนทำให้เก่งขึ้น และ Nam ตัวเล็กแต่เล่นได้ดี ข้อที่ว่าต้องตัวสูงจึงผิด"
+  },
+  {
+   "id": "stw-read-0021",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": "stw-read-P05",
+   "question": "What lives in the box?",
+   "choices": [
+    "Rats",
+    "Worms",
+    "Birds",
+    "Rabbits"
+   ],
+   "answer": 1,
+   "explanation_th": "ย่อหน้าแรกบอกว่า It is our worm farm! ในกล่องจึงเป็นไส้เดือน ส่วนหนู (rats) คือสัตว์ที่นักเรียนไม่อยากให้มา"
+  },
+  {
+   "id": "stw-read-0022",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P05",
+   "question": "Why don't the students put meat in the box?",
+   "choices": [
+    "It costs too much money.",
+    "The worms can't find it.",
+    "The cook needs it for lunch today.",
+    "It smells and brings rats."
+   ],
+   "answer": 3,
+   "explanation_th": "หลังคำว่า because ในย่อหน้า 2 บอกว่าเนื้อมีกลิ่นเหม็นและทำให้หนูมา ในเรื่องไม่ได้พูดถึงราคาของเนื้อ"
+  },
+  {
+   "id": "stw-read-0023",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P05",
+   "question": "Some students said \"Yuck!\" because they thought the worms were ___.",
+   "choices": [
+    "cute",
+    "tasty",
+    "horrible",
+    "clever"
+   ],
+   "answer": 2,
+   "explanation_th": "พวกเขาพูด Yuck! แล้ววิ่งหนี แสดงว่ารู้สึกขยะแขยง จึงใกล้กับ horrible (น่าเกลียด แย่มาก) ถ้าคิดว่าน่ารัก (cute) คงไม่วิ่งหนี"
+  },
+  {
+   "id": "stw-read-0024",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P05",
+   "question": "Why are the tomatoes probably so big?",
+   "choices": [
+    "The soil is very good.",
+    "The cook waters them.",
+    "They grow in the box.",
+    "The tools are very old."
+   ],
+   "answer": 0,
+   "explanation_th": "นักเรียนใช้ดินจากไส้เดือนในสวน แล้วมะเขือเทศก็ลูกใหญ่ จึงเดาได้ว่าเพราะดินดี มะเขือเทศปลูกในสวน ไม่ได้ปลูกในกล่อง"
+  },
+  {
+   "id": "stw-read-0025",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P05",
+   "question": "What do students think about the worm farm now?",
+   "choices": [
+    "They are afraid of it.",
+    "Many of them like it.",
+    "They want to close it.",
+    "Nobody cares about it."
+   ],
+   "answer": 1,
+   "explanation_th": "ตอนนี้มีรายชื่อยาวของนักเรียนที่อยากให้อาหารไส้เดือน แสดงว่าหลายคนชอบ ส่วนความกลัวเป็นความรู้สึกในตอนแรก"
+  },
+  {
+   "id": "stw-read-0026",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": "stw-read-P06",
+   "question": "What did Pim's kite look like?",
+   "choices": [
+    "A fish",
+    "A dragon",
+    "A hat",
+    "A tree"
+   ],
+   "answer": 0,
+   "explanation_th": "Pim เขียนว่า Mine was a green fish คือว่าวของเธอเป็นรูปปลาสีเขียว ส่วนมังกรเป็นว่าวของ Big"
+  },
+  {
+   "id": "stw-read-0027",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P06",
+   "question": "Why did Pim think \"Oh no\" in the morning?",
+   "choices": [
+    "It was raining hard.",
+    "She got up too late.",
+    "There was no wind.",
+    "Her kite was broken."
+   ],
+   "answer": 2,
+   "explanation_th": "ต้นไม้ไม่ไหวเลยแสดงว่าไม่มีลม จึงกลัวว่าว่าวจะไม่ขึ้น เธอตื่นหกโมงเช้า ไม่ได้ตื่นสาย และไม่มีการพูดถึงฝน"
+  },
+  {
+   "id": "stw-read-0028",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "stw-read-P06",
+   "question": "What does \"I didn't mind at all\" mean in the last paragraph?",
+   "choices": [
+    "I was very angry.",
+    "It was not a problem.",
+    "I could not remember it.",
+    "I didn't eat anything."
+   ],
+   "answer": 1,
+   "explanation_th": "ข้าวเย็นแล้วแต่ Pim สนุกมาก didn't mind จึงแปลว่าไม่ถือสา ไม่เป็นปัญหา และเธอกินข้าว เพราะเขียนว่า when we ate it"
+  },
+  {
+   "id": "stw-read-0029",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P06",
+   "question": "How did Big's feelings change during the day?",
+   "choices": [
+    "From happy to sad",
+    "From scared to angry",
+    "From excited to bored",
+    "From sad to happy"
+   ],
+   "answer": 3,
+   "explanation_th": "ตอนว่าวตก Big ก้มมองพื้นและเงียบ แสดงว่าเสียใจ ต่อมาว่าวขึ้นสูงสุดและเขาหัวเราะไม่หยุด จึงเปลี่ยนจากเศร้าเป็นมีความสุข"
+  },
+  {
+   "id": "stw-read-0030",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "stw-read-P06",
+   "question": "What is the best title for this diary page?",
+   "choices": [
+    "How to Make a Big Kite",
+    "A Cold Lunch at School",
+    "The Wind Came at Last",
+    "The Day I Lost My Hat"
+   ],
+   "answer": 2,
+   "explanation_th": "เรื่องเล่าว่าตอนแรกไม่มีลม ว่าวไม่ขึ้น แล้วในที่สุดลมก็มา ส่วนข้าวเย็นกับหมวกปลิวเป็นแค่รายละเอียดเล็ก ๆ ไม่คลุมทั้งเรื่อง"
+  },
+  {
+   "id": "stw-voc-0007",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "family",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Grandma has five ___: my two sisters, my two cousins and me.",
+   "choices": [
+    "parents",
+    "grandparents",
+    "grandchildren",
+    "husbands"
+   ],
+   "answer": 2,
+   "explanation_th": "หลานของยายคือ grandchildren ส่วน grandparents คือปู่ย่าตายาย ซึ่งสลับด้านกัน"
+  },
+  {
+   "id": "stw-voc-0008",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "kitchen-objects",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Please boil some water in the ___. I want to make hot chocolate.",
+   "choices": [
+    "kettle",
+    "fridge",
+    "basket",
+    "fork"
+   ],
+   "answer": 0,
+   "explanation_th": "ต้มน้ำใช้ kettle (กาต้มน้ำ) ส่วน fridge คือตู้เย็น ทำให้น้ำเย็น ไม่ใช่ทำให้เดือด"
+  },
+  {
+   "id": "stw-voc-0009",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "health",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "I ran in four races on Sports Day, and now my legs ___.",
+   "choices": [
+    "cough",
+    "hurt",
+    "sneeze",
+    "taste"
+   ],
+   "answer": 1,
+   "explanation_th": "วิ่งมากจนขาเจ็บ ใช้ hurt (เจ็บ) ส่วน cough (ไอ) และ sneeze (จาม) เป็นอาการของคนเป็นหวัด ไม่ใช้กับขา"
+  },
+  {
+   "id": "stw-voc-0010",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "food",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "We were very thirsty after the match, so we drank some orange ___.",
+   "choices": [
+    "peel",
+    "cake",
+    "seeds",
+    "juice"
+   ],
+   "answer": 3,
+   "explanation_th": "หิวน้ำและมีคำว่า drank (ดื่ม) จึงเป็น orange juice (น้ำส้ม) ส่วน peel คือเปลือก ดื่มไม่ได้"
+  },
+  {
+   "id": "stw-voc-0011",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "family",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Dan and Meena got married ten years ago. Meena is Dan's ___.",
+   "choices": [
+    "sister",
+    "daughter",
+    "mother",
+    "wife"
+   ],
+   "answer": 3,
+   "explanation_th": "got married คือแต่งงานกัน Meena จึงเป็นภรรยา (wife) ของ Dan ส่วน daughter คือลูกสาว"
+  },
+  {
+   "id": "stw-voc-0012",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "health",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Wash the small cut on your knee and then put a ___ on it.",
+   "choices": [
+    "plaster",
+    "fever",
+    "cough",
+    "headache"
+   ],
+   "answer": 0,
+   "explanation_th": "มีแผลเล็ก ๆ ที่เข่า ล้างแล้วต้องติด plaster (พลาสเตอร์ปิดแผล) ส่วน fever (ไข้) cough (อาการไอ) และ headache (ปวดหัว) เป็นอาการป่วย เอามาติดแผลไม่ได้"
+  },
+  {
+   "id": "stw-voc-0013",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "kitchen-objects",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Put the ice cream in the ___ now, or it will melt.",
+   "choices": [
+    "cupboard",
+    "freezer",
+    "oven",
+    "sink"
+   ],
+   "answer": 1,
+   "explanation_th": "ไม่ให้ไอศกรีมละลายต้องแช่ใน freezer (ช่องแช่แข็ง) ส่วน cupboard คือตู้เก็บของที่ไม่เย็น และ oven คือเตาอบ ยิ่งทำให้ละลาย"
+  },
+  {
+   "id": "stw-voc-0014",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "personality",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Korn jumped into the deep river to save a puppy. Everyone said he was very ___.",
+   "choices": [
+    "shy",
+    "lazy",
+    "brave",
+    "polite"
+   ],
+   "answer": 2,
+   "explanation_th": "กระโดดลงน้ำลึกไปช่วยลูกหมาแสดงว่ากล้าหาญ ใช้ brave ส่วน polite แปลว่าสุภาพ เป็นเรื่องดีเหมือนกันแต่ไม่เกี่ยวกับการกระโดดไปช่วย"
+  },
+  {
+   "id": "stw-voc-0015",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "personality",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Fai shares her snacks with everyone and gives her toys to younger children. She is ___.",
+   "choices": [
+    "generous",
+    "greedy",
+    "nervous",
+    "funny"
+   ],
+   "answer": 0,
+   "explanation_th": "ชอบแบ่งปันให้คนอื่นคือใจกว้าง ใช้ generous ส่วน greedy แปลว่าโลภ อยากได้คนเดียว ซึ่งตรงกันข้าม"
+  },
+  {
+   "id": "stw-voc-0016",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "food",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "These bananas are still green and hard. They are not ___ yet, so wait a few days.",
+   "choices": [
+    "raw",
+    "dry",
+    "spicy",
+    "ripe"
+   ],
+   "answer": 3,
+   "explanation_th": "กล้วยยังเขียวและแข็งคือยังไม่สุก ผลไม้สุกใช้ ripe ส่วน raw แปลว่าดิบ ถ้าใส่หลัง not จะกลายเป็นไม่ดิบ ซึ่งผิดความหมาย"
+  },
+  {
+   "id": "stw-voc-0017",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The school trip was called off because of the storm, so we all stayed at home.\nWhat does \"was called off\" mean?",
+   "choices": [
+    "was very noisy",
+    "started early",
+    "did not happen",
+    "ended very late"
+   ],
+   "answer": 2,
+   "explanation_th": "มีพายุและทุกคนอยู่บ้าน แสดงว่าทริปถูกยกเลิก called off จึงแปลว่าไม่ได้จัด ไม่ได้เกี่ยวกับการเรียกหรือเสียงดัง"
+  },
+  {
+   "id": "stw-voc-0018",
+   "level": "m1-satriwit",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The kitten was lost for three days. It was starving, so it finished a big bowl of food at once.\nWhat does \"starving\" mean?",
+   "choices": [
+    "very wet",
+    "very hungry",
+    "very sleepy",
+    "very dirty"
+   ],
+   "answer": 1,
+   "explanation_th": "ลูกแมวกินอาหารชามใหญ่หมดทันที แสดงว่าหิวมาก starving จึงแปลว่าหิวมาก ถึงแมวที่หลงทางอาจตัวเปื้อน แต่ very dirty ไม่ใช่เหตุผลที่กินหมด"
   }
  ]
 }

@@ -11,6 +11,30 @@
    "type": "reading",
    "title": "The Boy in the Photo",
    "text": "Last Sunday, Pun went to a small museum with his grandfather. Pun did not want to go because he thought museums were boring. He sat down near the door and looked at his phone.\n\nThen his grandfather pointed to an old photo on the wall. It showed a group of boys in school uniform with a silver cup.\n\n\"Look at the tall boy in the back row,\" he said with a smile. \"He could run faster than anyone in the school.\"\n\nPun looked at the photo, and then he looked at his grandfather. The tall boy and Grandpa had the same ears and the same smile!\n\nPun put his phone away. He asked question after question, and they stayed until the museum closed. On the way home, Pun said, \"Grandpa, can we come back next Sunday?\""
+  },
+  {
+   "id": "skn-cloze-P02",
+   "type": "cloze",
+   "title": "The Last Stop",
+   "text": "Last Saturday, Fern took a bus to the science museum to meet her cousin. The bus left (1) ___ nine o'clock. Fern was very tired, and she (2) ___ asleep in her seat. When she woke up, the bus was at the last stop!\n\nFern wanted to call her cousin, (3) ___ her phone had no battery. The driver was very kind. \"Don't worry,\" he said. \"This bus goes back to the museum in five minutes.\"\n\nThe trip back was (4) ___ than the first trip because there were not many cars on the road. Fern's cousin was still at the museum door. He laughed at her story. \"Next time,\" he said, \"I want (5) ___ with you!\""
+  },
+  {
+   "id": "skn-cloze-P03",
+   "type": "cloze",
+   "title": "A Letter from Science Camp",
+   "text": "Dear Grandpa,\n\nScience camp is great! We are busy all day. (1) ___ the morning, we study plants, and after lunch we build things.\n\nYesterday we (2) ___ small boats from plastic bottles. Then we had a race on the pond. My boat went down to the bottom (3) ___ it had a hole in it. Everyone laughed, and I laughed too. Ton's boat was the (4) ___ of all. It crossed the pond in only ten seconds!\n\nIt is dark now, and the sky is clear. In a few minutes, we are going outside (5) ___ at the stars. I will tell you more on Sunday.\n\nLove,\nPalm"
+  },
+  {
+   "id": "skn-read-P02",
+   "type": "reading",
+   "title": "Notice: The Book Boat",
+   "text": "THE BOOK BOAT IS COMING!\n\nThe city library has a new boat full of books. It stops at three places along the river every Saturday in June.\n\nTemple Pier: 9:00 - 10:30 a.m.\nMarket Pier: 11:00 a.m. - 12:30 p.m.\nPark Pier: 2:00 - 4:00 p.m.\n\n- Children can borrow two books, and adults can borrow four.\n- Bring your library card. No card? You can make one on the boat for free. Just bring a photo.\n- Please bring your books back to the boat the next Saturday.\n- There is a story hour for small children at Park Pier at 2:30 p.m.\n- The boat does not come when it rains hard. Please check the library website before you leave home."
+  },
+  {
+   "id": "skn-read-P03",
+   "type": "reading",
+   "title": "The Green Bag",
+   "text": "On Friday evening, Tar got on a crowded train with his science project. It was a paper volcano in a green bag. He put the bag on the floor and talked to his friend all the way home.\n\nAt home, Tar opened the bag. There was no volcano! He found some old running shoes, a towel and a library card with a woman's name on it. Tar's face turned white. The science fair was the next morning!\n\nHis mother called the library, and the librarian phoned the woman. Half an hour later, someone knocked on the door. It was a grey-haired woman with a green bag in her hand.\n\n\"I run in the park every evening,\" she said, laughing. \"Tonight I opened my bag and found a mountain!\"\n\nThe next day, there was a big label on Tar's bag. It said, \"TAR'S VOLCANO. NOT SHOES!\""
   }
  ],
  "questions": [
@@ -583,6 +607,1146 @@
    ],
    "answer": 2,
    "explanation_th": "ตอนแรกเขาเบื่อและนั่งดูโทรศัพท์ แต่ตอนท้ายเขาถามไม่หยุดและอยากกลับมาอีก แสดงว่าสนใจแล้ว ข้ออื่นเริ่มด้วยความรู้สึกที่ไม่ตรงกับย่อหน้าแรก"
+  },
+  {
+   "id": "skn-cloze-0006",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-cloze-P02",
+   "question": "(1)",
+   "choices": [
+    "in",
+    "on",
+    "at",
+    "to"
+   ],
+   "answer": 2,
+   "explanation_th": "หน้าเวลาเป็นนาฬิกาใช้ at (at nine o'clock) ส่วน on ใช้กับวัน และ in ใช้กับเดือน ปี หรือช่วงของวัน"
+  },
+  {
+   "id": "skn-cloze-0007",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-cloze-P02",
+   "question": "(2)",
+   "choices": [
+    "fall",
+    "falls",
+    "felt",
+    "fell"
+   ],
+   "answer": 3,
+   "explanation_th": "fall asleep แปลว่า \"หลับไป\" เรื่องเกิดเมื่อวันเสาร์ที่แล้วจึงใช้อดีต fell ส่วน felt สะกดคล้ายกันแต่เป็นอดีตของ feel (รู้สึก)"
+  },
+  {
+   "id": "skn-cloze-0008",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "conjunctions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-cloze-P02",
+   "question": "(3)",
+   "choices": [
+    "but",
+    "so",
+    "or",
+    "because"
+   ],
+   "answer": 0,
+   "explanation_th": "อยากโทรหา \"แต่\" แบตเตอรี่หมด สองส่วนขัดกันจึงใช้ but ส่วน because ผิด เพราะแบตหมดไม่ใช่เหตุผลที่ทำให้อยากโทร"
+  },
+  {
+   "id": "skn-cloze-0009",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "comparison",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-cloze-P02",
+   "question": "(4)",
+   "choices": [
+    "quick",
+    "quicker",
+    "quickest",
+    "more quicker"
+   ],
+   "answer": 1,
+   "explanation_th": "มี than แสดงว่าเทียบสองเที่ยว จึงใช้ quicker ส่วน more quicker ผิดเพราะใช้ more กับ -er ซ้ำกัน"
+  },
+  {
+   "id": "skn-cloze-0010",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "infinitive",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-cloze-P02",
+   "question": "(5)",
+   "choices": [
+    "go",
+    "going",
+    "to go",
+    "went"
+   ],
+   "answer": 2,
+   "explanation_th": "want + to + กริยาช่องที่ 1 จึงเป็น want to go ส่วน go เฉย ๆ ผิดเพราะขาด to ซึ่งภาษาไทยพูดว่า \"อยากไป\" โดยไม่มีคำนี้"
+  },
+  {
+   "id": "skn-cloze-0011",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-cloze-P03",
+   "question": "(1)",
+   "choices": [
+    "In",
+    "On",
+    "At",
+    "To"
+   ],
+   "answer": 0,
+   "explanation_th": "พูดว่า \"ตอนเช้า\" ใช้ In the morning ส่วน On ใช้เมื่อมีชื่อวันด้วย เช่น on Monday morning และ At ใช้กับเวลาเป็นนาฬิกา"
+  },
+  {
+   "id": "skn-cloze-0012",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-cloze-P03",
+   "question": "(2)",
+   "choices": [
+    "make",
+    "makes",
+    "making",
+    "made"
+   ],
+   "answer": 3,
+   "explanation_th": "Yesterday เป็นอดีต จึงใช้ made ซึ่งเป็นอดีตของ make ส่วน making ใช้คนเดียวเป็นกริยาหลักไม่ได้"
+  },
+  {
+   "id": "skn-cloze-0013",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "conjunctions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-cloze-P03",
+   "question": "(3)",
+   "choices": [
+    "so",
+    "because",
+    "but",
+    "or"
+   ],
+   "answer": 1,
+   "explanation_th": "เรือจมเป็นผล มีรูเป็นสาเหตุ คำที่อยู่หน้าสาเหตุคือ because ส่วน so ต้องอยู่หน้าผล จึงสลับกัน"
+  },
+  {
+   "id": "skn-cloze-0014",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "comparison",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-cloze-P03",
+   "question": "(4)",
+   "choices": [
+    "fast",
+    "faster",
+    "fastest",
+    "most fast"
+   ],
+   "answer": 2,
+   "explanation_th": "the ... of all แปลว่า \"ที่สุดในทั้งหมด\" จึงใช้ fastest ส่วน most fast ผิดเพราะคำสั้นเติม -est ได้เลย ไม่ใช้ most"
+  },
+  {
+   "id": "skn-cloze-0015",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "cloze",
+   "topic": "infinitive",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-cloze-P03",
+   "question": "(5)",
+   "choices": [
+    "look",
+    "looked",
+    "for look",
+    "to look"
+   ],
+   "answer": 3,
+   "explanation_th": "บอกจุดประสงค์ว่าออกไป \"เพื่อดู\" ใช้ to + กริยาช่องที่ 1 คือ to look ส่วน for look ผิด แม้ for จะแปลว่า \"เพื่อ\" แต่ตามด้วยกริยาแบบนี้ไม่ได้"
+  },
+  {
+   "id": "skn-conv-0006",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-for-help",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Tourist: Excuse me. ___\nPloy: Yes, of course. It's on River Road, next to the big bank.",
+   "choices": [
+    "Could you tell me what time it is?",
+    "Could you take a photo of my family?",
+    "Could you tell me your name, please?",
+    "Could you tell me where the museum is?"
+   ],
+   "answer": 3,
+   "explanation_th": "Ploy บอกที่ตั้ง (อยู่บนถนน ข้างธนาคาร) แสดงว่านักท่องเที่ยวถามทาง ถ้าถามเวลา คำตอบต้องเป็นเวลา ไม่ใช่สถานที่"
+  },
+  {
+   "id": "skn-conv-0007",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "apologising",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Boy: Oh no! I stepped on your foot. ___\nWoman: That's OK. It doesn't hurt.",
+   "choices": [
+    "You're so kind.",
+    "I'm very sorry.",
+    "You're welcome.",
+    "I'm fine, thanks."
+   ],
+   "answer": 1,
+   "explanation_th": "เหยียบเท้าคนอื่นต้องขอโทษ และผู้หญิงตอบว่าไม่เป็นไร จึงเป็น I'm very sorry ส่วน You're welcome ใช้ตอบคำขอบคุณ"
+  },
+  {
+   "id": "skn-conv-0008",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "encouraging",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Ben: I got only four points in the science test. I feel terrible.\nMay: ___ I'm sure you'll do better next time.",
+   "choices": [
+    "Well done!",
+    "Hurry up!",
+    "Cheer up!",
+    "Watch out!"
+   ],
+   "answer": 2,
+   "explanation_th": "Cheer up! แปลว่า \"ร่าเริงหน่อย อย่าเศร้าเลย\" ใช้ปลอบเพื่อน ส่วน Well done! แปลว่า \"ทำได้ดีมาก\" ใช้เมื่อเพื่อนทำสำเร็จ"
+  },
+  {
+   "id": "skn-conv-0009",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "idioms",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Ice: Do you often take a boat to school?\nPat: No, only once in a blue moon.\nWhat does Pat mean?",
+   "choices": [
+    "She almost never goes by boat.",
+    "She goes by boat every night.",
+    "She goes by boat once a month.",
+    "She has never been on a boat."
+   ],
+   "answer": 0,
+   "explanation_th": "once in a blue moon เป็นสำนวน แปลว่า \"นาน ๆ ที แทบไม่เคย\" ไม่ได้แปลว่าเดือนละครั้ง และยังเคยนั่งบ้าง จึงไม่ใช่ never"
+  },
+  {
+   "id": "skn-conv-0010",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "idioms",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Art: Are you coming to the robot show with us?\nBo: Sorry, I'm feeling under the weather. I need to rest at home.\nWhat does Bo mean?",
+   "choices": [
+    "He is feeling a little sick.",
+    "He thinks it is going to rain.",
+    "He does not like hot weather.",
+    "He has seen the show before."
+   ],
+   "answer": 0,
+   "explanation_th": "under the weather เป็นสำนวน แปลว่า \"ไม่ค่อยสบาย\" จึงต้องพักที่บ้าน ไม่ได้พูดถึงฝนหรืออากาศจริง ๆ"
+  },
+  {
+   "id": "skn-conv-0011",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "encouraging",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Nok: I can't finish this paper bridge. It falls down every time!\nTeacher: ___ You're almost there. Try one more time.",
+   "choices": [
+    "Don't mention it!",
+    "Don't be late!",
+    "Don't touch it!",
+    "Don't give up!"
+   ],
+   "answer": 3,
+   "explanation_th": "ครูบอกให้ลองอีกครั้ง จึงพูดว่า Don't give up! (อย่ายอมแพ้) ส่วน Don't mention it! แปลว่า \"ไม่เป็นไร\" ใช้ตอบคำขอบคุณ"
+  },
+  {
+   "id": "skn-conv-0012",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Man: Could you move your bag, please? I'd like to sit down.\nGirl: ___\nMan: Thank you very much.",
+   "choices": [
+    "Yes, please. My bag is very heavy.",
+    "Of course. I'll put it on the floor.",
+    "No, thanks. I'm happy to stand here.",
+    "That's right. I bought this bag yesterday."
+   ],
+   "answer": 1,
+   "explanation_th": "ผู้ชายขอให้ย้ายกระเป๋าแล้วกล่าวขอบคุณ แสดงว่าเด็กผู้หญิงยอมย้ายให้ จึงตอบ Of course ส่วน Yes, please ใช้เมื่อมีคนเสนอจะช่วยเรา ไม่ใช่เมื่อเขาขอให้เราทำ"
+  },
+  {
+   "id": "skn-conv-0013",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Sister: Could you do me a favour?\nBrother: ___\nSister: Please post this letter for me on your way to school.",
+   "choices": [
+    "Yes, I did it yesterday.",
+    "Thanks, you're very kind.",
+    "Sure. What do you need?",
+    "No, I don't have one."
+   ],
+   "answer": 2,
+   "explanation_th": "do me a favour แปลว่า \"ช่วยอะไรหน่อย\" พี่น้องจึงตอบตกลงและถามว่าต้องการอะไร ส่วน Yes, I did it yesterday ผิดเพราะยังไม่รู้เลยว่าให้ช่วยเรื่องอะไร"
+  },
+  {
+   "id": "skn-conv-0014",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "apologising",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Kla: I'm so sorry. I lost your blue pen on the bus.\nJune: ___ I have many more at home.",
+   "choices": [
+    "You're welcome.",
+    "Yes, please.",
+    "Same to you.",
+    "Never mind."
+   ],
+   "answer": 3,
+   "explanation_th": "Never mind แปลว่า \"ไม่เป็นไร\" ใช้ตอบคนที่ขอโทษ ส่วน You're welcome แปลไทยคล้ายกันว่าไม่เป็นไร แต่ใช้ตอบคำขอบคุณเท่านั้น"
+  },
+  {
+   "id": "skn-conv-0015",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-for-help",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Student: Excuse me. ___\nLibrarian: Sure. Type its name here, and the computer will tell you the shelf number.",
+   "choices": [
+    "Can I help you with your computer?",
+    "Can you show me how to find a book?",
+    "Have you ever read this story before?",
+    "How many books can I take home today?"
+   ],
+   "answer": 1,
+   "explanation_th": "บรรณารักษ์สอนวิธีค้นชื่อหนังสือ แสดงว่านักเรียนขอให้ช่วยสอนวิธีหาหนังสือ ส่วน Can I help you เป็นคำพูดของคนที่จะช่วย ไม่ใช่คนขอความช่วยเหลือ"
+  },
+  {
+   "id": "skn-err-0006",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "demonstratives",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [Those] bridge [over] the river [is] very [long].",
+   "choices": [
+    "Those",
+    "over",
+    "is",
+    "long"
+   ],
+   "answer": 0,
+   "explanation_th": "bridge มีสะพานเดียว ต้องใช้ That ไม่ใช่ Those ส่วน is ถูกแล้วเพราะเข้ากับ bridge ที่เป็นเอกพจน์"
+  },
+  {
+   "id": "skn-err-0007",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [My] aunt and uncle [often] [goes] to work [by] boat.",
+   "choices": [
+    "My",
+    "often",
+    "goes",
+    "by"
+   ],
+   "answer": 2,
+   "explanation_th": "aunt and uncle คือสองคน จึงต้องใช้ go ไม่เติม es ส่วน by boat ถูกแล้ว แปลว่า \"โดยทางเรือ\""
+  },
+  {
+   "id": "skn-err-0008",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The science fair [starts] [in] 10 a.m. [on] Sunday [morning].",
+   "choices": [
+    "starts",
+    "in",
+    "on",
+    "morning"
+   ],
+   "answer": 1,
+   "explanation_th": "หน้าเวลาเป็นนาฬิกาใช้ at จึงต้องเป็น at 10 a.m. ส่วน on ถูกแล้วเพราะอยู่หน้าชื่อวัน Sunday"
+  },
+  {
+   "id": "skn-err-0009",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "demonstratives",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Please [put] [these] maps [on] [that] tables.",
+   "choices": [
+    "put",
+    "these",
+    "on",
+    "that"
+   ],
+   "answer": 3,
+   "explanation_th": "tables มีหลายตัว ต้องใช้ those ไม่ใช่ that ส่วน these ถูกแล้วเพราะ maps เป็นพหูพจน์"
+  },
+  {
+   "id": "skn-err-0010",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "modals",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? [Children] [can] [to borrow] four books [from] this library.",
+   "choices": [
+    "Children",
+    "can",
+    "to borrow",
+    "from"
+   ],
+   "answer": 2,
+   "explanation_th": "หลัง can ใช้กริยาช่องที่ 1 ได้เลย ไม่มี to จึงต้องเป็น can borrow ส่วน from ถูกแล้วเพราะ borrow ใช้คู่กับ from"
+  },
+  {
+   "id": "skn-err-0011",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "modals",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? You should [wearing] a helmet [when] you [ride] a bike [in] the city.",
+   "choices": [
+    "wearing",
+    "when",
+    "ride",
+    "in"
+   ],
+   "answer": 0,
+   "explanation_th": "หลัง should ใช้กริยาช่องที่ 1 ที่ไม่เติมอะไร จึงต้องเป็น should wear ส่วน ride ถูกแล้วเพราะประธานคือ you"
+  },
+  {
+   "id": "skn-err-0012",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The [new] station [is] very [different] [of] the old one.",
+   "choices": [
+    "new",
+    "is",
+    "different",
+    "of"
+   ],
+   "answer": 3,
+   "explanation_th": "different ใช้คู่กับ from คือ different from (แตกต่างจาก) ส่วน different ถูกแล้วเพราะเป็นคำคุณศัพท์อยู่หลัง is"
+  },
+  {
+   "id": "skn-err-0013",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The map [of] the city buses [are] [on] the wall [behind] you.",
+   "choices": [
+    "of",
+    "are",
+    "on",
+    "behind"
+   ],
+   "answer": 1,
+   "explanation_th": "ประธานตัวจริงคือ The map (แผ่นเดียว) ไม่ใช่ buses จึงต้องใช้ is ส่วน on the wall ถูกแล้ว แปลว่า \"บนผนัง\""
+  },
+  {
+   "id": "skn-err-0014",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "adverbs",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The driver stopped [sudden] [because] a dog [ran] [across] the road.",
+   "choices": [
+    "sudden",
+    "because",
+    "ran",
+    "across"
+   ],
+   "answer": 0,
+   "explanation_th": "คำนี้ขยายกริยา stopped (หยุดอย่างไร) จึงต้องเป็น suddenly ส่วน ran ถูกแล้ว เป็นอดีตของ run"
+  },
+  {
+   "id": "skn-err-0015",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "adverbs",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? My partner [did] the experiment very [good], so our teacher [was] [happy].",
+   "choices": [
+    "did",
+    "good",
+    "was",
+    "happy"
+   ],
+   "answer": 1,
+   "explanation_th": "คำนี้บอกว่าทำการทดลองได้ดีอย่างไร จึงต้องใช้ well ไม่ใช่ good ส่วน happy ถูกแล้วเพราะอยู่หลัง was และบอกความรู้สึกของครู"
+  },
+  {
+   "id": "skn-gram-0006",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Each student ___ a card with a photo on it.",
+   "choices": [
+    "have",
+    "are having",
+    "having",
+    "has"
+   ],
+   "answer": 3,
+   "explanation_th": "each แปลว่า \"แต่ละคน\" นับทีละหนึ่ง จึงเป็นเอกพจน์และใช้ has ส่วน have ใช้กับประธานหลายคน"
+  },
+  {
+   "id": "skn-gram-0007",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My brother and I ___ to the science lab every Monday.",
+   "choices": [
+    "goes",
+    "go",
+    "going",
+    "is going"
+   ],
+   "answer": 1,
+   "explanation_th": "My brother and I คือสองคน (เท่ากับ we) จึงใช้ go ไม่เติม es ส่วน goes ใช้กับคนเดียว เช่น My brother goes"
+  },
+  {
+   "id": "skn-gram-0008",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Dao ___ a strange blue bird on her way home last Monday.",
+   "choices": [
+    "saw",
+    "see",
+    "sees",
+    "seen"
+   ],
+   "answer": 0,
+   "explanation_th": "last Monday เป็นอดีต จึงใช้ saw ซึ่งเป็นช่องที่ 2 ของ see ส่วน seen เป็นช่องที่ 3 ใช้คนเดียวเป็นกริยาหลักไม่ได้"
+  },
+  {
+   "id": "skn-gram-0009",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We ___ the early bus yesterday, so we had to walk.",
+   "choices": [
+    "didn't caught",
+    "weren't catch",
+    "didn't catch",
+    "not caught"
+   ],
+   "answer": 2,
+   "explanation_th": "ปฏิเสธในอดีตใช้ didn't + กริยาช่องที่ 1 คือ didn't catch ส่วน didn't caught ผิดเพราะทำเป็นอดีตซ้ำสองที่"
+  },
+  {
+   "id": "skn-gram-0010",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "correct-sentence",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which sentence is correct?",
+   "choices": [
+    "There are many seats on this boat.",
+    "There is many seats on this boat.",
+    "There are many seat on this boat.",
+    "There have many seats on this boat."
+   ],
+   "answer": 0,
+   "explanation_th": "many ตามด้วยพหูพจน์ seats และใช้ There are ส่วน There have ผิด เพราะคำว่า \"มี\" แบบบอกว่ามีอยู่ใช้ there is/are ไม่ใช้ have"
+  },
+  {
+   "id": "skn-gram-0011",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "incorrect-sentence",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which sentence is NOT correct?",
+   "choices": [
+    "Nat is taller than his brother.",
+    "The museum is near the river.",
+    "I am agree with my teacher.",
+    "They took a taxi to the zoo."
+   ],
+   "answer": 2,
+   "explanation_th": "agree เป็นกริยาอยู่แล้ว ไม่ต้องมี am ต้องเป็น I agree with my teacher ส่วนอีกสามประโยคถูกแล้ว เช่น taller ใช้คู่กับ than"
+  },
+  {
+   "id": "skn-gram-0012",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "correct-sentence",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which question is correct?",
+   "choices": [
+    "Where does the train stop?",
+    "Where the train stops?",
+    "Where does the train stops?",
+    "Where do the train stop?"
+   ],
+   "answer": 0,
+   "explanation_th": "คำถามใช้ Where + does + ประธานเอกพจน์ + กริยาช่องที่ 1 ส่วน does ... stops ผิดเพราะมี s ซ้ำ และ do ใช้กับ the train ขบวนเดียวไม่ได้"
+  },
+  {
+   "id": "skn-gram-0013",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "incorrect-sentence",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which sentence is NOT correct?",
+   "choices": [
+    "Turn left at the big tree.",
+    "We had noodles for lunch.",
+    "She never eats on the train.",
+    "My father drive a red taxi."
+   ],
+   "answer": 3,
+   "explanation_th": "My father เป็นคนเดียว กริยาต้องเติม s เป็น drives ส่วน She never eats ถูกแล้ว เพราะมี s ที่กริยา"
+  },
+  {
+   "id": "skn-gram-0014",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "passive-voice",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "These days, robots ___ in many big factories to make cars.",
+   "choices": [
+    "are using",
+    "are used",
+    "is used",
+    "using"
+   ],
+   "answer": 1,
+   "explanation_th": "หุ่นยนต์ \"ถูกใช้\" ในโรงงาน จึงใช้ are + กริยาช่องที่ 3 คือ are used ส่วน are using แปลว่าหุ่นยนต์เป็นผู้ใช้ และ is ใช้กับ robots หลายตัวไม่ได้"
+  },
+  {
+   "id": "skn-gram-0015",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "passive-voice",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The walls of the station ___ by two artists last week.",
+   "choices": [
+    "painted",
+    "were painted",
+    "was painted",
+    "were painting"
+   ],
+   "answer": 1,
+   "explanation_th": "กำแพง \"ถูกทาสี\" เมื่อสัปดาห์ก่อน และ The walls เป็นพหูพจน์ จึงใช้ were painted ส่วน was ใช้กับเอกพจน์ อย่าดูแค่คำว่า station ที่อยู่ใกล้"
+  },
+  {
+   "id": "skn-read-0006",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P02",
+   "question": "Where is the Book Boat at 11:30 a.m.?",
+   "choices": [
+    "At Temple Pier",
+    "At Market Pier",
+    "At Park Pier",
+    "At the city library"
+   ],
+   "answer": 1,
+   "explanation_th": "11:30 น. อยู่ในช่วง 11:00 - 12:30 ของ Market Pier ส่วน Temple Pier จบตั้งแต่ 10:30 แล้ว"
+  },
+  {
+   "id": "skn-read-0007",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P02",
+   "question": "What should you bring if you want a new library card?",
+   "choices": [
+    "Some money",
+    "Two books",
+    "A story",
+    "A photo"
+   ],
+   "answer": 3,
+   "explanation_th": "ประกาศบอกว่า Just bring a photo (แค่นำรูปถ่ายมา) ส่วนเงินไม่ต้องใช้ เพราะทำบัตรได้ for free"
+  },
+  {
+   "id": "skn-read-0008",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P02",
+   "question": "What is the notice mainly about?",
+   "choices": [
+    "The best way to travel along the river",
+    "How to build a boat for your family",
+    "When and where to use a library boat",
+    "A new story for small children"
+   ],
+   "answer": 2,
+   "explanation_th": "ทั้งประกาศบอกเวลา สถานที่ และวิธียืมหนังสือจากเรือห้องสมุด ส่วนนิทานสำหรับเด็กเล็กเป็นแค่จุดเดียวในประกาศ ไม่ใช่เรื่องหลัก"
+  },
+  {
+   "id": "skn-read-0009",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P02",
+   "question": "In the notice, \"for free\" means that you ___.",
+   "choices": [
+    "do not pay any money",
+    "do not have to wait",
+    "can take any book",
+    "can come every day"
+   ],
+   "answer": 0,
+   "explanation_th": "for free แปลว่า \"โดยไม่เสียเงิน\" ระวัง free อีกความหมายคือ \"ว่าง\" ซึ่งไม่เกี่ยวกับการทำบัตรในประกาศนี้"
+  },
+  {
+   "id": "skn-read-0010",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-read-P02",
+   "question": "It is raining hard on Saturday morning, and Mai wants to borrow a book from the boat. What should she do first?",
+   "choices": [
+    "Wait for the boat at Temple Pier",
+    "Look at the library website",
+    "Go to Park Pier in the afternoon",
+    "Get a new card on the boat"
+   ],
+   "answer": 1,
+   "explanation_th": "ถ้าฝนตกหนักเรือจะไม่มา และประกาศบอกให้ดูเว็บไซต์ก่อนออกจากบ้าน ถ้าไปรอที่ท่าเรือเลยอาจไปเก้อ"
+  },
+  {
+   "id": "skn-read-0011",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P03",
+   "question": "What was in the bag that Tar opened at home?",
+   "choices": [
+    "A paper volcano",
+    "A towel and a phone",
+    "Shoes, a towel and a card",
+    "Some books from the library"
+   ],
+   "answer": 2,
+   "explanation_th": "ในถุงมีรองเท้าวิ่ง ผ้าขนหนู และบัตรห้องสมุด ส่วนภูเขาไฟกระดาษไม่อยู่ในถุงนั้น และมีแค่บัตรห้องสมุด ไม่มีหนังสือ"
+  },
+  {
+   "id": "skn-read-0012",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P03",
+   "question": "What did Tar's mother do to help him?",
+   "choices": [
+    "She called the library.",
+    "She went to the park.",
+    "She made a new volcano.",
+    "She went back to the train."
+   ],
+   "answer": 0,
+   "explanation_th": "ในเรื่องบอกว่า His mother called the library ส่วนสวนสาธารณะเป็นที่ที่ผู้หญิงผมหงอกไปวิ่ง ไม่ใช่แม่ของ Tar"
+  },
+  {
+   "id": "skn-read-0013",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P03",
+   "question": "Why did Tar take the wrong bag home?",
+   "choices": [
+    "His friend gave him the wrong bag.",
+    "The librarian made a mistake.",
+    "He wanted a pair of running shoes.",
+    "The two bags looked the same."
+   ],
+   "answer": 3,
+   "explanation_th": "ผู้หญิงก็มีถุงสีเขียวเหมือนกัน และรถไฟคนแน่น Tar จึงหยิบผิด ส่วนบรรณารักษ์แค่ช่วยโทรศัพท์ทีหลัง ไม่ได้ทำผิดอะไร"
+  },
+  {
+   "id": "skn-read-0014",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P03",
+   "question": "\"Tar's face turned white\" shows that Tar was very ___.",
+   "choices": [
+    "proud",
+    "worried",
+    "sleepy",
+    "bored"
+   ],
+   "answer": 1,
+   "explanation_th": "หน้าซีดเพราะภูเขาไฟหายและงานวิทยาศาสตร์จะเริ่มเช้าวันต่อมา แสดงว่ากังวลมาก ไม่ใช่ง่วงหรือเบื่อ"
+  },
+  {
+   "id": "skn-read-0015",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-read-P03",
+   "question": "Why was there a big label on Tar's bag the next day?",
+   "choices": [
+    "He wanted to sell the old shoes.",
+    "He wanted to win a prize at the fair.",
+    "He wanted to thank the kind woman.",
+    "He didn't want to mix up bags again."
+   ],
+   "answer": 3,
+   "explanation_th": "ป้ายเขียนว่าเป็นภูเขาไฟ ไม่ใช่รองเท้า เพื่อไม่ให้สลับถุงกันอีก ส่วนรองเท้าเป็นของผู้หญิงคนนั้น Tar ไม่ได้จะขาย"
+  },
+  {
+   "id": "skn-voc-0006",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "confusing-words",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Put your train ticket in your pocket and don't ___ it.",
+   "choices": [
+    "loose",
+    "lose",
+    "lost",
+    "losing"
+   ],
+   "answer": 1,
+   "explanation_th": "lose แปลว่า \"ทำหาย\" และหลัง don't ใช้กริยาช่องที่ 1 ส่วน loose สะกดคล้ายกันแต่แปลว่า \"หลวม\" lost เป็นรูปอดีต และ losing เติม -ing จึงใช้หลัง don't ไม่ได้"
+  },
+  {
+   "id": "skn-voc-0007",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "clubs",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The science club will ___ in Room 12 after school today. Don't be late!",
+   "choices": [
+    "visit",
+    "greet",
+    "know",
+    "meet"
+   ],
+   "answer": 3,
+   "explanation_th": "meet ในที่นี้แปลว่า \"นัดประชุมหรือพบกัน\" ใช้กับชมรมได้ ส่วน visit แปลว่า \"ไปเยี่ยม\" ต้องมีคนหรือสถานที่ตามหลังทันที"
+  },
+  {
+   "id": "skn-voc-0008",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "library",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The ___ at our library helps us find the books we want.",
+   "choices": [
+    "librarian",
+    "passenger",
+    "farmer",
+    "tourist"
+   ],
+   "answer": 0,
+   "explanation_th": "librarian แปลว่า \"บรรณารักษ์\" คือคนที่ทำงานในห้องสมุดและช่วยหาหนังสือ ส่วน passenger แปลว่า \"ผู้โดยสาร\" อยู่บนรถหรือเรือ"
+  },
+  {
+   "id": "skn-voc-0009",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "synonym-antonym",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A taxi is expensive, but the bus is ___. It costs only ten baht.",
+   "choices": [
+    "quick",
+    "large",
+    "cheap",
+    "late"
+   ],
+   "answer": 2,
+   "explanation_th": "but บอกว่าตรงข้ามกับ expensive (แพง) และราคาแค่สิบบาท จึงเป็น cheap (ถูก) ส่วน quick แปลว่าเร็ว ไม่เกี่ยวกับราคา"
+  },
+  {
+   "id": "skn-voc-0010",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-choice",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "How long does it ___ to walk from here to the river?",
+   "choices": [
+    "use",
+    "spend",
+    "take",
+    "pay"
+   ],
+   "answer": 2,
+   "explanation_th": "It takes + เวลา แปลว่า \"ใช้เวลา\" จึงถามว่า How long does it take ส่วน use แปลว่า \"ใช้\" กับสิ่งของ และ spend ต้องมีคนเป็นประธาน เช่น I spend an hour"
+  },
+  {
+   "id": "skn-voc-0011",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "library",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "This book has a picture of a whale and the writer's name on its ___.",
+   "choices": [
+    "cover",
+    "shelf",
+    "drawer",
+    "corner"
+   ],
+   "answer": 0,
+   "explanation_th": "cover แปลว่า \"ปกหนังสือ\" เป็นที่ที่มีรูปและชื่อผู้เขียน ส่วน shelf แปลว่า \"ชั้นวางหนังสือ\" ไม่ใช่ส่วนหนึ่งของหนังสือ"
+  },
+  {
+   "id": "skn-voc-0012",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "clubs",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "There are twenty ___ in our robot club this year. We all build robots together every week.",
+   "choices": [
+    "guests",
+    "winners",
+    "tourists",
+    "members"
+   ],
+   "answer": 3,
+   "explanation_th": "members แปลว่า \"สมาชิก\" คือคนที่อยู่ในชมรมและทำกิจกรรมด้วยกันทุกสัปดาห์ ส่วน guests แปลว่า \"แขก\" ที่มาเยี่ยมชั่วคราว"
+  },
+  {
+   "id": "skn-voc-0013",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "synonym-antonym",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "\"Everyone asked the scientist questions, but he was silent. He did not say a word.\"\nWhat does \"silent\" mean?",
+   "choices": [
+    "very tired",
+    "not speaking",
+    "not listening",
+    "very angry"
+   ],
+   "answer": 1,
+   "explanation_th": "ประโยคต่อมาบอกว่าเขาไม่พูดสักคำ silent จึงแปลว่า \"เงียบ ไม่พูด\" ส่วน not listening คือไม่ฟัง ซึ่งโจทย์ไม่ได้บอก"
+  },
+  {
+   "id": "skn-voc-0014",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "confusing-words",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The traffic was terrible, so we didn't ___ the airport until noon.",
+   "choices": [
+    "reach",
+    "arrive",
+    "get",
+    "go"
+   ],
+   "answer": 0,
+   "explanation_th": "reach แปลว่า \"ไปถึง\" และตามด้วยสถานที่ได้เลย ส่วน arrive ต้องมี at และ get ต้องมี to (arrive at / get to the airport)"
+  },
+  {
+   "id": "skn-voc-0015",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-choice",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Please ___ me to call Aunt Noi tonight. I often forget things.",
+   "choices": [
+    "remember",
+    "repeat",
+    "think",
+    "remind"
+   ],
+   "answer": 3,
+   "explanation_th": "remind + คน + to แปลว่า \"เตือนให้ทำ\" ส่วน remember แปลว่า \"จำได้\" เป็นสิ่งที่เราทำเอง ใช้เตือนคนอื่นไม่ได้"
   }
  ]
 }

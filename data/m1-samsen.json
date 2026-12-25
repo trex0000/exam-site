@@ -11,6 +11,30 @@
    "type": "reading",
    "title": "A Helper with Four Legs",
    "text": "The football team at Green Field School has an unusual helper. His name is Pepper, and he is a brown dog with short legs. Pepper belongs to Mr. Wit, the school guard.\n\nTwo years ago, the players often kicked balls into the long grass behind the goal. They spent a lot of time looking for them. One afternoon, Pepper ran into the grass and came back with a ball in his mouth. He did it again the next day, and the day after that. Now he comes to every practice.\n\nThe players love Pepper, but he has one bad habit. He takes the ball in real matches too! Last month, he ran onto the field in the middle of an important game and carried the ball away. The players laughed, but the referee did not. These days, Mr. Wit keeps Pepper on a rope when there is a match."
+  },
+  {
+   "id": "ssn-read-P03",
+   "type": "reading",
+   "title": "Fun Science Day",
+   "text": "FUN SCIENCE DAY\nThis Saturday at the City Library, second floor\n\n9:30 - 10:15  Make a paper rocket (Room 1)\n10:30 - 11:15  Grow a plant in a bottle (Room 2)\n11:30 - 12:00  Watch the talking robot show (Hall)\n1:00 - 2:00  Build a bridge with sticks (Room 1)\n\n- All activities are free, but there are only 20 seats for each one. Please come ten minutes early.\n- Children under 8 must come with an adult.\n- Don't wear your best clothes to the plant activity. You will get dirty!\n- Please don't eat or drink in the rooms. The cafe on the first floor is open all day."
+  },
+  {
+   "id": "ssn-read-P04",
+   "type": "reading",
+   "title": "The Ice Race",
+   "text": "Prae and her brother Non each had a cup with three pieces of ice in it. \"Let's have a race,\" said Prae. \"The last person with ice is the winner.\"\n\nNon put his cup under his bed because it was dark there. Prae found a thick sock and put her cup inside it.\n\n\"That's silly!\" said Non. \"Socks are warm. Your ice will melt first.\"\n\nThey waited for an hour. Then they looked. There was only water in Non's cup, but Prae's cup still had a small piece of ice.\n\n\"A sock keeps your feet warm,\" said Prae, \"but it also keeps the warm air out. That's why my ice stayed cold.\"\n\nThat evening, Mum saw Non in the kitchen. He was putting a cup of ice cream into a big sock.\n\n\"What are you doing?\" she asked.\n\n\"I learned something today,\" said Non."
+  },
+  {
+   "id": "ssn-read-P05",
+   "type": "reading",
+   "title": "The Yellow Bicycles",
+   "text": "In Rim Nam City, you can see yellow bicycles on every main street. They do not belong to one person. Anyone can ride them.\n\nIt is easy to use one. First, open the city app on your phone. Next, point your phone at the bicycle, and the lock will open. When you finish, leave the bicycle at a yellow stand. The first half hour is free.\n\nMany students ride these bicycles from the train station to school. \"The bus was always slow, and I often slept on it,\" says Gift, who is twelve. \"Now I ride for eight minutes, and I feel awake in class!\"\n\nThere is one problem. Some people leave the bicycles in the wrong places, such as in front of shop doors. Now the city gives a free ride to anyone who takes one of these bicycles back to a stand."
+  },
+  {
+   "id": "ssn-read-P06",
+   "type": "reading",
+   "title": "The Library of Things",
+   "text": "Win walked into the new library on Palm Street and stopped. There were no books on the first floor. He saw tents, cooking pots, tools and even a guitar.\n\n\"Is this a shop?\" he asked.\n\n\"No,\" said the librarian. \"You can borrow these things for one week, just like books.\"\n\nWin borrowed a telescope. That night, he and his grandfather took it up to the roof and looked at the moon. Grandfather did not speak for a long time. Then he smiled. \"I was a boy when I first wanted to do this,\" he said softly. \"Thank you, Win.\"\n\nA week later, Win took the telescope back. \"Can I borrow it again?\" he asked.\n\n\"Sorry, another boy wants it this week,\" said the librarian. \"But I can put your name on the waiting list.\"\n\n\"Please write my grandfather's name too,\" said Win."
   }
  ],
  "questions": [
@@ -583,6 +607,1146 @@
    ],
    "answer": 0,
    "explanation_th": "เดือนก่อน Pepper วิ่งลงสนามแล้วคาบลูกบอลไปกลางเกม จึงต้องผูกไว้ไม่ให้รบกวนการแข่ง ในเรื่องไม่ได้บอกว่าเขากัดใครหรือหลงทาง"
+  },
+  {
+   "id": "ssn-conv-0006",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Old man: I can't see the bus number. My glasses are at home.\nGirl: ___\nOld man: Thank you. You're so kind.",
+   "choices": [
+    "Can you read it to me?",
+    "Where did you buy them?",
+    "I'll read it for you.",
+    "I can't find my bus."
+   ],
+   "answer": 2,
+   "explanation_th": "คุณตาขอบคุณและชมว่าใจดี แสดงว่าเด็กเสนอจะอ่านให้ ส่วน Can you read it to me? เป็นการขอให้คุณตาอ่าน ซึ่งท่านมองไม่เห็น"
+  },
+  {
+   "id": "ssn-conv-0007",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "wishes",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Pim: I'm going to Phuket with my family tonight.\nAon: ___ Send me some photos of the beach!",
+   "choices": [
+    "Have a nice trip!",
+    "Welcome back!",
+    "Get well soon!",
+    "Happy birthday!"
+   ],
+   "answer": 0,
+   "explanation_th": "Have a nice trip! แปลว่า \"เที่ยวให้สนุกนะ\" ใช้พูดก่อนเดินทาง ส่วน Welcome back! ใช้ตอนที่เขากลับมาแล้ว"
+  },
+  {
+   "id": "ssn-conv-0008",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Aunt: Would you like some more rice?\nBoy: ___ I'm really full.",
+   "choices": [
+    "Yes, please.",
+    "Here you are.",
+    "You're welcome.",
+    "No, thank you."
+   ],
+   "answer": 3,
+   "explanation_th": "เด็กบอกว่าอิ่มแล้ว จึงปฏิเสธอย่างสุภาพว่า No, thank you ส่วน Yes, please ใช้เมื่ออยากได้เพิ่ม"
+  },
+  {
+   "id": "ssn-conv-0009",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "permission",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Student: May I take this magazine home?\nLibrarian: ___ You can only read it here.",
+   "choices": [
+    "Yes, of course.",
+    "I'm afraid not.",
+    "Yes, go ahead.",
+    "Here you are."
+   ],
+   "answer": 1,
+   "explanation_th": "บรรณารักษ์บอกว่าอ่านได้ที่นี่เท่านั้น แปลว่าไม่อนุญาต จึงใช้ I'm afraid not (เกรงว่าไม่ได้) ซึ่งไม่ได้แปลว่ากลัว ส่วน go ahead คืออนุญาต"
+  },
+  {
+   "id": "ssn-conv-0010",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "indirect-meaning",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Toy: Let's walk to the science museum.\nBee: It's five kilometres away, and my feet hurt!\nWhat does Bee mean?",
+   "choices": [
+    "She wants to buy new shoes.",
+    "She doesn't want to walk there.",
+    "She has never seen the museum.",
+    "She can walk faster than Toy."
+   ],
+   "answer": 1,
+   "explanation_th": "Bee บอกว่าไกลและเจ็บเท้า เป็นการปฏิเสธอ้อม ๆ ว่าไม่อยากเดิน เธอไม่ได้พูดเรื่องซื้อรองเท้าหรือเคยไปหรือไม่"
+  },
+  {
+   "id": "ssn-conv-0011",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "permission",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Kan: Is it OK if I open this window? It's hot on the bus.\nWoman: ___\nKan: Thanks. That's much better.",
+   "choices": [
+    "No, it's not my bus.",
+    "Yes, it was very hot.",
+    "Sure, go ahead.",
+    "No, please don't."
+   ],
+   "answer": 2,
+   "explanation_th": "Kan ขอบคุณและบอกว่าดีขึ้นมาก แสดงว่าได้เปิดหน้าต่างแล้ว จึงตอบ Sure, go ahead (ได้เลย) ส่วน No, please don't คือไม่อนุญาต"
+  },
+  {
+   "id": "ssn-conv-0012",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "wishes",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Jib: My grandmother is ill, and she is in hospital.\nNam: Oh dear. ___",
+   "choices": [
+    "I hope she gets better soon.",
+    "I hope she enjoys her holiday.",
+    "I hope she passes the test.",
+    "I hope she wins the game."
+   ],
+   "answer": 0,
+   "explanation_th": "คุณยายป่วยอยู่โรงพยาบาล จึงอวยพรให้หายเร็ว ๆ (gets better soon) ส่วน enjoys her holiday ใช้กับคนที่ไปเที่ยว"
+  },
+  {
+   "id": "ssn-conv-0013",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "indirect-meaning",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Mother: Did you clean the fish tank, Pete?\nPete: Sorry, Mum. I had a lot of homework tonight.\nWhat does Pete mean?",
+   "choices": [
+    "He cleaned it before his homework.",
+    "He needs help with his homework.",
+    "He thinks the tank is too small.",
+    "He didn't have time to clean it."
+   ],
+   "answer": 3,
+   "explanation_th": "Pete ขอโทษและอ้างว่าการบ้านเยอะ แปลว่ายังไม่ได้ล้างตู้ปลาเพราะไม่มีเวลา เขาไม่ได้ขอให้แม่ช่วยทำการบ้าน"
+  },
+  {
+   "id": "ssn-conv-0014",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "sympathy",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Fah: I left my science project on the bus, and now it's gone.\nBoom: ___ Let's call the bus station and ask about it.",
+   "choices": [
+    "What a shame!",
+    "Good for you!",
+    "You're welcome!",
+    "Well done!"
+   ],
+   "answer": 0,
+   "explanation_th": "What a shame! แปลว่า \"น่าเสียดายจัง\" ใช้แสดงความเห็นใจ ไม่ได้แปลว่าน่าอาย ส่วน Good for you! ใช้ชมเมื่อมีเรื่องดี"
+  },
+  {
+   "id": "ssn-conv-0015",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "sympathy",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Ann: You look sad. What's wrong?\nTle: I didn't get into the school swimming team.\nAnn: ___",
+   "choices": [
+    "That's great news! See you at the pool.",
+    "You're right. The water is very cold.",
+    "That's too bad. You can try again next year.",
+    "Congratulations! You really worked hard for this."
+   ],
+   "answer": 2,
+   "explanation_th": "Tle ไม่ได้เข้าทีม เป็นข่าวร้าย จึงตอบ That's too bad (แย่จัง) แล้วให้กำลังใจ ส่วน Congratulations! ใช้แสดงความยินดีกับข่าวดี"
+  },
+  {
+   "id": "ssn-err-0006",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? My uncle [always] [take] the [first] train [to] work.",
+   "choices": [
+    "always",
+    "take",
+    "first",
+    "to"
+   ],
+   "answer": 1,
+   "explanation_th": "My uncle เป็นคนเดียว กริยาต้องเติม s เป็น takes ส่วน always ถูกแล้วเพราะวางหน้ากริยา"
+  },
+  {
+   "id": "ssn-err-0007",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "pronouns",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Our teacher [took] [us] to the lab and [showed] [we] a robot.",
+   "choices": [
+    "took",
+    "us",
+    "showed",
+    "we"
+   ],
+   "answer": 3,
+   "explanation_th": "หลังกริยา showed ต้องใช้ us (พวกเรา ที่เป็นกรรม) ไม่ใช่ we ซึ่งใช้เป็นประธานหน้ากริยา ส่วน us หลัง took ถูกแล้ว"
+  },
+  {
+   "id": "ssn-err-0008",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? We [buyed] two [tickets] [at] the station [yesterday].",
+   "choices": [
+    "buyed",
+    "tickets",
+    "at",
+    "yesterday"
+   ],
+   "answer": 0,
+   "explanation_th": "buy เปลี่ยนรูปไม่ปกติ อดีตคือ bought ไม่ใช่ buyed ส่วน tickets ถูกแล้วเพราะมีสองใบ"
+  },
+  {
+   "id": "ssn-err-0009",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "double-subject",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The bus [to] the [old] market [it] [stops] near my house.",
+   "choices": [
+    "to",
+    "old",
+    "it",
+    "stops"
+   ],
+   "answer": 2,
+   "explanation_th": "The bus เป็นประธานอยู่แล้ว ต้องตัด it ออก ส่วน stops ถูกแล้วเพราะรถบัสมีคันเดียวจึงเติม s"
+  },
+  {
+   "id": "ssn-err-0010",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The windows [are] clean, [but] the door [need] some [new] paint.",
+   "choices": [
+    "are",
+    "but",
+    "need",
+    "new"
+   ],
+   "answer": 2,
+   "explanation_th": "the door มีบานเดียว กริยาต้องเติม s เป็น needs ส่วน are ถูกแล้วเพราะ The windows มีหลายบาน"
+  },
+  {
+   "id": "ssn-err-0011",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "pronouns",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Jane [and] [her] brother [are] looking for [they] cat.",
+   "choices": [
+    "and",
+    "her",
+    "are",
+    "they"
+   ],
+   "answer": 3,
+   "explanation_th": "หน้าคำนาม cat ต้องใช้คำแสดงเจ้าของ their (ของพวกเขา) ไม่ใช่ they ส่วน her brother ถูกแล้ว แปลว่า \"น้องชายหรือพี่ชายของเธอ\""
+  },
+  {
+   "id": "ssn-err-0012",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Where [did] the boat [stopped] [after] it [left] the city?",
+   "choices": [
+    "did",
+    "stopped",
+    "after",
+    "left"
+   ],
+   "answer": 1,
+   "explanation_th": "มี did แล้ว กริยาต้องกลับเป็นช่องที่ 1 คือ stop ส่วน left ถูกแล้ว เพราะหลัง after ไม่มี did จึงใช้รูปอดีตของ leave"
+  },
+  {
+   "id": "ssn-err-0013",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "double-subject",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? Some fish [they] [can] [jump] out [of] the water.",
+   "choices": [
+    "they",
+    "can",
+    "jump",
+    "of"
+   ],
+   "answer": 0,
+   "explanation_th": "Some fish เป็นประธานอยู่แล้ว ต้องตัด they ออก ส่วน jump ถูกแล้วเพราะหลัง can ใช้กริยาช่องที่ 1"
+  },
+  {
+   "id": "ssn-err-0014",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? All the students [have] [a] notebook, but nobody [in] the class [write] in it.",
+   "choices": [
+    "have",
+    "a",
+    "in",
+    "write"
+   ],
+   "answer": 3,
+   "explanation_th": "nobody (ไม่มีใคร) นับเป็นเอกพจน์ กริยาต้องเติม s เป็น writes ส่วน have ถูกแล้วเพราะ All the students มีหลายคน"
+  },
+  {
+   "id": "ssn-err-0015",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "error",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Which underlined part is incorrect? The [news] [are] good today. The new train [will] start [next] week.",
+   "choices": [
+    "news",
+    "are",
+    "will",
+    "next"
+   ],
+   "answer": 1,
+   "explanation_th": "news ลงท้ายด้วย s แต่เป็นคำนามนับไม่ได้ จึงใช้ is ไม่ใช่ are ส่วน news ถูกแล้ว คำนี้ไม่มีรูปที่ตัด s ออก"
+  },
+  {
+   "id": "ssn-gram-0007",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The number 5 bus ___ here on Sundays, so we take a taxi.",
+   "choices": [
+    "don't stop",
+    "doesn't stop",
+    "isn't stop",
+    "doesn't stops"
+   ],
+   "answer": 1,
+   "explanation_th": "The bus เป็นคันเดียว ปฏิเสธใช้ doesn't + กริยาช่องที่ 1 ส่วน doesn't stops ผิดเพราะมี s ซ้ำสองที่"
+  },
+  {
+   "id": "ssn-gram-0008",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Look! Two boats ___ under the bridge now.",
+   "choices": [
+    "goes",
+    "going",
+    "is going",
+    "are going"
+   ],
+   "answer": 3,
+   "explanation_th": "Look! และ now บอกว่ากำลังเกิดขึ้น จึงใช้ be + กริยาเติม -ing และเรือมีสองลำจึงใช้ are ส่วน going เฉย ๆ ผิดเพราะขาด are"
+  },
+  {
+   "id": "ssn-gram-0009",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "What time ___ the library close on Fridays?",
+   "choices": [
+    "do",
+    "is",
+    "does",
+    "are"
+   ],
+   "answer": 2,
+   "explanation_th": "close เป็นกริยา คำถามจึงต้องใช้ does กับ the library ที่เป็นเอกพจน์ ส่วน is ใช้คู่กับกริยา close แบบนี้ไม่ได้"
+  },
+  {
+   "id": "ssn-gram-0010",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Please talk quietly. The baby ___ on the back seat.",
+   "choices": [
+    "is sleeping",
+    "sleep",
+    "are sleeping",
+    "sleeping"
+   ],
+   "answer": 0,
+   "explanation_th": "เด็กกำลังหลับอยู่ตอนนี้ จึงขอให้พูดเบา ๆ ใช้ is sleeping กับเด็กคนเดียว ส่วน sleeping เฉย ๆ ผิดเพราะขาด is"
+  },
+  {
+   "id": "ssn-gram-0011",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "articles",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We waited for ___ hour, and then we saw ___ taxi.",
+   "choices": [
+    "a / a",
+    "a / an",
+    "an / a",
+    "an / an"
+   ],
+   "answer": 2,
+   "explanation_th": "hour ไม่ออกเสียง h จึงขึ้นต้นด้วยเสียงสระและใช้ an ส่วน taxi ขึ้นต้นด้วยเสียงพยัญชนะจึงใช้ a ให้ดูที่เสียง ไม่ใช่ตัวอักษร"
+  },
+  {
+   "id": "ssn-gram-0012",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Don't go without me! Please wait ___ me in front of the station.",
+   "choices": [
+    "to",
+    "for",
+    "at",
+    "of"
+   ],
+   "answer": 1,
+   "explanation_th": "wait ใช้คู่กับ for เมื่อบอกว่ารอใคร คือ wait for me ส่วน at ใช้กับสถานที่ที่ยืนรอ เช่น wait at the station"
+  },
+  {
+   "id": "ssn-gram-0013",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The train was late yesterday, so we ___ to the museum by car.",
+   "choices": [
+    "go",
+    "goes",
+    "gone",
+    "went"
+   ],
+   "answer": 3,
+   "explanation_th": "yesterday เป็นอดีต จึงใช้ went ซึ่งเป็นช่องที่ 2 ของ go ส่วน gone เป็นช่องที่ 3 ใช้คนเดียวเป็นกริยาหลักไม่ได้"
+  },
+  {
+   "id": "ssn-gram-0014",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "articles",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "My uncle is ___ engineer. He builds roads and bridges.",
+   "choices": [
+    "an",
+    "a",
+    "some",
+    "any"
+   ],
+   "answer": 0,
+   "explanation_th": "บอกอาชีพของคนเดียวต้องมี a หรือ an และ engineer ขึ้นต้นด้วยเสียงสระจึงใช้ an ส่วน some ใช้กับหลายคนหรือของที่นับไม่ได้"
+  },
+  {
+   "id": "ssn-gram-0015",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "___ you at the science fair last Saturday?",
+   "choices": [
+    "Did",
+    "Are",
+    "Was",
+    "Were"
+   ],
+   "answer": 3,
+   "explanation_th": "ประโยคนี้ไม่มีกริยาอื่น จึงใช้ verb to be และ you ในอดีตใช้ Were ส่วน Did ต้องมีกริยาตามด้วย เช่น Did you go"
+  },
+  {
+   "id": "ssn-gram-0016",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Walk ___ the bridge to get to the other side of the river.",
+   "choices": [
+    "between",
+    "across",
+    "under",
+    "into"
+   ],
+   "answer": 1,
+   "explanation_th": "across แปลว่า \"ข้าม\" เดินข้ามสะพานจึงถึงอีกฝั่งของแม่น้ำ ส่วน under แปลว่า \"ใต้\" เดินใต้สะพานจะข้ามแม่น้ำไม่ได้"
+  },
+  {
+   "id": "ssn-gram-0017",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "conditionals",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "If it ___ tomorrow, we will stay in the library.",
+   "choices": [
+    "rain",
+    "will rain",
+    "rains",
+    "raining"
+   ],
+   "answer": 2,
+   "explanation_th": "หลัง If ใช้ปัจจุบัน แม้จะพูดถึงพรุ่งนี้ และ it ต้องเติม s จึงเป็น rains ส่วน will rain ผิดเพราะ will อยู่ในอีกส่วนของประโยคแล้ว"
+  },
+  {
+   "id": "ssn-gram-0018",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "conditionals",
+   "cefr": "B1",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "If you leave now, you ___ the last boat home.",
+   "choices": [
+    "will catch",
+    "caught",
+    "catching",
+    "will catching"
+   ],
+   "answer": 0,
+   "explanation_th": "If + ปัจจุบัน อีกส่วนใช้ will + กริยาช่องที่ 1 คือ will catch ส่วน will catching ผิดเพราะหลัง will ห้ามเติม -ing"
+  },
+  {
+   "id": "ssn-read-0009",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P03",
+   "question": "What can children do at 10:30?",
+   "choices": [
+    "Build a bridge",
+    "Watch a robot",
+    "Grow a plant",
+    "Make a rocket"
+   ],
+   "answer": 2,
+   "explanation_th": "ตารางแถว 10:30 - 11:15 คือปลูกต้นไม้ในขวด ส่วนการทำจรวดเริ่ม 9:30 และจบ 10:15 แล้ว"
+  },
+  {
+   "id": "ssn-read-0010",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P03",
+   "question": "Who must come with an adult?",
+   "choices": [
+    "A girl who is six",
+    "A girl who is nine",
+    "A boy who is ten",
+    "A boy who is twelve"
+   ],
+   "answer": 0,
+   "explanation_th": "Children under 8 แปลว่าเด็กอายุน้อยกว่า 8 ปี จึงเป็นเด็กหกขวบ ส่วนเก้า สิบ และสิบสองขวบมากกว่า 8 แล้ว"
+  },
+  {
+   "id": "ssn-read-0011",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-reason",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P03",
+   "question": "Why should people come ten minutes early?",
+   "choices": [
+    "The cafe closes early.",
+    "They must pay first.",
+    "They have to clean the room.",
+    "There are not many seats."
+   ],
+   "answer": 3,
+   "explanation_th": "ประกาศบอกว่ามีแค่ 20 ที่นั่งต่อกิจกรรม แล้วจึงขอให้มาก่อน ส่วนเรื่องจ่ายเงินไม่ใช่ เพราะทุกกิจกรรมฟรี"
+  },
+  {
+   "id": "ssn-read-0012",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "applying-information",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "ssn-read-P03",
+   "question": "Bank wants to do two activities, but he must leave the library at 11:20. Which two can he do?",
+   "choices": [
+    "The rocket and the bridge",
+    "The rocket and the plant",
+    "The plant and the robot show",
+    "The robot show and the bridge"
+   ],
+   "answer": 1,
+   "explanation_th": "จรวดจบ 10:15 และต้นไม้จบ 11:15 จึงทันก่อน 11:20 ส่วนการแสดงหุ่นยนต์เริ่ม 11:30 และสะพานเริ่มบ่ายโมง ซึ่งเขากลับไปแล้ว"
+  },
+  {
+   "id": "ssn-read-0013",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "sequence",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P04",
+   "question": "Which of these happened first?",
+   "choices": [
+    "Non found only water in his cup.",
+    "Prae told Non the rule of the race.",
+    "Prae put her cup inside a sock.",
+    "Mum saw Non in the kitchen."
+   ],
+   "answer": 1,
+   "explanation_th": "Prae บอกกติกาก่อนว่าใครเหลือน้ำแข็งคนสุดท้ายชนะ แล้วจึงใส่ถ้วยในถุงเท้า ส่วนแม่เห็น Non ในครัวเป็นตอนเย็น ซึ่งเกิดหลังสุด"
+  },
+  {
+   "id": "ssn-read-0014",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P04",
+   "question": "Where did Non put his cup during the race?",
+   "choices": [
+    "Inside a sock",
+    "On a table",
+    "In the kitchen",
+    "Under his bed"
+   ],
+   "answer": 3,
+   "explanation_th": "ในเรื่องบอกว่า Non put his cup under his bed ส่วน Inside a sock เป็นที่ของ Prae และห้องครัวเป็นเรื่องตอนเย็น"
+  },
+  {
+   "id": "ssn-read-0015",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P04",
+   "question": "\"It keeps the warm air out\" means that the warm air ___.",
+   "choices": [
+    "cannot get in",
+    "moves very fast",
+    "becomes hotter",
+    "smells bad"
+   ],
+   "answer": 0,
+   "explanation_th": "keep ... out แปลว่า \"กันไม่ให้เข้ามา\" อากาศอุ่นเข้าไม่ถึง น้ำแข็งจึงยังเย็นอยู่ ถ้าอากาศร้อนขึ้น น้ำแข็งคงละลายเร็ว"
+  },
+  {
+   "id": "ssn-read-0016",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "ssn-read-P04",
+   "question": "Why did Non put the ice cream into a sock?",
+   "choices": [
+    "He wanted to hide it from his mother.",
+    "He wanted to give it to Prae.",
+    "He wanted it to stay cold for longer.",
+    "He wanted to make it warm and soft."
+   ],
+   "answer": 2,
+   "explanation_th": "Non ได้เรียนรู้จาก Prae ว่าถุงเท้ากันอากาศอุ่น จึงใช้เก็บไอศกรีมให้เย็น ส่วนทำให้อุ่นเป็นความคิดเดิมของเขาก่อนแข่ง ซึ่งผิด"
+  },
+  {
+   "id": "ssn-read-0017",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P05",
+   "question": "What do people need to open the lock on a yellow bicycle?",
+   "choices": [
+    "A small key",
+    "A train ticket",
+    "A phone",
+    "A student card"
+   ],
+   "answer": 2,
+   "explanation_th": "ในเรื่องบอกว่าให้เปิดแอปแล้วหันโทรศัพท์ไปที่จักรยาน ล็อกจะเปิดเอง จึงไม่ต้องใช้กุญแจ"
+  },
+  {
+   "id": "ssn-read-0018",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P05",
+   "question": "What is the passage mainly about?",
+   "choices": [
+    "A girl who sleeps on the bus",
+    "A shop that sells yellow bicycles",
+    "A phone app for finding trains",
+    "City bicycles that people share"
+   ],
+   "answer": 3,
+   "explanation_th": "ทุกย่อหน้าพูดถึงจักรยานของเมืองที่ใคร ๆ ก็ใช้ร่วมกันได้ ส่วนเรื่องเด็กที่หลับบนรถบัสเป็นแค่ตัวอย่างเล็ก ๆ ในย่อหน้าเดียว"
+  },
+  {
+   "id": "ssn-read-0019",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P05",
+   "question": "In the passage, \"awake\" means ___.",
+   "choices": [
+    "not hungry",
+    "not sleepy",
+    "very late",
+    "very shy"
+   ],
+   "answer": 1,
+   "explanation_th": "Gift เคยหลับบนรถบัส แต่ตอนนี้ขี่จักรยานแล้วรู้สึกตรงข้าม awake จึงแปลว่า \"ตื่นตัว ไม่ง่วง\" ในเรื่องไม่ได้พูดถึงความหิว"
+  },
+  {
+   "id": "ssn-read-0020",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "ssn-read-P05",
+   "question": "Why does the city give some people a free ride?",
+   "choices": [
+    "It wants help with bicycles in the wrong places.",
+    "It wants more people to buy their own bicycles.",
+    "It wants all the students to get to school early.",
+    "It wants people to visit the shops on main streets."
+   ],
+   "answer": 0,
+   "explanation_th": "คนที่ได้ขี่ฟรีคือคนที่นำจักรยานซึ่งจอดผิดที่กลับไปที่จอด เมืองจึงต้องการให้คนช่วยแก้ปัญหานี้ ไม่ได้อยากให้คนซื้อจักรยานเอง"
+  },
+  {
+   "id": "ssn-read-0021",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "ssn-read-P06",
+   "question": "What did Win see on the first floor of the library?",
+   "choices": [
+    "Tents, pots and tools",
+    "Books about the moon",
+    "A shop that sold guitars",
+    "Pictures of his grandfather"
+   ],
+   "answer": 0,
+   "explanation_th": "ย่อหน้าแรกบอกว่ามีเต็นท์ หม้อ เครื่องมือ และกีตาร์ ส่วนร้านค้าเป็นแค่สิ่งที่ Win เข้าใจผิด และชั้นนี้ไม่มีหนังสือ"
+  },
+  {
+   "id": "ssn-read-0022",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P06",
+   "question": "Why couldn't Win borrow the telescope again that day?",
+   "choices": [
+    "It was broken.",
+    "He brought it back late.",
+    "Another boy wanted it.",
+    "His grandfather lost it."
+   ],
+   "answer": 2,
+   "explanation_th": "บรรณารักษ์บอกว่า another boy wants it this week (เด็กอีกคนอยากยืม) ส่วน Win คืนตรงเวลาหนึ่งสัปดาห์ ไม่ได้คืนช้า"
+  },
+  {
+   "id": "ssn-read-0023",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "ssn-read-P06",
+   "question": "A \"waiting list\" at this library has the names of people who ___.",
+   "choices": [
+    "work there every day",
+    "want to borrow something later",
+    "lost something in the building",
+    "paid for the things they took"
+   ],
+   "answer": 1,
+   "explanation_th": "waiting list แปลว่า \"รายชื่อคนที่รอคิว\" Win ยังยืมไม่ได้ จึงใส่ชื่อไว้เพื่อรอยืมทีหลัง ส่วนห้องสมุดให้ยืม ไม่ได้ให้จ่ายเงินซื้อ"
+  },
+  {
+   "id": "ssn-read-0024",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "ssn-read-P06",
+   "question": "How did Grandfather feel when he looked at the moon?",
+   "choices": [
+    "Bored, because he often did it",
+    "Afraid, because the roof was high",
+    "Angry, because Win was too noisy",
+    "Happy, because his wish came true"
+   ],
+   "answer": 3,
+   "explanation_th": "เขายิ้ม ขอบคุณ Win และบอกว่าอยากทำสิ่งนี้มาตั้งแต่เด็ก แสดงว่ามีความสุข ที่เงียบไปนานเพราะประทับใจ ไม่ใช่เพราะเบื่อหรือกลัว"
+  },
+  {
+   "id": "ssn-voc-0007",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "science-at-home",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A ___ can pull small iron things, such as pins, to it.",
+   "choices": [
+    "magnet",
+    "mirror",
+    "candle",
+    "ruler"
+   ],
+   "answer": 0,
+   "explanation_th": "magnet แปลว่า \"แม่เหล็ก\" ดูดของที่ทำจากเหล็กได้ ส่วน mirror แปลว่า \"กระจกเงา\" ใช้ส่องดู ดูดเข็มหมุดไม่ได้"
+  },
+  {
+   "id": "ssn-voc-0008",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "sports",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "I can't play badminton with you today because my ___ is broken.",
+   "choices": [
+    "whistle",
+    "helmet",
+    "racket",
+    "pillow"
+   ],
+   "answer": 2,
+   "explanation_th": "racket แปลว่า \"ไม้แร็กเกต\" ใช้ตีแบดมินตัน ส่วน whistle (นกหวีด) เป็นของกรรมการ และ helmet (หมวกนิรภัย) ไม่ได้ใช้เล่นแบดมินตัน"
+  },
+  {
+   "id": "ssn-voc-0009",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "animals",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "A spider has eight ___, but an ant has only six.",
+   "choices": [
+    "wings",
+    "tails",
+    "ears",
+    "legs"
+   ],
+   "answer": 3,
+   "explanation_th": "แมงมุมมีแปดขา มดมีหกขา จึงใช้ legs ส่วน wings แปลว่า \"ปีก\" ซึ่งแมงมุมไม่มี"
+  },
+  {
+   "id": "ssn-voc-0010",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "science-at-home",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "It is too dark to do the experiment. Please ___ the light.",
+   "choices": [
+    "open",
+    "turn on",
+    "start",
+    "take off"
+   ],
+   "answer": 1,
+   "explanation_th": "\"เปิดไฟ\" ภาษาอังกฤษใช้ turn on ส่วน open แปลว่าเปิดเหมือนกัน แต่ใช้กับประตู หน้าต่าง หรือกล่อง ไม่ใช้กับไฟ"
+  },
+  {
+   "id": "ssn-voc-0011",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "animals",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Our cat had one baby last night. The ___ is still very small.",
+   "choices": [
+    "puppy",
+    "kitten",
+    "chick",
+    "lamb"
+   ],
+   "answer": 1,
+   "explanation_th": "kitten แปลว่า \"ลูกแมว\" ส่วน puppy คือลูกหมา chick คือลูกไก่ และ lamb คือลูกแกะ"
+  },
+  {
+   "id": "ssn-voc-0012",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "adjectives",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "This box of magazines is too ___. I can't lift it.",
+   "choices": [
+    "light",
+    "empty",
+    "cheap",
+    "heavy"
+   ],
+   "answer": 3,
+   "explanation_th": "ยกไม่ขึ้นเพราะหนักเกินไป จึงใช้ heavy ส่วน light แปลว่า \"เบา\" ซึ่งตรงข้ามกัน"
+  },
+  {
+   "id": "ssn-voc-0013",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "science-at-home",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Dry leaves ___ on water, but a stone goes down to the bottom.",
+   "choices": [
+    "sink",
+    "burn",
+    "float",
+    "pour"
+   ],
+   "answer": 2,
+   "explanation_th": "but บอกว่าต่างจากก้อนหินที่ลงไปก้นน้ำ ใบไม้จึง float (ลอย) ส่วน sink แปลว่า \"จม\" ซึ่งเหมือนก้อนหิน"
+  },
+  {
+   "id": "ssn-voc-0014",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "sports",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Our best player ___ three goals in the last ten minutes of the match.",
+   "choices": [
+    "played",
+    "scored",
+    "pointed",
+    "won"
+   ],
+   "answer": 1,
+   "explanation_th": "\"ทำประตู\" ใช้ score goals ส่วน won แปลว่า \"ชนะ\" ใช้กับการแข่งขันหรือรางวัล เช่น won the match ไม่ใช้กับ goals"
+  },
+  {
+   "id": "ssn-voc-0015",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "science-at-home",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We used a ___ to find out how hot the water was.",
+   "choices": [
+    "calculator",
+    "microscope",
+    "calendar",
+    "thermometer"
+   ],
+   "answer": 3,
+   "explanation_th": "thermometer แปลว่า \"เครื่องวัดอุณหภูมิ\" ใช้วัดว่าร้อนแค่ไหน ส่วน microscope แปลว่า \"กล้องจุลทรรศน์\" ใช้ส่องของเล็ก ๆ"
+  },
+  {
+   "id": "ssn-voc-0016",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "adjectives",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "I can't hear you! With all these cars, this street is too ___.",
+   "choices": [
+    "noisy",
+    "narrow",
+    "dirty",
+    "dark"
+   ],
+   "answer": 0,
+   "explanation_th": "ฟังไม่ได้ยินเพราะถนนเสียงดัง จึงใช้ noisy ส่วน narrow (แคบ) และ dirty (สกปรก) ไม่ทำให้ฟังไม่ได้ยิน"
+  },
+  {
+   "id": "ssn-voc-0017",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "ed-ing-adjectives",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The walk up the hill was ___. We all had to sit down and rest.",
+   "choices": [
+    "tired",
+    "relaxed",
+    "tiring",
+    "surprised"
+   ],
+   "answer": 2,
+   "explanation_th": "การเดินเป็นสิ่งที่ \"ทำให้เหนื่อย\" จึงใช้ tiring ส่วน tired ใช้บอกความรู้สึกของคน เช่น We were tired"
+  },
+  {
+   "id": "ssn-voc-0018",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "ed-ing-adjectives",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "The children were ___ in the robot, so they asked the scientist many questions.",
+   "choices": [
+    "interested",
+    "interesting",
+    "bored",
+    "exciting"
+   ],
+   "answer": 0,
+   "explanation_th": "เด็ก ๆ รู้สึกสนใจ จึงใช้ interested คู่กับ in ส่วน interesting แปลว่า \"น่าสนใจ\" ใช้บอกลักษณะของหุ่นยนต์ และ bored (เบื่อ) ไม่เข้ากับการถามคำถามมากมาย"
   }
  ]
 }

@@ -11,6 +11,30 @@
    "type": "reading",
    "title": "Moda, the Museum Robot",
    "text": "Visitors to the Riverside Museum now have a new guide. Its name is Moda, and it is a robot. Moda is as tall as a ten-year-old child and moves on three small wheels.\n\nModa can answer questions in Thai, English and Chinese. It can also show visitors the way to the toilets, the café and the gift shop. When children press the star on its chest, it tells a short story about the museum. Moda works from ten in the morning until three in the afternoon. Then it goes back to its room to charge its battery until the next morning.\n\nHowever, the robot cannot do everything. It cannot climb stairs, so a human guide takes visitors to the second floor. \"Moda never gets tired of questions,\" says Ms. Orn, who works there, \"but it can't laugh at my jokes!\""
+  },
+  {
+   "id": "bdn-read-P03",
+   "type": "reading",
+   "title": "The Last Two Runners",
+   "text": "Fern was not the fastest runner at her school, but she joined the five-kilometre Fun Run anyway. At the start, she ran too fast. After two kilometres, her legs felt heavy, and other children passed her one by one.\n\nThen she saw a small boy beside the road. His shoe was stuck in the mud, and he was crying. Fern stopped. She pulled the shoe out, cleaned it with some grass and helped him put it on. \"Let's go together,\" she said.\n\nThey were the last two runners to finish. Fern thought the finish line would be empty, but a big crowd was waiting there. People shouted her name, and the boy's mother gave her a warm hug. Fern did not win a medal that day, but she smiled all the way home."
+  },
+  {
+   "id": "bdn-read-P04",
+   "type": "reading",
+   "title": "Greenhill School Sports Day",
+   "text": "GREENHILL SCHOOL SPORTS DAY\nFriday, on the school field\n\n8.00 Opening parade\n8.30 100-metre race (Grades 4-6)\n9.30 Tug of war (teachers and students)\n10.30 Football final: Red Team and Blue Team\n12.00 Lunch in the canteen\n13.00 Sack race for parents\n14.00 Prizes and group photo\n\nPlease remember:\n- Wear your team shirt and running shoes.\n- Bring a hat and your own water bottle. We will not sell plastic bottles this year.\n- Parents are welcome all day. Please come by bus because the school car park will be closed.\n- If it rains, all the races will be in the gym, but the football final will move to Monday.\n\nQuestions? Talk to Mr Phon in the sports room."
+  },
+  {
+   "id": "bdn-read-P05",
+   "type": "reading",
+   "title": "Birds in the School Garden",
+   "text": "Last year, the garden behind Ban Suan School was full of rubbish, and nobody went there. Then some Grade 6 students started a bird club. First, they picked up the rubbish. Next, they planted small fruit trees and put bowls of clean water under them. After that, they waited.\n\nFor the first month, no birds came, and some members wanted to stop. Their teacher, Miss Kwan, told them to be patient. \"Good things take time,\" she said. One morning, two little yellow birds came to drink. A week later, the students found a nest in one of the trees!\n\nNow the club counts the birds every Friday and writes the number on a board. Last Friday, the number was thirty-one. The members have one important rule: watch with your eyes, not with your hands."
+  },
+  {
+   "id": "bdn-read-P06",
+   "type": "reading",
+   "title": "A Night in the Forest",
+   "text": "Dear Grandpa,\n\nI am writing this at our school camp. We arrived yesterday afternoon and put up our tents next to a stream. In the evening, we cooked rice over a fire. My group burned ours, so we ate noodles from another group!\n\nAfter dinner, Ranger Chai took us for a walk. He asked us to turn off our torches and stand still. At first, I was scared because I could not see anything. Then my eyes got used to the dark, and I saw hundreds of tiny lights between the trees. They were fireflies! Nobody said a word. It was better than any film.\n\nTonight we are going to look at the stars, but the sky is full of grey clouds now, and I can hear thunder. I hope we can still go.\n\nLove,\nPlub"
   }
  ],
  "questions": [
@@ -583,6 +607,1146 @@
    ],
    "answer": 1,
    "explanation_th": "ย่อหน้า 3 บอกว่า It cannot climb stairs คือขึ้นบันไดไม่ได้ ส่วน never gets tired of questions แปลว่าไม่เคยเบื่อคำถาม ไม่ได้บอกว่า Moda เหนื่อย"
+  },
+  {
+   "id": "bdn-conv-0008",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-about-transport",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Tourist: Excuse me. How can I get to the waterfall?\nMan: ___",
+   "choices": [
+    "It is a very beautiful waterfall.",
+    "It opens at eight o'clock.",
+    "You can take bus number 8.",
+    "I went there with my son."
+   ],
+   "answer": 2,
+   "explanation_th": "How can I get to ...? ถามว่าไปอย่างไร จึงตอบว่านั่งรถสาย 8 ส่วน It opens at eight o'clock ใช้ตอบเมื่อถามเวลาเปิด"
+  },
+  {
+   "id": "bdn-conv-0009",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-duration",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Bee: How long is a football match?\nCoach: ___",
+   "choices": [
+    "Ninety minutes.",
+    "Every Saturday.",
+    "Eleven players.",
+    "At four o'clock."
+   ],
+   "answer": 0,
+   "explanation_th": "How long ถามว่านานเท่าไร จึงตอบ Ninety minutes. ส่วน At four o'clock ใช้ตอบว่าเริ่มกี่โมง และ Every Saturday ตอบว่าบ่อยแค่ไหน"
+  },
+  {
+   "id": "bdn-conv-0010",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "making-choices",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Teacher: Do you want to paint the wall or plant trees?\nPun: ___",
+   "choices": [
+    "Yes, I do. Thank you.",
+    "No, I can't paint it.",
+    "The trees are tall.",
+    "Plant trees, please."
+   ],
+   "answer": 3,
+   "explanation_th": "คำถามมี or ให้เลือกหนึ่งอย่าง จึงตอบสิ่งที่เลือกคือ Plant trees, please. ตอบ Yes, I do. ไม่ได้เพราะไม่รู้ว่าเลือกอะไร"
+  },
+  {
+   "id": "bdn-conv-0011",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "responding-to-rules",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Guard: You can't swim here. The water is too deep.\nBoys: ___",
+   "choices": [
+    "Thanks. We'll swim here, then.",
+    "OK. We'll find another place.",
+    "You're welcome. We'll swim now.",
+    "Yes, please. We'd like to swim."
+   ],
+   "answer": 1,
+   "explanation_th": "เจ้าหน้าที่ห้ามว่ายน้ำตรงนี้ จึงตอบรับว่าจะไปหาที่อื่น ส่วน You're welcome ใช้ตอบคำขอบคุณ ไม่ใช่คำห้าม"
+  },
+  {
+   "id": "bdn-conv-0012",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-about-transport",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Nan: What time does the last boat leave the island?\nOfficer: ___",
+   "choices": [
+    "About twenty minutes.",
+    "At half past five.",
+    "From the small pier.",
+    "Fifty baht a person."
+   ],
+   "answer": 1,
+   "explanation_th": "What time ถามเวลา จึงตอบ At half past five. (ห้าโมงครึ่ง) ส่วน About twenty minutes บอกว่าใช้เวลานานเท่าไร ไม่ใช่กี่โมง"
+  },
+  {
+   "id": "bdn-conv-0013",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "asking-duration",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Dew: How long did you stay at the scout camp?\nArm: ___",
+   "choices": [
+    "With my best friend.",
+    "About two weeks ago.",
+    "For three days.",
+    "In a small tent."
+   ],
+   "answer": 2,
+   "explanation_th": "How long did you stay ถามว่าอยู่นานเท่าไร ใช้ For three days. ส่วน two weeks ago บอกว่าไปเมื่อไร ใช้ตอบคำถาม When"
+  },
+  {
+   "id": "bdn-conv-0014",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "showing-sympathy",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Jane: We lost the volleyball final yesterday.\nMark: ___\nJane: Thanks. We'll practise harder.",
+   "choices": [
+    "I'm sorry to hear that.",
+    "Congratulations to you all!",
+    "You're welcome, Jane.",
+    "Of course. Here you are."
+   ],
+   "answer": 0,
+   "explanation_th": "แพ้การแข่งขันเป็นข่าวร้าย ควรพูดว่า I'm sorry to hear that. (เสียใจด้วยนะ) ส่วน Congratulations ใช้ยินดีเมื่อชนะ"
+  },
+  {
+   "id": "bdn-conv-0015",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "finding-the-question",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Teacher: ___\nPim: Twice a week, on Monday and Friday.\nTeacher: That's good. Running keeps you strong.",
+   "choices": [
+    "When did you start running?",
+    "Where do you go running?",
+    "Who do you go running with?",
+    "How often do you run?"
+   ],
+   "answer": 3,
+   "explanation_th": "Twice a week แปลว่าสัปดาห์ละสองครั้ง เป็นคำตอบของ How often ส่วน When did you start ถามว่าเริ่มวิ่งเมื่อไร ต้องตอบเป็นเวลาในอดีต"
+  },
+  {
+   "id": "bdn-conv-0016",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "responding-to-rules",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Park worker: Please don't feed the monkeys. It makes them sick.\nAnn: ___",
+   "choices": [
+    "Yes, please. They look hungry.",
+    "Thanks. I'd like a banana.",
+    "Oh, I didn't know. I'll stop.",
+    "No problem. I'll feed them again."
+   ],
+   "answer": 2,
+   "explanation_th": "เจ้าหน้าที่ขอไม่ให้ให้อาหารลิง จึงตอบว่าไม่รู้มาก่อนและจะหยุด ส่วนข้อที่ขึ้นต้นว่า No problem ฟังเหมือนรับปาก แต่กลับบอกว่าจะให้อาหารอีก"
+  },
+  {
+   "id": "bdn-conv-0017",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "showing-sympathy",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Tim: I fell off my bike, and my knee hurts.\nMai: ___",
+   "choices": [
+    "Good job! You ride so well.",
+    "Poor you! Let me get the nurse.",
+    "Good luck! See you at the race.",
+    "Me too! My bike is new."
+   ],
+   "answer": 1,
+   "explanation_th": "เพื่อนล้มและเจ็บเข่า ควรแสดงความเห็นใจด้วย Poor you! แล้วช่วยตามพยาบาล ส่วน Good job! ใช้ชมเมื่อทำได้ดี"
+  },
+  {
+   "id": "bdn-conv-0018",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "finding-the-question",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Gus: ___\nSom: It was great! We saw dolphins near the boat.\nGus: Wow, you were lucky.",
+   "choices": [
+    "How much is a boat trip?",
+    "What do dolphins like to eat?",
+    "Where will you go by boat?",
+    "How was your sea trip?"
+   ],
+   "answer": 3,
+   "explanation_th": "Som ตอบว่า It was great! เป็นการบอกว่าทริปที่ผ่านมาเป็นอย่างไร คำถามจึงเป็น How was your sea trip? ส่วน Where will you go ถามเรื่องอนาคต"
+  },
+  {
+   "id": "bdn-conv-0019",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "making-choices",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Seller: Which football shirt would you like, the red one or the white one?\nTee: ___",
+   "choices": [
+    "I'll take the red one.",
+    "Yes, it is a nice shirt.",
+    "No, I don't play football.",
+    "It costs two hundred baht."
+   ],
+   "answer": 0,
+   "explanation_th": "Which ... would you like ให้เลือกหนึ่งตัว จึงตอบว่า I'll take the red one. (เอาตัวสีแดง) คำถามที่ขึ้นต้นด้วย Which ตอบด้วย Yes หรือ No ไม่ได้"
+  },
+  {
+   "id": "bdn-conv-0020",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "refusing-an-invitation",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Kla: Let's play table tennis after class.\nBow: Sorry, I can't. ___\nKla: OK. Good luck with it!",
+   "choices": [
+    "I'm really good at it.",
+    "I have a piano test at four.",
+    "I finished all my homework early.",
+    "I brought my own bat today."
+   ],
+   "answer": 1,
+   "explanation_th": "หลัง Sorry, I can't. ต้องเป็นเหตุผลที่ไปไม่ได้ และ Kla อวยพรให้โชคดี จึงเป็นการสอบเปียโน ข้ออื่นเป็นเหตุผลที่เล่นได้"
+  },
+  {
+   "id": "bdn-conv-0021",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "refusing-an-invitation",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Ice: Would you like to join our tree-planting trip on Sunday?\nNam: ___\nIce: No problem. We'll send you some photos.",
+   "choices": [
+    "Yes, I'd love to. What time?",
+    "Sure. I'll bring my own hat.",
+    "Thanks, but I'm busy that day.",
+    "Great! I'd like to plant two trees."
+   ],
+   "answer": 2,
+   "explanation_th": "Ice บอกว่าจะส่งรูปไปให้ แสดงว่า Nam ไม่ได้ไป จึงต้องเป็นคำปฏิเสธสุภาพ Thanks, but I'm busy that day. ข้ออื่นเป็นการตอบตกลงทั้งหมด"
+  },
+  {
+   "id": "bdn-gram-0009",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My sister ___ badminton at the sports hall on Sundays.",
+   "choices": [
+    "plays",
+    "play",
+    "playing",
+    "are playing"
+   ],
+   "answer": 0,
+   "explanation_th": "on Sundays คือทำทุกวันอาทิตย์ ใช้ Present Simple และ My sister เป็นคนเดียว จึงเติม s เป็น plays ส่วน play ใช้กับประธานหลายคน"
+  },
+  {
+   "id": "bdn-gram-0010",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "We ___ a big turtle near the beach yesterday.",
+   "choices": [
+    "see",
+    "seen",
+    "saw",
+    "seeing"
+   ],
+   "answer": 2,
+   "explanation_th": "yesterday เป็นอดีต ใช้กริยาช่อง 2 ของ see คือ saw ส่วน seen เป็นช่อง 3 ใช้เดี่ยว ๆ หลังประธานไม่ได้"
+  },
+  {
+   "id": "bdn-gram-0011",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Look! Two monkeys ___ up the tree.",
+   "choices": [
+    "is climbing",
+    "are climbing",
+    "climbs",
+    "climbing"
+   ],
+   "answer": 1,
+   "explanation_th": "Look! บอกว่ากำลังเกิดขึ้นตอนนี้ และลิงมีสองตัว จึงใช้ are climbing ส่วน is climbing ใช้กับลิงตัวเดียว"
+  },
+  {
+   "id": "bdn-gram-0012",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "My cousins live near the pool, but they ___. They are afraid of water.",
+   "choices": [
+    "isn't swim",
+    "doesn't swim",
+    "aren't swim",
+    "don't swim"
+   ],
+   "answer": 3,
+   "explanation_th": "they กับกริยา swim ทำเป็นปฏิเสธด้วย don't จึงเป็น don't swim ส่วน doesn't ใช้กับ he, she, it และ aren't ตามด้วยกริยาช่อง 1 ไม่ได้"
+  },
+  {
+   "id": "bdn-gram-0013",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "past-simple",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Our scout leader ___ us how to make a fire at camp last month.",
+   "choices": [
+    "taught",
+    "teached",
+    "teaches",
+    "teach"
+   ],
+   "answer": 0,
+   "explanation_th": "last month เป็นอดีต และ teach เปลี่ยนรูปเป็น taught ไม่ได้เติม ed เป็น teached"
+  },
+  {
+   "id": "bdn-gram-0014",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "present-continuous",
+   "cefr": "A1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Be quiet, please. The baby birds ___ now.",
+   "choices": [
+    "sleeps",
+    "is sleeping",
+    "are sleeping",
+    "sleeping"
+   ],
+   "answer": 2,
+   "explanation_th": "now บอกว่ากำลังทำอยู่ และ birds มีหลายตัว จึงใช้ are sleeping ส่วน sleeping อย่างเดียวขาด are"
+  },
+  {
+   "id": "bdn-gram-0015",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The boy with the two footballs ___ the captain of our team.",
+   "choices": [
+    "are",
+    "be",
+    "am",
+    "is"
+   ],
+   "answer": 3,
+   "explanation_th": "ประธานตัวจริงคือ The boy ซึ่งมีคนเดียว จึงใช้ is อย่าหลงใช้ are เพราะเห็น footballs อยู่ติดช่องว่าง"
+  },
+  {
+   "id": "bdn-gram-0016",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "comparatives",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The blue whale is ___ animal in the world.",
+   "choices": [
+    "bigger than",
+    "the biggest",
+    "more big",
+    "the bigger"
+   ],
+   "answer": 1,
+   "explanation_th": "เทียบกับสัตว์ทั้งโลก (in the world) ต้องใช้ขั้นสูงสุด the biggest ส่วน bigger than ใช้เทียบแค่สองสิ่ง"
+  },
+  {
+   "id": "bdn-gram-0017",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The first race starts ___ 8.30 in the morning.",
+   "choices": [
+    "at",
+    "on",
+    "in",
+    "of"
+   ],
+   "answer": 0,
+   "explanation_th": "หน้าเวลาเป็นนาฬิกาใช้ at เช่น at 8.30 ส่วน in ใช้กับช่วงของวัน เช่น in the morning และ on ใช้กับวัน"
+  },
+  {
+   "id": "bdn-gram-0018",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "there-was-there-were",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Last week, there ___ many butterflies in the school garden, but today I can't see any.",
+   "choices": [
+    "is",
+    "are",
+    "were",
+    "was"
+   ],
+   "answer": 2,
+   "explanation_th": "Last week เป็นอดีต และ many butterflies เป็นพหูพจน์ จึงใช้ were ส่วน was ใช้กับของชิ้นเดียวหรือของที่นับไม่ได้"
+  },
+  {
+   "id": "bdn-gram-0019",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "subject-verb-agreement",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "One of my classmates ___ to swimming practice by bike.",
+   "choices": [
+    "go",
+    "goes",
+    "going",
+    "are going"
+   ],
+   "answer": 1,
+   "explanation_th": "ประธานคือ One (หนึ่งคนในกลุ่มเพื่อน) เป็นเอกพจน์ จึงใช้ goes อย่าหลงใช้ go เพราะเห็น classmates เติม s"
+  },
+  {
+   "id": "bdn-gram-0020",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "comparatives",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Climbing this hill is ___ than walking around the lake.",
+   "choices": [
+    "difficult",
+    "the most difficult",
+    "difficulter",
+    "more difficult"
+   ],
+   "answer": 3,
+   "explanation_th": "มี than จึงเป็นขั้นกว่า และ difficult เป็นคำยาว ใช้ more difficult ไม่เติม er เป็น difficulter"
+  },
+  {
+   "id": "bdn-gram-0021",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "prepositions",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We have a music club meeting ___ Wednesday afternoon.",
+   "choices": [
+    "at",
+    "in",
+    "to",
+    "on"
+   ],
+   "answer": 3,
+   "explanation_th": "มีชื่อวันอยู่ด้วยต้องใช้ on เช่น on Wednesday afternoon ส่วน in ใช้เมื่อไม่มีชื่อวัน เช่น in the afternoon"
+  },
+  {
+   "id": "bdn-gram-0022",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "there-was-there-were",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "There ___ a lot of rain last night, so the football field is wet.",
+   "choices": [
+    "was",
+    "were",
+    "is",
+    "are"
+   ],
+   "answer": 0,
+   "explanation_th": "last night เป็นอดีต และ rain นับไม่ได้ จึงใช้ was แม้จะมี a lot of ก็ไม่ใช้ were"
+  },
+  {
+   "id": "bdn-gram-0023",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "first-conditional",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "If we win this match, we ___ in the final next month.",
+   "choices": [
+    "played",
+    "will play",
+    "playing",
+    "has played"
+   ],
+   "answer": 1,
+   "explanation_th": "ประโยคเงื่อนไขที่อาจเกิดจริง หลัง if ใช้ Present Simple (win) อีกครึ่งใช้ will + V1 คือ will play ส่วน played เป็นอดีต ไม่เข้ากับ next month"
+  },
+  {
+   "id": "bdn-gram-0024",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "grammar",
+   "topic": "first-conditional",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "These young trees will die if you ___ them.",
+   "choices": [
+    "won't water",
+    "not water",
+    "don't water",
+    "didn't water"
+   ],
+   "answer": 2,
+   "explanation_th": "ประโยคเงื่อนไขที่อาจเกิดจริง หลัง if ใช้ Present Simple แบบปฏิเสธคือ don't water ส่วน will อยู่ในอีกครึ่งประโยคแล้ว (will die) เรื่องเงื่อนไขทั่วไปแบบนี้จึงไม่ใช้ won't หลัง if"
+  },
+  {
+   "id": "bdn-read-0011",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P03",
+   "question": "Why was the small boy crying?",
+   "choices": [
+    "He was very hungry.",
+    "His shoe was in the mud.",
+    "His legs felt heavy.",
+    "He could not find his mother."
+   ],
+   "answer": 1,
+   "explanation_th": "ย่อหน้า 2 บอกว่า His shoe was stuck in the mud คือรองเท้าติดอยู่ในโคลน ส่วนคนที่รู้สึกขาหนักคือ Fern ไม่ใช่เด็กชาย"
+  },
+  {
+   "id": "bdn-read-0012",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P03",
+   "question": "The word \"crowd\" in paragraph 3 means ___.",
+   "choices": [
+    "a long road",
+    "a gold prize",
+    "a fast runner",
+    "a lot of people"
+   ],
+   "answer": 3,
+   "explanation_th": "ประโยคถัดไปบอกว่า People shouted her name แสดงว่า crowd คือคนจำนวนมาก ไม่ใช่รางวัล เพราะ Fern ไม่ได้เหรียญ"
+  },
+  {
+   "id": "bdn-read-0013",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P03",
+   "question": "Why did Fern get tired after two kilometres?",
+   "choices": [
+    "She ran too fast at first.",
+    "She stopped to help a boy.",
+    "She carried a heavy bag.",
+    "She ran without her shoes."
+   ],
+   "answer": 0,
+   "explanation_th": "ย่อหน้าแรกบอกว่า At the start, she ran too fast แล้วขาจึงหนัก ส่วนการหยุดช่วยเด็กเกิดขึ้นหลังจากที่เหนื่อยแล้ว"
+  },
+  {
+   "id": "bdn-read-0014",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P03",
+   "question": "How did Fern probably feel after the run?",
+   "choices": [
+    "Angry with the little boy",
+    "Sad about losing a medal",
+    "Happy that she helped",
+    "Afraid of all the people"
+   ],
+   "answer": 2,
+   "explanation_th": "Fern ยิ้มตลอดทางกลับบ้านแม้ไม่ได้เหรียญ จึงเดาได้ว่ามีความสุขที่ได้ช่วยคนอื่น ไม่ได้เสียใจเรื่องเหรียญ"
+  },
+  {
+   "id": "bdn-read-0015",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P03",
+   "question": "What does this story teach us?",
+   "choices": [
+    "Helping is better than winning.",
+    "Slow runners should stay at home.",
+    "Always clean your shoes at home.",
+    "Never talk to other runners."
+   ],
+   "answer": 0,
+   "explanation_th": "Fern เข้าเส้นชัยเกือบสุดท้ายเพราะหยุดช่วยเด็ก แต่ทุกคนชื่นชมและเธอมีความสุข เรื่องจึงสอนว่าการช่วยเหลือสำคัญกว่าชัยชนะ ไม่ได้บอกว่าคนวิ่งช้าไม่ควรมา"
+  },
+  {
+   "id": "bdn-read-0016",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P04",
+   "question": "What time does the football final start?",
+   "choices": [
+    "At 8.30",
+    "At 9.30",
+    "At 10.30",
+    "At 12.00"
+   ],
+   "answer": 2,
+   "explanation_th": "ดูตารางที่คำว่า Football final จะตรงกับเวลา 10.30 ส่วน 9.30 เป็นเวลาแข่งชักเย่อ (tug of war)"
+  },
+  {
+   "id": "bdn-read-0017",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P04",
+   "question": "What is this notice for?",
+   "choices": [
+    "To sell team shirts to parents",
+    "To tell people about Sports Day",
+    "To invite students to a football club",
+    "To thank the teachers for their help"
+   ],
+   "answer": 1,
+   "explanation_th": "ประกาศบอกตารางเวลาและสิ่งที่ต้องเตรียมในวันกีฬาสี ส่วนเสื้อทีมพูดถึงแค่ให้ใส่มา ไม่ได้ประกาศขาย"
+  },
+  {
+   "id": "bdn-read-0018",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P04",
+   "question": "Why should parents come by bus?",
+   "choices": [
+    "The school is far away.",
+    "The bus is free that day.",
+    "The roads will be wet.",
+    "They can't park at school."
+   ],
+   "answer": 3,
+   "explanation_th": "ประกาศบอกว่า the school car park will be closed คือลานจอดรถปิด ผู้ปกครองจึงจอดรถที่โรงเรียนไม่ได้ ไม่มีตรงไหนบอกว่ารถบัสฟรี"
+  },
+  {
+   "id": "bdn-read-0019",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P04",
+   "question": "Which event is for parents?",
+   "choices": [
+    "The sack race",
+    "The tug of war",
+    "The 100-metre race",
+    "The football final"
+   ],
+   "answer": 0,
+   "explanation_th": "ตารางเขียนว่า Sack race for parents (วิ่งกระสอบสำหรับผู้ปกครอง) ส่วน tug of war เป็นของครูกับนักเรียน"
+  },
+  {
+   "id": "bdn-read-0020",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P04",
+   "question": "It is raining hard on Friday. What will probably happen?",
+   "choices": [
+    "The races will be on Monday.",
+    "Everyone will stay at home.",
+    "The final will be in the gym.",
+    "Students will run in the gym."
+   ],
+   "answer": 3,
+   "explanation_th": "ถ้าฝนตก การแข่งวิ่งจะย้ายไปในโรงยิม นักเรียนจึงวิ่งในโรงยิม ส่วนที่เลื่อนไปวันจันทร์คือฟุตบอลรอบชิง ไม่ใช่การแข่งวิ่ง"
+  },
+  {
+   "id": "bdn-read-0021",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P05",
+   "question": "What is the text mainly about?",
+   "choices": [
+    "A club that helps birds",
+    "A teacher who sells birds",
+    "A garden with no birds",
+    "A boy who found a nest"
+   ],
+   "answer": 0,
+   "explanation_th": "ทั้งเรื่องเล่าว่าชมรมนักเรียนทำสวนให้นกมาอยู่และนับนก ส่วนเรื่องสวนไม่มีนกเป็นแค่ช่วงเดือนแรก ไม่ใช่ใจความทั้งเรื่อง"
+  },
+  {
+   "id": "bdn-read-0022",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P05",
+   "question": "What did the students do first?",
+   "choices": [
+    "They planted trees.",
+    "They picked up rubbish.",
+    "They put out water.",
+    "They counted the birds."
+   ],
+   "answer": 1,
+   "explanation_th": "ย่อหน้าแรกบอกว่า First, they picked up the rubbish. ส่วนการปลูกต้นไม้มาหลังคำว่า Next จึงเป็นขั้นที่สอง"
+  },
+  {
+   "id": "bdn-read-0023",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P05",
+   "question": "The word \"patient\" in paragraph 2 means ___.",
+   "choices": [
+    "ill and in hospital",
+    "tired and sleepy",
+    "quick to get angry",
+    "able to wait calmly"
+   ],
+   "answer": 3,
+   "explanation_th": "ครูพูดว่า Good things take time (สิ่งดี ๆ ต้องใช้เวลา) patient ในที่นี้จึงแปลว่าอดทนรอได้ ถึงแม้คำนี้แปลว่าคนไข้ได้ แต่ในเรื่องไม่มีใครป่วย"
+  },
+  {
+   "id": "bdn-read-0024",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P05",
+   "question": "Why did the two yellow birds come to the garden?",
+   "choices": [
+    "To drink water",
+    "To look at the board",
+    "To eat rubbish",
+    "To play with students"
+   ],
+   "answer": 0,
+   "explanation_th": "ย่อหน้า 2 บอกว่า two little yellow birds came to drink คือมากินน้ำที่นักเรียนวางไว้ ส่วนขยะถูกเก็บออกไปก่อนแล้ว"
+  },
+  {
+   "id": "bdn-read-0025",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P05",
+   "question": "What does the club's rule tell the members?",
+   "choices": [
+    "Count the birds twice.",
+    "Wash your hands first.",
+    "Don't touch the birds.",
+    "Don't look at the birds."
+   ],
+   "answer": 2,
+   "explanation_th": "watch with your eyes, not with your hands คือดูด้วยตา อย่าใช้มือ หมายความว่าห้ามจับนก แต่ยังดูนกได้"
+  },
+  {
+   "id": "bdn-read-0026",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P06",
+   "question": "What were the tiny lights between the trees?",
+   "choices": [
+    "Torches",
+    "Stars",
+    "Fireflies",
+    "Campfires"
+   ],
+   "answer": 2,
+   "explanation_th": "จดหมายบอกว่า They were fireflies! คือหิ่งห้อย ส่วนไฟฉาย (torches) ทุกคนปิดไปแล้ว และดาวจะไปดูคืนนี้"
+  },
+  {
+   "id": "bdn-read-0027",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "specific-detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P06",
+   "question": "Why did Plub's group eat noodles?",
+   "choices": [
+    "They didn't like rice.",
+    "They burned their rice.",
+    "They couldn't make a fire.",
+    "They left their rice at home."
+   ],
+   "answer": 1,
+   "explanation_th": "My group burned ours คำว่า ours หมายถึงข้าวของกลุ่มเขา คือหุงข้าวไหม้จึงต้องกินบะหมี่ พวกเขาก่อไฟได้ เพราะหุงข้าวบนกองไฟ"
+  },
+  {
+   "id": "bdn-read-0028",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "vocabulary-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P06",
+   "question": "What does \"my eyes got used to the dark\" mean?",
+   "choices": [
+    "My eyes hurt in the dark.",
+    "I closed my eyes and slept.",
+    "I used a torch to look around.",
+    "I slowly began to see better."
+   ],
+   "answer": 3,
+   "explanation_th": "ตอนแรกมองไม่เห็นอะไร ต่อมาเห็นแสงเล็ก ๆ แสดงว่าตาค่อย ๆ ชินกับความมืดและเห็นดีขึ้น used ในที่นี้ไม่ได้แปลว่าใช้ไฟฉาย"
+  },
+  {
+   "id": "bdn-read-0029",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P06",
+   "question": "Why did nobody probably say a word?",
+   "choices": [
+    "They were all asleep.",
+    "They loved the lights.",
+    "They were angry with Plub.",
+    "They wanted to go home."
+   ],
+   "answer": 1,
+   "explanation_th": "Plub บอกว่าการได้ดูหิ่งห้อยดีกว่าหนังเรื่องไหน ๆ จึงเดาได้ว่าทุกคนเงียบเพราะประทับใจแสงนั้น พวกเขายืนดูอยู่ ไม่ได้หลับ"
+  },
+  {
+   "id": "bdn-read-0030",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P06",
+   "question": "Why might the students not see the stars tonight?",
+   "choices": [
+    "The forest is too noisy.",
+    "The ranger is not there.",
+    "The weather may be bad.",
+    "Their torches are broken."
+   ],
+   "answer": 2,
+   "explanation_th": "ท้องฟ้ามีเมฆเทาเต็มและได้ยินเสียงฟ้าร้อง (thunder) แสดงว่าฝนอาจตก จึงอาจดูดาวไม่ได้ ไม่มีตรงไหนบอกว่าไฟฉายเสีย"
+  },
+  {
+   "id": "bdn-voc-0006",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "travel-objects",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "It gets very dark at the camp, so please bring a ___ to help you see at night.",
+   "choices": [
+    "blanket",
+    "torch",
+    "map",
+    "towel"
+   ],
+   "answer": 1,
+   "explanation_th": "ที่ค่ายมืดมาก ต้องใช้ torch (ไฟฉาย) เพื่อให้มองเห็น ส่วน map คือแผนที่ ซึ่งในที่มืดก็มองไม่เห็นเหมือนกัน"
+  },
+  {
+   "id": "bdn-voc-0007",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "transport",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The river is wide and there is no bridge here, so we cross it by ___.",
+   "choices": [
+    "train",
+    "van",
+    "bicycle",
+    "ferry"
+   ],
+   "answer": 3,
+   "explanation_th": "แม่น้ำกว้างและไม่มีสะพาน จึงต้องข้ามด้วย ferry (เรือข้ามฟาก) ส่วนรถไฟ รถตู้ และจักรยานข้ามน้ำไม่ได้ถ้าไม่มีสะพาน"
+  },
+  {
+   "id": "bdn-voc-0008",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "The football match finished 2-2. Nobody won. It was a ___.",
+   "choices": [
+    "draw",
+    "goal",
+    "prize",
+    "race"
+   ],
+   "answer": 0,
+   "explanation_th": "คะแนนเท่ากันและไม่มีใครชนะคือเสมอกัน ใช้ draw คำนี้แปลว่าวาดรูปก็ได้ แต่ในกีฬาแปลว่าเสมอ ส่วน goal คือประตูที่ยิงได้"
+  },
+  {
+   "id": "bdn-voc-0009",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "travel-objects",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "It will be hot and sunny at the beach. Put some ___ on your skin so it doesn't burn.",
+   "choices": [
+    "toothpaste",
+    "shampoo",
+    "sunscreen",
+    "perfume"
+   ],
+   "answer": 2,
+   "explanation_th": "กันไม่ให้ผิวไหม้แดดต้องทา sunscreen (ครีมกันแดด) ส่วน perfume คือน้ำหอม ใช้กับผิวได้แต่กันแดดไม่ได้"
+  },
+  {
+   "id": "bdn-voc-0010",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "transport",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The road was full of cars, and our bus moved very slowly. We were stuck in a traffic ___.",
+   "choices": [
+    "light",
+    "sign",
+    "jam",
+    "rule"
+   ],
+   "answer": 2,
+   "explanation_th": "รถเต็มถนนและเคลื่อนช้าคือรถติด ใช้ traffic jam ส่วน traffic light คือสัญญาณไฟจราจร"
+  },
+  {
+   "id": "bdn-voc-0011",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "technology-verbs",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The waterfall photos are on my camera. I will ___ them to my computer and then print them.",
+   "choices": [
+    "close",
+    "copy",
+    "type",
+    "click"
+   ],
+   "answer": 1,
+   "explanation_th": "ย้ายรูปจากกล้องไปไว้ในคอมพิวเตอร์ใช้ copy ... to ... (คัดลอกไปที่) ส่วน type คือพิมพ์ตัวอักษร ใช้กับรูปถ่ายไม่ได้"
+  },
+  {
+   "id": "bdn-voc-0012",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "The forest path was so ___ that only one person could walk on it at a time.",
+   "choices": [
+    "narrow",
+    "wide",
+    "flat",
+    "short"
+   ],
+   "answer": 0,
+   "explanation_th": "เดินได้ทีละคนแสดงว่าทางแคบ ใช้ narrow ส่วน wide แปลว่ากว้าง ซึ่งตรงกันข้าม"
+  },
+  {
+   "id": "bdn-voc-0013",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "technology-verbs",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "We can't hear the sports video because it is too quiet. Please ___ the sound.",
+   "choices": [
+    "turn off",
+    "turn down",
+    "turn over",
+    "turn up"
+   ],
+   "answer": 3,
+   "explanation_th": "เสียงเบาเกินไปต้องเร่งเสียง ใช้ turn up ส่วน turn down คือลดเสียง และ turn off คือปิด ซึ่งจะยิ่งไม่ได้ยิน"
+  },
+  {
+   "id": "bdn-voc-0014",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Our team was losing 0-2, but the players didn't give up. They scored three goals and won 3-2.\nWhat does \"didn't give up\" mean?",
+   "choices": [
+    "got very tired",
+    "kept on trying",
+    "stopped playing",
+    "lost the ball"
+   ],
+   "answer": 1,
+   "explanation_th": "ทีมตามอยู่แต่ยังยิงเพิ่มจนชนะ แสดงว่า didn't give up คือไม่ยอมแพ้ พยายามต่อไป ส่วน stopped playing คือความหมายของ gave up ซึ่งตรงกันข้าม"
+  },
+  {
+   "id": "bdn-voc-0015",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "vocabulary",
+   "topic": "word-in-context",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Only five students were in the running club last year, but the club is very popular now.\nWhat is true about the club now?",
+   "choices": [
+    "Many students like it.",
+    "Few students know it.",
+    "It is closed this year.",
+    "It has the same five members."
+   ],
+   "answer": 0,
+   "explanation_th": "popular แปลว่าเป็นที่นิยม และ but บอกว่าต่างจากปีที่แล้วที่มีแค่ 5 คน ตอนนี้จึงมีคนชอบมาก ส่วน Few students แปลว่านักเรียนน้อยคน ซึ่งตรงกันข้าม"
   }
  ]
 }

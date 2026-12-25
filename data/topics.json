@@ -1,0 +1,647 @@
+{
+ "groups": [
+  {
+   "id": "present-tenses",
+   "name": "Present Simple / Continuous",
+   "th": "ปัจจุบันทั่วไปกับกำลังทำ",
+   "tip": "เรื่องที่ทำเป็นประจำหรือเป็นจริงเสมอใช้ V1 (he/she/it เติม s) ส่วนสิ่งที่กำลังเกิดตอนนี้ใช้ is/am/are + V-ing",
+   "example": "She walks to school every day. / She is walking now.",
+   "topics": [
+    "present-simple",
+    "present-continuous"
+   ]
+  },
+  {
+   "id": "past-simple",
+   "name": "Past Simple",
+   "th": "อดีตที่จบแล้ว",
+   "tip": "เห็นคำบอกเวลาในอดีต เช่น yesterday, last week, ago ให้ใช้กริยาช่อง 2 ส่วนประโยคคำถามและปฏิเสธใช้ did + V1",
+   "example": "We visited Chiang Mai last year. / Did you go?",
+   "topics": [
+    "past-simple",
+    "past-of-be",
+    "there-was-there-were",
+    "past-question",
+    "past-continuous"
+   ]
+  },
+  {
+   "id": "future",
+   "name": "Future",
+   "th": "อนาคต",
+   "tip": "will ใช้กับการตัดสินใจทันทีหรือการคาดเดา be going to ใช้กับแผนที่ตั้งใจไว้ ส่วน will have + V3 คือจะเสร็จก่อนเวลาหนึ่งในอนาคต",
+   "example": "I am going to visit my aunt tomorrow.",
+   "topics": [
+    "future",
+    "future-perfect"
+   ]
+  },
+  {
+   "id": "present-perfect",
+   "name": "Present Perfect",
+   "th": "อดีตที่โยงถึงปัจจุบัน",
+   "tip": "ใช้ have/has + V3 คู่กับ for (ช่วงเวลา), since (จุดเริ่ม), just, already, yet ถ้าเน้นว่าทำต่อเนื่องใช้ have been + V-ing และห้ามใช้กับเวลาที่จบแล้วอย่าง yesterday",
+   "example": "I have lived here for five years.",
+   "topics": [
+    "present-perfect",
+    "present-perfect-for-since",
+    "present-perfect-continuous"
+   ]
+  },
+  {
+   "id": "past-perfect",
+   "name": "Past Perfect",
+   "th": "อดีตที่เกิดก่อนอดีต",
+   "tip": "มีสองเหตุการณ์ในอดีต เหตุการณ์ที่เกิดก่อนใช้ had + V3 เหตุการณ์ที่เกิดทีหลังใช้ V2",
+   "example": "The train had left before we arrived.",
+   "topics": [
+    "past-perfect",
+    "past-perfect-continuous",
+    "past-perfect-passive"
+   ]
+  },
+  {
+   "id": "used-to",
+   "name": "used to / be used to",
+   "th": "เคยทำกับคุ้นเคย",
+   "tip": "used to + V1 คือเคยทำแต่ตอนนี้ไม่ทำแล้ว ส่วน be used to + V-ing คือคุ้นเคยกับสิ่งนั้น",
+   "example": "I used to live in Surin. / I am used to getting up early.",
+   "topics": [
+    "used-to",
+    "be-used-to"
+   ]
+  },
+  {
+   "id": "modals",
+   "name": "Modals",
+   "th": "กริยาช่วย can, must, should",
+   "tip": "หลัง can, must, should, may ใช้ V1 เสมอ ไม่มี to และไม่เติม s แล้วเลือกตามความหมาย เช่น ความสามารถ ข้อบังคับ หรือคำแนะนำ",
+   "example": "You should see a doctor.",
+   "topics": [
+    "modals",
+    "modal-can",
+    "modal-verbs"
+   ]
+  },
+  {
+   "id": "modal-perfect",
+   "name": "Modal Perfect",
+   "th": "คาดเดาหรือเสียดายเรื่องในอดีต",
+   "tip": "must have + V3 คือคงจะเกิดขึ้นแน่ should have + V3 คือควรทำแต่ไม่ได้ทำ could have + V3 คือทำได้แต่ไม่ได้ทำ",
+   "example": "You should have told me earlier.",
+   "topics": [
+    "modal-perfect"
+   ]
+  },
+  {
+   "id": "conditionals",
+   "name": "If-clauses",
+   "th": "ประโยคเงื่อนไข",
+   "tip": "แบบที่ 1: If + V1, will + V1 · แบบที่ 2: If + V2, would + V1 · แบบที่ 3: If + had V3, would have + V3 ดูก่อนว่าเรื่องเป็นไปได้จริง สมมติปัจจุบัน หรือสมมติอดีต",
+   "example": "If I had studied, I would have passed.",
+   "topics": [
+    "first-conditional",
+    "second-conditional",
+    "third-conditional",
+    "mixed-conditional",
+    "conditionals"
+   ]
+  },
+  {
+   "id": "wish",
+   "name": "wish / would rather / it’s time",
+   "th": "ความปรารถนาที่ตรงข้ามความจริง",
+   "tip": "ปรารถนาเรื่องปัจจุบันใช้ wish + V2 เรื่องอดีตใช้ wish + had V3 ส่วน it’s time และ would rather ตามด้วยประธานอีกคนใช้ V2",
+   "example": "I wish I had more time.",
+   "topics": [
+    "wish",
+    "would-rather",
+    "it's-time",
+    "wish-past"
+   ]
+  },
+  {
+   "id": "passive-voice",
+   "name": "Passive Voice",
+   "th": "ประธานถูกกระทำ",
+   "tip": "ถามว่าประธานทำเองหรือถูกทำ ถ้าถูกทำใช้ be + V3 โดยเปลี่ยน be ตาม tense",
+   "example": "The bridge was built in 1990.",
+   "topics": [
+    "passive-voice",
+    "passive",
+    "passive-reporting"
+   ]
+  },
+  {
+   "id": "causative",
+   "name": "Causative",
+   "th": "ให้คนอื่นทำ",
+   "tip": "have + คน + V1, get + คน + to V1, make + คน + V1 แต่ถ้าเป็นของที่ถูกทำ ใช้ have/get + ของ + V3",
+   "example": "I had my hair cut.",
+   "topics": [
+    "causative",
+    "causative-make"
+   ]
+  },
+  {
+   "id": "gerund-infinitive",
+   "name": "Gerund / Infinitive",
+   "th": "V-ing หรือ to V",
+   "tip": "enjoy, avoid, finish และหลังคำบุพบทใช้ V-ing ส่วน want, decide, hope ใช้ to + V1 ควรจำเป็นกลุ่ม",
+   "example": "She enjoys reading. / She wants to read.",
+   "topics": [
+    "gerund-infinitive",
+    "infinitive",
+    "gerund-after-preposition",
+    "verb-ing",
+    "verb-pattern",
+    "gerund",
+    "verb-meaning-pattern"
+   ]
+  },
+  {
+   "id": "reported-speech",
+   "name": "Reported Speech",
+   "th": "เล่าคำพูดคนอื่น",
+   "tip": "ถอย tense ลงหนึ่งขั้น เปลี่ยนสรรพนามและคำบอกเวลา คำถามในประโยคเล่าเรียงแบบบอกเล่า ไม่ต้องสลับกริยา",
+   "example": "He asked where I lived.",
+   "topics": [
+    "reported-speech"
+   ]
+  },
+  {
+   "id": "clauses",
+   "name": "Relative / Participle Clauses",
+   "th": "ประโยคขยายและการลดรูป",
+   "tip": "who ใช้กับคน which ใช้กับของ whose แสดงเจ้าของ ลดรูปเป็น V-ing เมื่อคำที่ขยายทำเอง และเป็น V3 เมื่อถูกทำ",
+   "example": "The man standing there is my uncle.",
+   "topics": [
+    "relative-clauses",
+    "reduced-relative-clauses",
+    "participle-clauses",
+    "reduced-clauses",
+    "relative-clause",
+    "relative-clause-whose",
+    "participle-phrase"
+   ]
+  },
+  {
+   "id": "connectors",
+   "name": "Connectors",
+   "th": "คำเชื่อม",
+   "tip": "ดูว่าสองส่วนขัดกันหรือเป็นเหตุผลกัน although + ประโยค, despite + คำนาม, however ขึ้นประโยคใหม่, because บอกเหตุ และ so บอกผล",
+   "example": "Although it rained, we went out.",
+   "topics": [
+    "contrast-connectors",
+    "connectors",
+    "conjunctions",
+    "conjunction",
+    "error-connector"
+   ]
+  },
+  {
+   "id": "subject-verb",
+   "name": "Subject–Verb Agreement",
+   "th": "ประธานกับกริยาต้องตรงกัน",
+   "tip": "หาประธานตัวจริงก่อน อย่าดูคำที่อยู่ติดกริยา each และ everyone เป็นเอกพจน์ และประธานหนึ่งตัวไม่ต้องมีสรรพนามซ้ำ",
+   "example": "One of my friends lives here.",
+   "topics": [
+    "subject-verb-agreement",
+    "double-subject",
+    "error-subject-verb-agreement"
+   ]
+  },
+  {
+   "id": "nouns",
+   "name": "Nouns & Quantifiers",
+   "th": "คำนาม จำนวน และ there is/are",
+   "tip": "นับได้ใช้ many, a few นับไม่ได้ใช้ much, a little ส่วน there is/are ให้ดูคำนามที่ตามมาว่าเอกพจน์หรือพหูพจน์",
+   "example": "There are many books. / There is some water.",
+   "topics": [
+    "countable-uncountable",
+    "quantifier",
+    "quantifiers",
+    "there-is-are",
+    "articles",
+    "other-another"
+   ]
+  },
+  {
+   "id": "pronouns",
+   "name": "Pronouns",
+   "th": "คำสรรพนาม",
+   "tip": "ก่อนกริยาใช้ I, he, they หลังกริยาหรือบุพบทใช้ me, him, them แสดงเจ้าของใช้ my + คำนาม หรือ mine ตัวเดียว และ this/that คู่กับเอกพจน์",
+   "example": "This book is mine.",
+   "topics": [
+    "pronouns",
+    "object-pronouns",
+    "possessive-pronoun",
+    "demonstratives",
+    "error-pronoun-reference"
+   ]
+  },
+  {
+   "id": "comparison",
+   "name": "Comparison",
+   "th": "การเปรียบเทียบ",
+   "tip": "เทียบสองสิ่งใช้ -er/more … than เทียบสามสิ่งขึ้นไปใช้ the -est/the most เท่ากันใช้ as … as และห้ามใช้ more กับ -er พร้อมกัน",
+   "example": "He is taller than me.",
+   "topics": [
+    "comparison",
+    "comparative",
+    "comparatives"
+   ]
+  },
+  {
+   "id": "prepositions",
+   "name": "Prepositions",
+   "th": "คำบุพบท",
+   "tip": "เวลา: at + โมง, on + วัน, in + เดือนหรือปี สถานที่: at จุด, on บนพื้นผิว, in ข้างใน และจำคำที่ใช้คู่กัน เช่น interested in",
+   "example": "The class starts at nine on Monday.",
+   "topics": [
+    "prepositions",
+    "preposition-of-time",
+    "preposition"
+   ]
+  },
+  {
+   "id": "adjectives-adverbs",
+   "name": "Adjectives & Adverbs",
+   "th": "คำคุณศัพท์และกริยาวิเศษณ์",
+   "tip": "adjective ขยายคำนามหรืออยู่หลัง be ส่วน adverb ขยายกริยา คนรู้สึกใช้ -ed สิ่งที่ทำให้รู้สึกใช้ -ing",
+   "example": "I am bored because the film is boring.",
+   "topics": [
+    "adjectives",
+    "adverbs",
+    "adjectives-ed-ing",
+    "ed-ing-adjectives",
+    "so-such"
+   ]
+  },
+  {
+   "id": "questions",
+   "name": "Questions & Imperatives",
+   "th": "การตั้งคำถามและคำสั่ง",
+   "tip": "ดูคำตอบก่อนว่าบอกคน เวลา สถานที่ หรือเหตุผล แล้วเลือก who, when, where, why ส่วน question tag สลับบอกเล่ากับปฏิเสธ และคำสั่งขึ้นต้นด้วย V1",
+   "example": "You like tea, don’t you?",
+   "topics": [
+    "question-words",
+    "question-tags",
+    "finding-the-question",
+    "imperative"
+   ]
+  },
+  {
+   "id": "advanced-structures",
+   "name": "Inversion, Subjunctive, Cleft",
+   "th": "โครงสร้างเน้นความ",
+   "tip": "คำปฏิเสธขึ้นต้นประโยคต้องสลับกริยาช่วยมาหน้าประธาน suggest/insist that + ประธาน + V1 และ It is … that ใช้เน้นข้อมูล",
+   "example": "Never have I seen such a view.",
+   "topics": [
+    "inversion",
+    "subjunctive",
+    "cleft-sentences"
+   ]
+  },
+  {
+   "id": "sentence-check",
+   "name": "Sentence Check",
+   "th": "ตรวจประโยคและเครื่องหมาย",
+   "tip": "อ่านทั้งประโยค เช็กประธาน กริยา tense และเครื่องหมายวรรคตอนทีละอย่าง แล้วค่อยเลือก",
+   "example": "Where do you live?",
+   "topics": [
+    "punctuation",
+    "correct-sentence",
+    "incorrect-sentence",
+    "formal-language",
+    "error-parallel-structure",
+    "error-indirect-question"
+   ]
+  },
+  {
+   "id": "vocab-daily",
+   "name": "Everyday Vocabulary",
+   "th": "คำศัพท์ใกล้ตัว",
+   "tip": "จำเป็นหมวด เช่น ครอบครัว อาหาร สถานที่ แล้วแต่งประโยคของตัวเองอย่างน้อยหนึ่งประโยคต่อคำ",
+   "example": "My aunt works at a bakery.",
+   "topics": [
+    "family",
+    "school",
+    "food",
+    "daily-routine",
+    "animals",
+    "places-in-town",
+    "weather",
+    "sports",
+    "travel-objects",
+    "transport",
+    "kitchen-objects",
+    "hobbies",
+    "places",
+    "clubs",
+    "library",
+    "art",
+    "city",
+    "personality",
+    "adjective",
+    "vocabulary:time",
+    "vocabulary:health"
+   ]
+  },
+  {
+   "id": "vocab-topic",
+   "name": "Topic Vocabulary",
+   "th": "คำศัพท์ตามเรื่อง",
+   "tip": "อ่านบทความสั้นในเรื่องนั้นสัปดาห์ละเรื่อง จดคำพร้อมคำที่มักอยู่ด้วยกัน เช่น reduce pollution",
+   "example": "We must reduce pollution.",
+   "topics": [
+    "technology",
+    "environment",
+    "jobs",
+    "media",
+    "education",
+    "business",
+    "mental-health",
+    "social-media",
+    "economics",
+    "science",
+    "global-issues",
+    "science-at-home",
+    "technology-verbs"
+   ]
+  },
+  {
+   "id": "word-relations",
+   "name": "Synonyms & Word Choice",
+   "th": "คำความหมายเหมือน ตรงข้าม และคำที่มักสับสน",
+   "tip": "ลองแทนคำลงในประโยค ถ้าความหมายไม่เปลี่ยนคือ synonym และจำคำที่คล้ายกันเป็นคู่ เช่น borrow กับ lend",
+   "example": "Can I borrow your pen?",
+   "topics": [
+    "synonym-antonym",
+    "synonym",
+    "antonym",
+    "collocation",
+    "confusing-words",
+    "phrasal-verb",
+    "word-choice",
+    "idioms",
+    "idiom",
+    "phrases"
+   ]
+  },
+  {
+   "id": "word-formation",
+   "name": "Word Formation",
+   "th": "การเปลี่ยนรูปคำ",
+   "tip": "ดูตำแหน่งในประโยคว่าต้องการคำนาม กริยา หรือคุณศัพท์ แล้วดูท้ายคำ เช่น -tion คือคำนาม -ful คือคุณศัพท์ -ly คือกริยาวิเศษณ์",
+   "example": "success → successful → successfully",
+   "topics": [
+    "word-formation",
+    "word-form"
+   ]
+  },
+  {
+   "id": "word-in-context",
+   "name": "Words in Context",
+   "th": "เดาความหมายจากบริบท",
+   "tip": "อ่านประโยคก่อนหน้าและหลังคำนั้น มองหาตัวอย่าง คำตรงข้าม หรือคำอธิบาย แล้วลองแทนตัวเลือกลงไป",
+   "example": "It was so tiny that I could hardly see it.",
+   "topics": [
+    "vocabulary-in-context",
+    "word-in-context",
+    "vocabulary",
+    "word-meaning",
+    "context-clue"
+   ]
+  },
+  {
+   "id": "conv-requests",
+   "name": "Requests & Offers",
+   "th": "ขอร้อง เสนอ ขออนุญาต และชวน",
+   "tip": "ดูว่าใครเป็นคนทำ Could you …? คือขอให้เขาทำ Can I …? คือขอทำเอง และปฏิเสธสุภาพด้วย I’d love to, but …",
+   "example": "Could you help me, please?",
+   "topics": [
+    "requests",
+    "offers",
+    "permission",
+    "suggestions",
+    "advice",
+    "declining",
+    "invitations",
+    "asking-permission",
+    "classroom-permission",
+    "offering-help",
+    "refusing-an-invitation",
+    "declining-invitation",
+    "asking-for-help",
+    "polite-questions",
+    "responding",
+    "responding-to-rules",
+    "making-choices",
+    "invitation",
+    "giving-advice",
+    "choosing",
+    "denying-politely",
+    "suggesting-solutions",
+    "refusing-permission"
+   ]
+  },
+  {
+   "id": "conv-feelings",
+   "name": "Social Responses",
+   "th": "ขอบคุณ ขอโทษ แสดงความรู้สึก",
+   "tip": "จับก่อนว่าอีกฝ่ายบอกข่าวดีหรือข่าวร้าย ข่าวดีตอบ Congratulations! ข่าวร้ายตอบ I’m sorry to hear that. ขอโทษมาตอบ That’s all right.",
+   "example": "I failed my test. — I’m sorry to hear that.",
+   "topics": [
+    "apologising",
+    "thanking",
+    "reacting-to-news",
+    "sympathy",
+    "encouraging",
+    "feelings",
+    "greetings",
+    "special-occasions",
+    "farewells",
+    "wishes",
+    "wishing-luck",
+    "congratulating",
+    "surprise",
+    "comforting",
+    "showing-sympathy",
+    "apology",
+    "accepting-an-apology",
+    "regret",
+    "complaints",
+    "small-talk",
+    "expressing-concern",
+    "compliments",
+    "responding-to-concerns",
+    "making-a-complaint"
+   ]
+  },
+  {
+   "id": "conv-information",
+   "name": "Asking for Information",
+   "th": "ถามและให้ข้อมูล",
+   "tip": "ฟังคำขึ้นต้นคำถามให้ชัด How long ถามระยะเวลา How often ถามความถี่ How much ถามราคา แล้วเลือกคำตอบที่ให้ข้อมูลชนิดนั้น",
+   "example": "How often do you swim? — Twice a week.",
+   "topics": [
+    "directions",
+    "telephone",
+    "time",
+    "shopping",
+    "frequency",
+    "duration",
+    "restaurant",
+    "health",
+    "asking-information",
+    "asking-meaning",
+    "clarifying",
+    "arrangements",
+    "availability",
+    "travel",
+    "hotel",
+    "job-interview",
+    "personal-info",
+    "personal-questions",
+    "experiences",
+    "activities",
+    "possession",
+    "asking-about-transport",
+    "asking-duration",
+    "asking-time",
+    "price",
+    "bargaining",
+    "at-the-doctor",
+    "asking-for-repetition",
+    "asking-to-repeat",
+    "future-plans",
+    "free-time",
+    "family-talk",
+    "describing-people",
+    "work",
+    "phone",
+    "time-arrangement",
+    "asking-experience",
+    "confirming",
+    "asking-about-problems",
+    "rearranging-time",
+    "conversation:weather",
+    "conversation:education",
+    "conversation:jobs"
+   ]
+  },
+  {
+   "id": "conv-opinions",
+   "name": "Opinions & Reasons",
+   "th": "ความเห็น เหตุผล และความหมายแฝง",
+   "tip": "เห็นด้วยใช้ I think so too. ไม่เห็นด้วยอย่างสุภาพใช้ I see your point, but … และสังเกตว่าคำตอบอ้อมหมายถึงใช่หรือไม่ใช่",
+   "example": "I see your point, but I don’t agree.",
+   "topics": [
+    "opinions",
+    "agreeing",
+    "disagreeing",
+    "preferences",
+    "giving-reasons",
+    "examples",
+    "explaining",
+    "asking-opinion",
+    "hedging",
+    "predictions",
+    "hypothetical",
+    "deduction",
+    "problems",
+    "reporting",
+    "indirect-meaning",
+    "implied-meaning",
+    "giving-opinion",
+    "speaker-intention"
+   ]
+  },
+  {
+   "id": "reading-detail",
+   "name": "Reading for Details",
+   "th": "หารายละเอียด",
+   "tip": "อ่านคำถามก่อน ขีดคำสำคัญ แล้วกลับไปหาจุดที่พูดถึงในบท คำตอบมักใช้คำอื่นที่ความหมายเดียวกัน",
+   "example": "Question: When…? → มองหาวันและเวลา",
+   "topics": [
+    "detail",
+    "specific-detail",
+    "cause-and-effect",
+    "sequence",
+    "true-statement",
+    "cause-reason",
+    "reference"
+   ]
+  },
+  {
+   "id": "reading-main-idea",
+   "name": "Main Idea & Purpose",
+   "th": "ใจความสำคัญและจุดประสงค์",
+   "tip": "อ่านประโยคแรกและประโยคสุดท้ายของแต่ละย่อหน้า คำตอบต้องคลุมทั้งเรื่อง ตัวที่พูดแค่จุดเดียวมักผิด",
+   "example": "What is the passage mainly about?",
+   "topics": [
+    "main-idea",
+    "purpose",
+    "best-title"
+   ]
+  },
+  {
+   "id": "reading-inference",
+   "name": "Inference",
+   "th": "อ่านแล้วสรุปต่อ",
+   "tip": "คำตอบไม่ได้เขียนตรง ๆ แต่ต้องมีหลักฐานในบท ถามตัวเองว่าประโยคไหนทำให้สรุปแบบนี้ได้",
+   "example": "He took an umbrella. → เขาคิดว่าฝนจะตก",
+   "topics": [
+    "inference",
+    "application",
+    "attitude",
+    "applying-information",
+    "feeling",
+    "figurative-meaning"
+   ]
+  },
+  {
+   "id": "reading-real-life",
+   "name": "Signs, Tables & Graphs",
+   "th": "ป้าย ตาราง กราฟ และโฆษณา",
+   "tip": "ดูหัวตาราง หน่วย และหมายเหตุตัวเล็กก่อน แล้วค่อยหาแถวหรือวันที่โจทย์ถาม",
+   "example": "Open daily except Monday. → วันจันทร์ปิด",
+   "topics": [
+    "notice",
+    "email",
+    "table",
+    "schedule",
+    "graph-table",
+    "advertisement",
+    "review",
+    "news",
+    "calculation",
+    "visual-data",
+    "detail-calculation"
+   ]
+  },
+  {
+   "id": "coherence",
+   "name": "Paragraph Organization",
+   "th": "เรียงประโยคเป็นย่อหน้า",
+   "tip": "หาประโยคเปิดที่ไม่มีคำอ้างถึงของเก่า แล้วตามด้วยคำโยง เช่น this, they, however, finally",
+   "example": "A new park opened. It has a lake.",
+   "topics": [
+    "coherence",
+    "sentence-insertion"
+   ]
+  }
+ ],
+ "partFallback": {
+  "vocabulary": "vocab-daily",
+  "grammar": "sentence-check",
+  "conversation": "conv-information",
+  "cloze": "word-in-context",
+  "error": "sentence-check",
+  "reading": "reading-detail",
+  "question-response": "conv-information",
+  "text-completion": "word-in-context",
+  "paragraph-organization": "coherence"
+ }
+}

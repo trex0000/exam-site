@@ -73,6 +73,9 @@ select option { background: var(--paper); color: var(--ink); } input::placeholde
 .keys { margin-top: auto; padding-top: 32px; } .keys h3 { font: 700 18px/1.5 var(--head); border-top: 3px solid var(--ink); padding-top: 8px; }
 .keys div { display: grid; grid-template-columns: 92px 1fr; padding: 7px 0; font-size: 16px; } .keys div + div { border-top: 1px solid var(--line-2); } .keys dt { font: 700 16px/1.6 var(--en); }
 
+/* สุ่มหรือทำทั้งหมด (ขึ้นเฉพาะพาร์ตที่คลังมีข้อมากกว่าหนึ่งรอบ) */
+.mode { margin-bottom: 16px; } .mode legend { font-weight: 600; } .md { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; } .md + .md { border-top: 1px solid var(--line-2); } .md .bub { flex: none; margin: 0; } .md input:checked ~ .bub { background: var(--key); } .md input:checked ~ .md-t { font-weight: 700; } .md input:focus-visible ~ .bub { outline: 3px solid var(--focus); outline-offset: 3px; } .info .mode { margin: 16px 0 0; }
+
 /* ช่องเลือกชื่อ: พิมพ์ค้นหาแล้วเลือกจากรายการ */
 .nick-box { position: relative; } .nick-box.picking input { padding-right: 40px; cursor: pointer; background: linear-gradient(45deg, transparent 50%, var(--ink) 0) right 20px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 0) right 14px center / 7px 7px no-repeat, var(--paper); } .nick-box input:disabled { opacity: .6; }
 .nick-list { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin-top: 4px; max-height: 316px; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: 0 8px 20px rgba(24, 21, 26, .22); }
@@ -138,6 +141,7 @@ select option { background: var(--paper); color: var(--ink); } input::placeholde
 .opt-label { flex: none; white-space: nowrap; color: var(--ink-2); font-size: 16px; margin: 0 6px; } .swatch, .size-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r); }
 .swatch::before { content: ''; width: 26px; height: 26px; border-radius: 50%; background: var(--sw); border: 1px solid var(--line-2); } .swatch.on::before { outline: 2px solid var(--ink); outline-offset: 3px; }
 .size-btn.on { box-shadow: inset 0 -3px 0 var(--ink); } .size-dot { border-radius: 50%; } .size-bar { width: 22px; max-height: 18px; } .size-btn .size-bar { align-self: center; }
+.drill-note { flex: none; padding-bottom: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
 /* เส้นหัวหน้ากระดาษเป็นแถบความคืบหน้าในตัว */
 .progress { height: 4px; background: var(--line); } .progress i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
 .ex-body { padding-top: 24px; max-width: 880px; }
@@ -194,6 +198,12 @@ dialog { border: 0; padding: 0; margin: auto; width: min(480px, calc(100vw - 32p
 .omr.done { margin-top: 20px; } .omr.done .o { width: 23px; height: 23px; } .omr.done .omr-n { display: grid; align-items: center; } .omr.done .ic { width: 18px; height: 18px; margin-left: 2px; stroke-width: 2.5; } .omr.done .ok .ic { color: var(--ok); } .omr.done .no .ic { color: var(--bad); } .omr.done .no { background: var(--band); }
 .omr.done .no .mine { background: transparent; color: var(--bad); border-color: var(--bad); text-decoration: line-through; } .o.key { background: var(--ok); border-color: var(--ok); color: var(--paper); } .legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink-2); font-size: 16px; } .legend .o { width: 16px; height: 16px; } .legend .key { margin-left: 12px; }
 .res-r { position: relative; } .res-r::before { content: ''; position: absolute; left: -32px; top: 0; bottom: 0; border-left: 1px solid var(--line-2); } .res-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; border-bottom: 3px solid var(--ink); } .res-h h2 { font: 700 26px/1.5 var(--head); }
+/* ควรเรียนต่อ: หนึ่งหัวข้อหนึ่งบรรทัด กดเปิดอ่านทีละหัวข้อ รายการยาวจึงไม่รก */
+.learn { margin-bottom: 48px; } .learn-note, .learn-few { color: var(--ink-2); } .learn-few { padding-top: 12px; } .lt { border-bottom: 1px solid var(--line); }
+.lt summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; min-height: 64px; padding: 8px 0; cursor: pointer; list-style: none; } .lt summary::-webkit-details-marker { display: none; }
+.lt summary::before { content: ''; grid-row: 1 / span 2; width: 9px; height: 9px; margin-left: 4px; border: solid var(--key); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); transition: transform 140ms; } .lt[open] summary::before { transform: rotate(45deg); }
+.lt-n { font: 700 20px/1.4 var(--en); } .lt-th { grid-column: 2; color: var(--ink-2); font-size: 17px; line-height: 1.5; } .lt-w { grid-column: 3; grid-row: 1 / span 2; font-weight: 600; color: var(--bad); font-variant-numeric: tabular-nums; }
+.lt-b { padding: 0 0 24px 36px; max-width: 42em; font-size: calc(18px * var(--fscale, 1)); line-height: 1.7; } .lt-ex { margin-top: 8px; font-size: calc(19px * var(--fscale, 1)); font-weight: 600; } .lt-gain { margin-top: 8px; color: var(--ink-2); } .lt-b .btn { margin-top: 16px; }
 .filter { display: flex; } .filter button { min-height: 44px; padding: 0 14px; color: var(--ink-2); border-bottom: 4px solid transparent; } .filter button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-color: var(--key); }
 .it { padding: 24px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; outline: none; } .it h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font: 700 20px/1.6 var(--head); } .it .from { font: 400 16px/1.6 var(--body); color: var(--ink-2); } .none { padding: 32px 0; }
 .verdict, .tag { display: inline-flex; align-items: center; gap: 6px; font: 600 17px/1.5 var(--body); } .verdict.ok, .is-key .tag { color: var(--ok); } .verdict.no, .is-miss .tag { color: var(--bad); }
@@ -219,7 +229,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 @media (hover: hover) {
   .site .tool-btn:hover, .extra:not(:disabled):hover { background: var(--cover-2); } .tb .tool-btn:hover, .tool:not([aria-pressed="true"]):hover, .pick:hover, .btn.ghost:not(:disabled):hover, .quote-next:hover { background: var(--band); }
   .nick-list [role="option"]:not(.on):hover { background: var(--band); }
-  .lv:hover input:not(:checked) + span { background: var(--ink-2); color: var(--paper); } .row:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .lv:hover input:not(:checked) + span { background: var(--ink-2); color: var(--paper); } .row:hover .nm, .lt summary:hover .lt-n, .md:hover .md-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 /* คอมจอกว้าง: ปุ่มเปลี่ยนข้ออยู่ในจอเสมอ */
 @media (min-width: 1200px) and (min-height: 700px) and (pointer: fine) { .mv { position: sticky; bottom: 0; z-index: 4; background: var(--paper); margin: 12px 0 8px; padding: 12px 0; } .ex-body:not(.has-p) .pick { min-height: 84px; } }
@@ -241,7 +251,8 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   .form { grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto 1fr auto; } .levels { padding: 24px 0; } .lead { padding: 24px 24px 0 0; } .parts { padding: 0 24px 24px 0; } .form > .side { grid-column: 1 / -1; grid-row: 3; } .side { border-left: 0; border-top: 1px solid var(--line-2); } .form > .side { padding: 24px 24px 40px 132px; }
   .info { display: block; min-height: 0; } .info-t { padding: 24px 24px 28px; } .ex-body.has-p { display: block; } .has-p .p-box::after { display: none; }
   .has-p .ptabs { display: flex; margin: -24px 0 20px; border-bottom: 1.5px solid var(--key); } .has-p[data-tab="q"] .p-box, .has-p[data-tab="p"] .q-box { display: none; }
-  .result { display: block; } .res-l { max-width: 400px; } .res-r { margin-top: 40px; } .res-r::before { display: none; }
+  /* จอเดียวเรียงลง: คะแนน แล้วหัวข้อที่ควรเรียน แล้วค่อยกระดาษคำตอบกับเฉลย */
+  .result { display: flex; flex-direction: column; align-items: stretch; } .res-l, .res-r { display: contents; } .res-r::before { display: none; } .res-top, .omr.done, .legend { width: 100%; max-width: 400px; } .learn { order: 1; margin: 40px 0 0; } .omr.done { order: 2; margin-top: 40px; } .legend { order: 3; } .rv-box { order: 4; margin-top: 40px; }
 }
 /* ---------- มือถือ ---------- */
 @media (max-width: 599px) {
@@ -263,6 +274,7 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
   .work { padding: 4px 16px 120px; } .tb { gap: 0; justify-content: space-between; padding-bottom: 4px; } .tb .lbl, .tool .sw { display: none; } .tool { padding: 0 8px; } .head-tools { margin: 0; } .site .head-tools { margin-left: auto; } .opt-label { margin: 0 2px; font-size: 14px; } .swatch, .size-btn { width: 40px; } .tool-opts { justify-content: space-between; } .t-stop { flex: 1 0 100%; margin: 2px 0 0; }
   .ex-body { padding-top: 16px; } .has-p .ptabs { margin: -16px 0 16px; } .p-text { font-size: calc(18px * var(--fscale, 1)); } .p-title { font-size: calc(23px * var(--fscale, 1)); } .q-text, .has-p .q-text { font-size: calc(20px * var(--fscale, 1)); margin-bottom: 16px; } .c-text, .has-p .c-text { font-size: calc(18px * var(--fscale, 1)); } .pick { min-height: 64px; }
   .mv .btn { padding: 8px 12px; gap: 6px; font-size: 17px; white-space: nowrap; } .mv .open { flex: 1; font-size: 16px; } .mv, .has-p + .mv { gap: 8px; } .mv .prev { min-width: 48px; } .mv .prev .lb, .mv .next .ic { display: none; }
+  .lt summary { grid-template-columns: 20px minmax(0, 1fr); gap: 0 8px; } .lt summary::before { grid-row: 1 / span 3; margin-left: 2px; } .lt-w { grid-column: 2; grid-row: auto; } .lt-b { padding-left: 28px; } .lt-b .btn { width: 100%; }
   .dlg-in { padding: 16px; } .result { padding: 20px 16px 48px; } .score b { font-size: 104px; } .filter button { padding: 0 8px; } .fatal { padding: 32px 16px; }
 }
 @media (max-width: 379px) { .omr.done { column-gap: 8px; } .omr.done .o { width: 20px; height: 20px; } .omr.done .omr-n { width: 25px; } .tool, .tool-btn { padding: 0 4px; } .swatch, .size-btn { width: 36px; } #dlg-sheet .o { margin-left: 6px; } }

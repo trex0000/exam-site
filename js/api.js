@@ -112,17 +112,17 @@
   /* ดูสด: ส่งความคืบหน้าระหว่างสอบให้ห้องพักครู แยกจากการส่งคะแนนทั้งหมด
      ส่งไม่ได้ก็เงียบไว้ ไม่เก็บคิว ไม่เตือนเด็ก และไม่กระทบคำตอบหรือคะแนน
      build() คืนข้อมูลล่าสุด · เรียก tick() ทุกวินาที · เรียก done() ตอนส่งข้อสอบ */
-  var LIVE_GAP = 10000, LIVE_BEAT = 30000, LIVE_REST = 300000; // มีอะไรเปลี่ยน / ไม่มีอะไรเปลี่ยน / หลังบ้านยังไม่รองรับ
+  var LIVE_GAP = 3000, LIVE_BEAT = 30000, LIVE_REST = 300000; // มีอะไรเปลี่ยน / ไม่มีอะไรเปลี่ยน / หลังบ้านยังไม่รองรับ
   function liveExam(build) {
-    var run = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), seq = 0, last = '', sentAt = 0, waitTill = 0, busyTill = 0, over = false, tries = 3;
-    function mark(d) { return [d.cur, d.limit, d.answers, d.words].join('~'); }
+    var run = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), seq = 0, last = '', sentAt = 0, waitTill = 0, busyTill = 0, over = false, tries = 3, gone = false;
+    function mark(d) { return [d.cur, d.curId, d.limit, d.answers, d.words].join('~'); }
     function post(d) {
       var mine = ++seq, now = Date.now();
       d.action = 'live'; d.run = run; d.seq = mine;
       last = mark(d); sentAt = now; busyTill = now + 25000; // ค้างเกิน 25 วินาทีถือว่าหลุด ส่งใหม่ได้
       function rest(ms) { if (mine === seq) { busyTill = 0; waitTill = Date.now() + ms; } }
       try {
-        fetch(SCRIPT_URL, { method: 'POST', keepalive: !!d.done, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        fetch(SCRIPT_URL, { method: 'POST', keepalive: !!(d.done || d.away), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
           .then(function (r) { return r.json(); })
           .then(function (res) {
             if (res && res.live) { rest(0); return; }
@@ -133,13 +133,21 @@
       } catch (e) { fail(d, rest); }
     }
     // แจ้ง "ส่งแล้ว" ไม่ถึง: ลองอีกไม่เกิน 3 ครั้ง ระหว่างเด็กยังเปิดหน้าผลคะแนนอยู่
-    function fail(d, rest) { rest(LIVE_BEAT); if (d.done && tries-- > 0) setTimeout(function () { post(d); }, 8000); }
+    function fail(d, rest) { rest(d.away ? 0 : LIVE_BEAT); if (d.done && tries-- > 0) setTimeout(function () { post(d); }, 8000); }
     return {
       tick: function () {
         var now = Date.now();
-        if (!SCRIPT_URL || over || now < busyTill || now < waitTill || now - sentAt < LIVE_GAP) return;
+        if (!SCRIPT_URL || over || gone || now < busyTill || now < waitTill || now - sentAt < LIVE_GAP) return;
         var d = build();
         if (now - sentAt >= LIVE_BEAT || mark(d) !== last) post(d);
+      },
+      // ออกจากหน้าสอบ: แจ้งครั้งเดียวแล้วหยุดส่ง ครูจึงเห็นว่าออกไปนานเท่าไร · กลับมา: tick() ครั้งถัดไปส่งทันที
+      away: function (now) {
+        if (!SCRIPT_URL || over || gone === now) return;
+        gone = now; last = '';
+        if (waitTill - Date.now() > LIVE_BEAT) return; // หลังบ้านไม่รับอยู่แล้ว ไม่ต้องส่ง
+        waitTill = 0;
+        if (gone) { var d = build(); d.away = true; post(d); } else { busyTill = 0; sentAt = 0; }
       },
       done: function () { if (!SCRIPT_URL || over) return; over = true; var d = build(); d.done = true; post(d); }
     };

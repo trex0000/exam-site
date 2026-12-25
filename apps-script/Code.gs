@@ -167,7 +167,8 @@ function saveLive_(d) {
       run: run, seq: seq, at: Date.now(), grade: rosterGrade_(d.grade), nick: rosterText_(d.nick).slice(0, 30),
       exam: String(d.exam || '').slice(0, 200), part: String(d.part || '').slice(0, 100),
       total: liveNum_(d.total, 1000), cur: liveNum_(d.cur, 1000), secs: liveNum_(d.secs, 1e6), limit: liveNum_(d.limit, 1e6), extra: liveNum_(d.extra, 1e4),
-      words: d.words == null ? null : liveNum_(d.words, 1e4), answers: String(d.answers || '').slice(0, 20000), done: d.done === true
+      words: d.words == null ? null : liveNum_(d.words, 1e4), answers: String(d.answers || '').slice(0, 20000), done: d.done === true,
+      curId: String(d.curId || '').slice(0, 60), away: d.away === true // ข้อที่เปิดอยู่ · เด็กออกจากหน้าสอบ
     }), d.done === true ? LIVE_DONE_KEEP : LIVE_KEEP);
     return { ok: true, live: true };
   } catch (err) { return { ok: false, error: String(err) }; }

@@ -675,30 +675,32 @@
   }
   function askBtn(cls, text, fn) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
   // กดเลขข้อแล้วเห็นบทอ่าน โจทย์ ตัวเลือก ที่เด็กตอบ เฉลย และคำอธิบาย
-  function answerView(s, list, wrong) {
+  // live (เฉพาะหน้าดูสด) = { cur ข้อที่เด็กอยู่, words, state, facts } ตามเด็กไปทีละข้อจนกว่าครูจะเลือกข้อเอง · mark '·' = ยังไม่ตอบ
+  function answerView(s, list, wrong, live) {
     var src = sourceOf(s), box = el('div', 'av'), g = el('div', 'ans-grid'), nav = el('div', 'av-nav'), body = el('div', 'av-body'), note = {};
-    var bad = list.filter(function (a) { return a.mark === '✗'; }), only = false, cur = bad[0] || list[0], order = null, state = src ? 'load' : 'none', passOpen = null;
+    var bad = list.filter(function (a) { return a.mark === '✗'; }), only = false, cur = bad[0] || list[0], order = null, state = src ? 'load' : 'none', passOpen = live ? true : null, to = body, follow = !!live && live.state !== 'done';
+    if (follow) cur = at(live.cur) || cur;
     wrong.forEach(function (w) { var m = /^ข้อ (\d+) ตอบ ([\s\S]*?) → เฉลย ([\s\S]*)$/.exec(w); if (m) note[m[1]] = { ans: m[2], key: m[3] }; });
 
     var seg = box.appendChild(el('div', 'seg av-seg')); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'เลือกข้อที่แสดง');
     [false, true].forEach(function (x) {
-      seg.appendChild(askBtn('', '', function () { only = x; if (only && bad.indexOf(cur) < 0) cur = bad[0]; paint(); })).only = x;
+      seg.appendChild(askBtn('', '', function () { only = x; pick(only && bad.indexOf(cur) < 0 ? bad[0] : cur); })).only = x;
     });
     function countSeg() { // มีทั้งข้อถูกและผิดจึงให้กรอง
       seg.hidden = !(bad.length && bad.length < list.length); if (seg.hidden) only = false;
       put(seg.firstChild, 'ทุกข้อ ' + list.length); put(seg.lastChild, 'เฉพาะข้อที่ผิด ' + bad.length);
     }
     function dress(a) {
-      var kind = a.mark === '✓' ? 'ok' : a.mark === '✗' ? 'bad' : 'essay'; a.btn.className = kind;
-      a.btn.setAttribute('aria-label', 'ข้อ ' + a.no + (kind === 'ok' ? ' ถูก' : kind === 'bad' ? ' ผิด' : ' ข้อเขียน'));
+      var kind = a.mark === '✓' ? 'ok' : a.mark === '✗' ? 'bad' : a.mark === '·' ? 'notyet' : 'essay'; a.btn.className = kind;
+      a.btn.setAttribute('aria-label', 'ข้อ ' + a.no + (kind === 'ok' ? ' ถูก' : kind === 'bad' ? ' ผิด' : kind === 'notyet' ? ' ยังไม่ตอบ' : ' ข้อเขียน'));
     }
-    function numBtn(a) { a.btn = askBtn('', a.no, function () { cur = list.filter(function (x) { return x.btn === a.btn; })[0]; paint(); }); dress(a); return a.btn; }
+    function numBtn(a) { a.btn = askBtn('', a.no, function () { pick(list.filter(function (x) { return x.btn === a.btn; })[0]); }); dress(a); return a.btn; }
     countSeg();
     list.forEach(function (a) { g.appendChild(numBtn(a)); });
     var prev = askBtn('btn ghost sm', '', function () { step(-1); }), title = el('b', 'av-no'), next = askBtn('btn ghost sm', '', function () { step(1); });
     withIcon(prev, 'left', 'ก่อนหน้า'); next.textContent = 'ถัดไป'; next.appendChild(window.uiIcon('right')); title.setAttribute('role', 'status');
     nav.appendChild(prev); nav.appendChild(title); nav.appendChild(next);
-    box.appendChild(g); box.appendChild(nav); box.appendChild(body);
+    if (live) liveFrame(); else { box.appendChild(g); box.appendChild(nav); box.appendChild(body); }
     box.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault(); var onNum = g.contains(document.activeElement); if (step(e.key === 'ArrowLeft' ? -1 : 1) && onNum) cur.btn.focus({ preventScroll: true });
@@ -710,8 +712,30 @@
       var all = seq(), at = all.indexOf(cur); if (at >= 0) return all[at + d];
       var side = all.filter(function (x) { return d < 0 ? x.no < cur.no : x.no > cur.no; }); return side[d < 0 ? side.length - 1 : 0];
     }
-    function step(d) { var x = near(d); if (x) { cur = x; paint(); } return !!x; }
-    function warn(text) { body.appendChild(el('p', 'av-warn', text)); }
+    function step(d) { var x = near(d); if (x) pick(x); return !!x; }
+    function pick(a) { cur = a; follow = false; paint(); if (live) toTop(); } // ครูเลือกข้อเอง
+    function at(no) { return list.filter(function (a) { return a.no === no; })[0]; }
+    // ดูสด: โจทย์มาก่อน เลขข้อและจำนวนอยู่ข้าง ๆ (จอเล็กอยู่ใต้โจทย์)
+    var main, bar, barText, back;
+    function liveFrame() {
+      var top = el('div', 'av-top'), side = el('div', 'av-side'); main = el('div', 'av-main'); box.classList.add('av-live');
+      bar = top.appendChild(el('div', 'av-follow')); bar.appendChild(window.uiIcon('eye')); barText = bar.appendChild(el('span'));
+      back = bar.appendChild(askBtn('btn sm', 'ตามเด็ก', function () { follow = true; only = false; cur = at(live.cur) || cur; paint(); toTop(); cur.btn.focus({ preventScroll: true }); }));
+      top.appendChild(nav); main.appendChild(top); main.appendChild(body);
+      side.appendChild(live.facts); side.appendChild(seg); side.appendChild(g); box.appendChild(main); box.appendChild(side);
+    }
+    function paintBar() {
+      var here = 'ข้อ ' + live.cur, st = live.state;
+      back.hidden = follow || st === 'done'; bar.classList.toggle('off', !follow); bar.classList.toggle('out', st === 'away' || st === 'lost');
+      put(barText, st === 'done' ? 'เด็กส่งข้อสอบแล้ว' : !follow ? 'กำลังดูข้อ ' + cur.no + ' เด็กอยู่' + here
+        : st === 'on' ? 'กำลังตามเด็ก ' + here : (st === 'away' ? 'เด็กออกจากหน้าสอบ' : 'ขาดการติดต่อ') + ' ค้างที่' + here);
+      title.setAttribute('aria-live', follow ? 'off' : 'polite'); // ตามเด็กอยู่ ไม่ต้องอ่านออกเสียงทุกข้อ
+    }
+    function toTop() { // เลื่อนเลยหัวโจทย์ไปแล้ว ให้กลับมาที่ต้นข้อใหม่
+      var pane = box.closest('.modal-box'), d = pane ? main.getBoundingClientRect().top - pane.getBoundingClientRect().top : 0;
+      if (d < 0) pane.scrollTop += d;
+    }
+    function warn(text) { to.appendChild(el('p', 'av-warn', text)); }
     // โจทย์ของข้อนี้: ใช้รหัสข้อ ถ้าเป็นแถวเก่าใช้ลำดับข้อของคลังชุดเดิม
     function find(a) {
       if (state !== 'ok') return null;
@@ -732,15 +756,16 @@
     function recorded(a) { // ข้อมูลเดิมในแถว ใช้เมื่อเปิดโจทย์ไม่ได้
       var n = note[a.no], dl = el('dl', 'del-facts');
       [['เด็กตอบ', n ? n.ans : a.ans === '-' ? '(ไม่ได้ตอบ)' : a.ans], ['เฉลย', n ? n.key : a.mark === '✓' ? a.ans : 'ไม่ได้บันทึกไว้']].forEach(function (x) { dl.appendChild(el('dt', null, x[0])); dl.appendChild(el('dd', null, x[1])); });
-      body.appendChild(dl);
+      to.appendChild(dl);
     }
-    function why(q) { if (!q.explanation_th) return; var w = el('div', 'av-why'); w.appendChild(el('b', null, 'คำอธิบาย')); w.appendChild(el('p', null, q.explanation_th)); body.appendChild(w); }
+    function why(q) { if (!q.explanation_th) return; var w = el('div', 'av-why'); w.appendChild(el('b', null, 'คำอธิบาย')); w.appendChild(el('p', null, q.explanation_th)); to.appendChild(w); }
     function passage(q, blank) {
       var p = q.passageId && bankRaw[src.level].passages.filter(function (x) { return x.id === q.passageId; })[0]; if (!p) return;
       // เติมคำในบทความต้องเห็นบทจึงจะเข้าใจโจทย์ เปิดไว้ให้ พาร์ตอื่นพับไว้ก่อน · ครูกดเปิดปิดแล้วจำไว้จนปิดหน้าต่าง
       var d = el('details', 'av-pass'), t = el('div', 'av-pt'); d.open = passOpen == null ? !!blank : passOpen;
       d.appendChild(el('summary', null, 'บทอ่าน' + (p.title ? ' ' + p.title : ''))).addEventListener('click', function () { passOpen = !d.open; });
       t.lang = 'en'; d.appendChild(rich(t, p.text, blank)); body.appendChild(d);
+      if (live) { t.tabIndex = 0; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'บทอ่าน'); d.pass = q.passageId; body.classList.add('has-p'); to = body.appendChild(el('div')); }
     }
     function paintNums() {
       Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.only === only); b.setAttribute('aria-pressed', String(b.only === only)); });
@@ -754,41 +779,56 @@
       paintAsk();
     }
     function paintAsk() {
-      var a = cur, word = a.mark === '✓' ? 'ถูก' : a.mark === '✎' ? 'ครูตรวจเอง' : a.ans === '-' ? 'ไม่ได้ตอบ' : 'ผิด';
-      title.textContent = 'ข้อ ' + a.no + ' '; title.appendChild(el('span', a.mark === '✓' ? 'ok' : a.mark === '✎' ? 'wait' : 'bad', word));
-      body.textContent = '';
+      if (!live) { drawAsk(); return; }
+      // วาดใหม่โดยคงตำแหน่งเลื่อนของหน้าต่างและของบทอ่านเดิม
+      var pane = box.closest('.modal-box'), y = pane && pane.scrollTop, was = body.querySelector('.av-pass'), py = was && was.lastChild.scrollTop;
+      drawAsk(); paintBar();
+      var now = body.querySelector('.av-pass'), t = now && now.lastChild, gap = t && t.querySelector('.gap.on');
+      if (t && was && was.pass === now.pass) t.scrollTop = py;
+      if (gap) { var r = gap.getBoundingClientRect(), f = t.getBoundingClientRect(); if (r.top < f.top || r.bottom > f.bottom) t.scrollTop += r.top - f.top - f.height / 3; }
+      if (pane) pane.scrollTop = y;
+    }
+    function drawAsk() {
+      var a = cur, word = a.mark === '·' ? (live.state === 'done' ? 'ไม่ได้ตอบ' : 'ยังไม่ตอบ') : live && a.mark === '✎' ? 'ข้อเขียน' : a.mark === '✓' ? 'ถูก' : a.mark === '✎' ? 'ครูตรวจเอง' : a.ans === '-' ? 'ไม่ได้ตอบ' : 'ผิด';
+      title.textContent = 'ข้อ ' + a.no + ' '; title.appendChild(el('span', a.mark === '✓' ? 'ok' : a.mark === '✎' ? 'wait' : a.mark === '·' ? 'notyet' : 'bad', word));
+      body.textContent = ''; to = body; body.classList.remove('has-p');
       if (state === 'load') { body.appendChild(el('p', 'meta', 'กำลังโหลดโจทย์')); return; }
-      var q = find(a), fits = q && (a.mark === '✎' ? q.type === 'writing' : q.type !== 'writing' && same(q, a));
+      if (live && !a.id) { warn(a.mark === '✎' ? 'ข้อเขียน ยังแสดงโจทย์ไม่ได้ เพราะหน้าสอบของเด็กไม่ได้ส่งรหัสข้อมา' : 'เด็กอยู่ข้อนี้และยังไม่ตอบ โจทย์จะแสดงเมื่อเด็กตอบ เพราะหน้าสอบของเด็กไม่ได้ส่งรหัสข้อมา'); if (a.mark === '✎') wordLine(); return; }
+      var q = find(a), fits = q && (a.mark === '·' ? true : a.mark === '✎' ? q.type === 'writing' : q.type !== 'writing' && same(q, a));
       if (!q || (!a.id && !fits)) {
-        warn(state === 'fail' ? 'โหลดโจทย์ไม่สำเร็จ แสดงเฉพาะที่บันทึกไว้ตอนสอบ' : q ? 'หาโจทย์ที่ตรงกับข้อนี้ไม่ได้ เพราะโจทย์ถูกแก้หรือซ่อนหลังสอบ แสดงเฉพาะที่บันทึกไว้' : 'ไม่พบโจทย์ข้อนี้ในคลังแล้ว แสดงเฉพาะที่บันทึกไว้ตอนสอบ');
+        if (live) warn(state === 'fail' ? 'โหลดโจทย์ไม่สำเร็จ' : 'ไม่พบโจทย์ข้อนี้ในคลัง');
+        else warn(state === 'fail' ? 'โหลดโจทย์ไม่สำเร็จ แสดงเฉพาะที่บันทึกไว้ตอนสอบ' : q ? 'หาโจทย์ที่ตรงกับข้อนี้ไม่ได้ เพราะโจทย์ถูกแก้หรือซ่อนหลังสอบ แสดงเฉพาะที่บันทึกไว้' : 'ไม่พบโจทย์ข้อนี้ในคลังแล้ว แสดงเฉพาะที่บันทึกไว้ตอนสอบ');
         if (state === 'fail') body.appendChild(askBtn('btn ghost sm av-again', 'โหลดอีกครั้ง', load));
-        if (a.mark !== '✎') recorded(a);
+        if (a.mark === '✎') { if (live) wordLine(); } else if (a.mark !== '·') recorded(a);
         return;
       }
       if (!a.id) warn('ผลสอบเก่าไม่ได้เก็บรหัสข้อ โจทย์นี้หาจากลำดับข้อ อาจไม่ตรงถ้ามีการซ่อนหรือแก้โจทย์หลังสอบ');
-      else if (!fits) { warn('โจทย์ข้อนี้ถูกแก้หลังสอบ ด้านล่างคือโจทย์ปัจจุบัน ส่วนที่เด็กเห็นตอนสอบเป็นแบบนี้'); recorded(a); }
+      else if (!fits) { warn(live ? 'โจทย์ข้อนี้ถูกแก้หลังเด็กเริ่มสอบ ด้านล่างคือโจทย์ปัจจุบัน ส่วนที่เด็กเห็นเป็นแบบนี้' : 'โจทย์ข้อนี้ถูกแก้หลังสอบ ด้านล่างคือโจทย์ปัจจุบัน ส่วนที่เด็กเห็นตอนสอบเป็นแบบนี้'); recorded(a); }
       var blank = (/^\((\d+)\)$/.exec(String(q.question).trim()) || [])[1];
       if (src.part === 'full') body.appendChild(el('p', 'meta', PART_NAMES[q.part] || q.part));
       passage(q, blank);
-      var qt = body.appendChild(el('div', 'q-q' + (q.type === 'writing' ? ' long' : '')));
+      var qt = to.appendChild(el('div', 'q-q' + (q.type === 'writing' ? ' long' : '')));
       if (blank) qt.textContent = 'ช่องที่ (' + blank + ')'; else rich(qt, q.question);
       if (q.type === 'writing') {
-        body.appendChild(el('p', 'meta', 'คำตอบของเด็กอยู่ใต้ส่วนนี้'));
-        if ((q.rubric_th || []).length) { body.appendChild(el('p', 'q-sub', 'เกณฑ์ให้คะแนน' + (q.points ? ' เต็ม ' + q.points + ' คะแนน' : ''))); var ru = body.appendChild(el('ul', 'q-rubric')); q.rubric_th.forEach(function (x) { ru.appendChild(el('li', null, x)); }); }
-        if (q.sample) { body.appendChild(el('p', 'q-sub', 'คำตอบตัวอย่าง')); body.appendChild(el('div', 'essay-text', q.sample)).lang = 'en'; }
+        if (live) wordLine(); else to.appendChild(el('p', 'meta', 'คำตอบของเด็กอยู่ใต้ส่วนนี้'));
+        if ((q.rubric_th || []).length) { to.appendChild(el('p', 'q-sub', 'เกณฑ์ให้คะแนน' + (q.points ? ' เต็ม ' + q.points + ' คะแนน' : ''))); var ru = to.appendChild(el('ul', 'q-rubric')); q.rubric_th.forEach(function (x) { ru.appendChild(el('li', null, x)); }); }
+        if (q.sample) { to.appendChild(el('p', 'q-sub', 'คำตอบตัวอย่าง')); to.appendChild(el('div', 'essay-text', q.sample)).lang = 'en'; }
         why(q); return;
       }
       if (q.type === 'fill' || !q.choices) { recorded(a); why(q); return; }
-      var ul = body.appendChild(el('ul', 'av-ch'));
+      var ul = to.appendChild(el('ul', 'av-ch'));
       q.choices.forEach(function (c, i) {
         var key = i === q.answer, mine = fits && keyOf(q, i) === a.ans, li = ul.appendChild(el('li', key ? 'key' : mine ? 'miss' : ''));
         li.appendChild(el('b', 'av-k', keyOf(q, i))); li.appendChild(el('span', 'av-t', (q.part === 'paragraph-organization' ? 'ประโยค ' : '') + c));
         if (mine) li.appendChild(withIcon(el('span', 'av-tag ' + (key ? 'ok' : 'bad')), key ? 'check' : 'x', 'เด็กตอบ'));
         if (key) li.appendChild(withIcon(el('span', 'av-tag ok'), 'check', 'เฉลย'));
       });
-      if (a.ans === '-') body.appendChild(el('p', 'av-none', 'เด็กไม่ได้ตอบข้อนี้'));
+      if (a.ans === '-') to.appendChild(el('p', 'av-none', 'เด็กไม่ได้ตอบข้อนี้'));
       why(q);
     }
+    var wordsAt = null;
+    function wordLine() { wordsAt = to.appendChild(el('p', 'av-words')); sayWords(); to.appendChild(el('p', 'meta', 'ระหว่างสอบเห็นเฉพาะจำนวนคำ อ่านข้อความได้หลังเด็กส่ง')); }
+    function sayWords() { if (wordsAt) put(wordsAt, 'เด็กเขียนแล้ว ' + (live.words || 0) + ' คำ'); }
     function load() {
       state = 'load'; paint();
       fetchBank(src.level).then(function () { state = 'ok'; }, function () { state = 'fail'; }).then(function () { if (box.isConnected || !box.parentNode) paint(); });
@@ -796,17 +836,22 @@
     if (src) load(); else paint();
     box.start = function () { paint(); cur.btn.focus({ preventScroll: true }); };
     // ดูสด: รับคำตอบชุดใหม่ โดยคงข้อที่ดู ตัวกรอง บทอ่านที่กาง และโฟกัส วาดโจทย์ใหม่เฉพาะเมื่อข้อที่ดูอยู่เปลี่ยน
-    box.update = function (fresh) {
-      var old = {}, was = cur, on = document.activeElement, inside = box.contains(on), inPass = body.contains(on) && on.tagName === 'SUMMARY';
+    box.body = body;
+    box.update = function (fresh, now) {
+      var old = {}, was = cur, wasDone = live.state === 'done', on = document.activeElement, inside = box.contains(on), onCur = on === was.btn;
+      var back2 = body.contains(on) && (on.tagName === 'SUMMARY' ? 'summary' : on.classList.contains('av-pt') ? '.av-pt' : '');
+      live.cur = now.cur; live.words = now.words; live.state = now.state;
       list.forEach(function (a) { old[a.no] = a; });
       fresh.forEach(function (a) { var o = old[a.no]; if (o) { a.btn = o.btn; delete old[a.no]; dress(a); } else numBtn(a); });
       Object.keys(old).forEach(function (n) { old[n].btn.remove(); });
       fresh.forEach(function (a, i) { if (g.children[i] !== a.btn) g.insertBefore(a.btn, g.children[i] || null); });
       list = fresh; bad = list.filter(function (a) { return a.mark === '✗'; });
-      cur = list.filter(function (a) { return a.no === was.no; })[0] || bad[0] || list[0];
-      countSeg(); paintNums();
-      if ([cur.no, cur.id, cur.ans, cur.mark].join() !== [was.no, was.id, was.ans, was.mark].join()) paintAsk();
-      if (inside && (!box.contains(document.activeElement) || document.activeElement.disabled)) (inPass && body.querySelector('summary') || cur.btn).focus({ preventScroll: true });
+      cur = follow && at(live.cur) || at(was.no) || bad[0] || list[0];
+      countSeg(); paintNums(); sayWords();
+      if (wasDone !== (live.state === 'done') || [cur.no, cur.id, cur.ans, cur.mark].join() !== [was.no, was.id, was.ans, was.mark].join()) { paintAsk(); if (cur.no !== was.no) toTop(); } else paintBar();
+      if (cur.no !== was.no && cur.btn.offsetTop + cur.btn.offsetHeight > g.offsetTop + g.scrollTop + g.clientHeight) g.scrollTop = g.scrollHeight;
+      if (follow && onCur) cur.btn.focus({ preventScroll: true });
+      if (inside && (!box.contains(document.activeElement) || document.activeElement.disabled || document.activeElement.hidden)) (back2 && body.querySelector(back2) || cur.btn).focus({ preventScroll: true });
     };
     return box;
   }
@@ -1335,10 +1380,11 @@
   }
 
   /* =============== ดูสด =============== */
-  // ดึงทุก 10 วินาทีหลังคำขอก่อนจบ เฉพาะตอนเปิดหน้านี้และแท็บไม่ถูกซ่อน (รูปแบบข้อมูลอยู่ที่ readLive_ ใน Code.gs)
-  var LIVE_WAIT = 10000, LIVE_SLOW = 60000, LIVE_HANG = 45000, LIVE_LOST = 90; // วินาทีที่เงียบแล้วนับว่าขาดการติดต่อ
-  var LIVE_GROUPS = [['on', 'กำลังสอบ'], ['lost', 'ขาดการติดต่อ'], ['done', 'ส่งแล้ว']];
-  var watch = { rows: {}, at: 0, turn: 0, busy: 0, hang: 0, timer: 0, clock: 0, stop: false, open: null };
+  // ดึงทุก 4 วินาที (2 วินาทีเมื่อเปิดหน้าต่างของเด็ก) นับหลังคำขอก่อนจบ เฉพาะตอนเปิดหน้านี้และแท็บไม่ถูกซ่อน (รูปแบบข้อมูลอยู่ที่ readLive_ ใน Code.gs)
+  var LIVE_WAIT = 4000, LIVE_NEAR = 2000, LIVE_SLOW = 60000, LIVE_HANG = 45000;
+  var LIVE_LOST = 90, LIVE_HIDE = 300; // วินาทีที่เงียบ: นับว่าขาดการติดต่อ / ซ่อนการ์ด
+  var LIVE_GROUPS = [['on', 'กำลังสอบ'], ['away', 'ออกจากหน้าสอบ'], ['lost', 'ขาดการติดต่อ'], ['done', 'ส่งแล้ว']];
+  var watch = { rows: {}, at: 0, turn: 0, busy: 0, hang: 0, timer: 0, clock: 0, stop: false, open: null, roster: true, sad: false };
   function put(node, text) { if (node.textContent !== text) node.textContent = text; }
   function clockText(sec) { return Math.floor(sec / 60) + ':' + pad(Math.floor(sec % 60)); }
   function hms(t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ' น.'; }
@@ -1363,27 +1409,46 @@
     (LIVE ? api.office(pin, 'live') : demoLive()).then(function (res) { end(liveGot, res); }, function (err) { end(liveFail, err); });
   }
   function liveSay(text, warn) { var m = $('live-msg'); m.hidden = !text; m.className = warn ? 'roster-tip' : 'live-empty'; put(m, text || ''); }
+  function liveWait() { return watch.open && !$('modal').hidden && watch.open.box.isConnected ? LIVE_NEAR : LIVE_WAIT; }
   function liveFail(err) {
-    var e = err && err.message;
+    var e = err && err.message; watch.sad = true;
     if (e === 'unknown op') { liveSay('หลังบ้านยังเป็นรุ่นเก่า จึงดูสดไม่ได้ วิธีแก้: เปิด Apps Script วางโค้ด Code.gs ใหม่ แล้วกด Deploy > Manage deployments > New version', true); return LIVE_SLOW; }
     if (e === 'bad-pin' || e === 'no-pin') { watch.stop = true; liveSay('รหัสครูถูกเปลี่ยน ออกจากระบบแล้วเข้าใหม่ด้วยรหัสล่าสุด', true); return 0; } // ถามซ้ำจะทำให้รหัสถูกล็อก
     if (e === 'locked') { liveSay(ERR.locked, true); return LIVE_SLOW; }
     liveSay(watch.at ? 'โหลดข้อมูลใหม่ไม่สำเร็จ ที่เห็นเป็นข้อมูลเมื่อ ' + hms(watch.at) + ' กำลังลองใหม่ให้เอง' : 'โหลดไม่สำเร็จ กำลังลองใหม่ให้เอง', true);
-    return LIVE_WAIT;
+    return liveWait();
   }
   function liveGot(res) {
-    var rows = {}; watch.at = Date.now();
+    var rows = {}; watch.at = Date.now(); watch.sad = false; watch.roster = res.rosterOn !== false;
     (res.list || []).forEach(function (s) {
       var key = s.grade + '|' + s.nick, old = watch.rows[key], list = readAnswers(s), essay = s.words != null;
-      rows[key] = { s: s, list: list, essay: essay, key: key, node: old && old.node,
+      // รหัสข้อที่เคยเห็นในรอบนี้ ใช้เปิดโจทย์ของข้อที่เด็กเปิดผ่านแล้วยังไม่ตอบ
+      var seen = old && old.s.run === s.run ? old.seen : {};
+      list.forEach(function (a) { seen[a.no] = a.id; }); if (s.curId && s.cur) seen[s.cur] = s.curId;
+      rows[key] = { s: s, list: list, essay: essay, key: key, seen: seen, node: old && old.node,
         right: list.filter(function (a) { return a.mark === '✓'; }).length,
         quiz: Math.max(list.length, s.total - (essay ? 1 : 0)), // ข้อเขียนมี 1 ข้อ อยู่ท้ายชุดเสมอ (fullOrder)
-        state: s.done ? 'done' : s.age > LIVE_LOST ? 'lost' : 'on' };
+        state: s.done ? 'done' : s.away ? 'away' : s.age > LIVE_LOST ? 'lost' : 'on' };
     });
-    Object.keys(watch.rows).forEach(function (k) { if (!rows[k]) watch.rows[k].node.li.remove(); });
+    Object.keys(watch.rows).forEach(function (k) { if (!rows[k]) dropCard(watch.rows[k]); });
     watch.rows = rows;
-    renderLive(res.rosterOn !== false); liveTick(); paintOpen();
-    return LIVE_WAIT;
+    renderLive(); liveTick(); paintOpen();
+    return liveWait();
+  }
+  function liveGone(r) { return (r.state === 'away' || r.state === 'lost') && liveAge(r) > LIVE_HIDE; }
+  function dropCard(r) { // การ์ดที่หายไปพร้อมโฟกัส ให้โฟกัสไปที่หัวเรื่องแทน
+    var n = r.node; if (!n || !n.li.isConnected) return;
+    var had = document.activeElement === n.btn; n.li.remove();
+    if (had) $('live-h').focus({ preventScroll: true }); if (lastFocus === n.btn) lastFocus = $('live-h');
+  }
+  // ข้อที่เปิดดูได้: ข้อที่ตอบแล้ว ข้อที่เด็กเคยเปิด และข้อที่เด็กอยู่ตอนนี้
+  function liveList(r) {
+    var by = {}, s = r.s;
+    Object.keys(r.seen).forEach(function (n) { by[n] = r.seen[n]; }); if (s.cur && !by[s.cur]) by[s.cur] = '';
+    r.list.forEach(function (a) { by[a.no] = a; });
+    return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
+      return typeof by[n] === 'object' ? by[n] : { no: n, id: by[n], ans: '', mark: r.essay && n > r.quiz ? '✎' : '·' };
+    });
   }
   function liveAge(r) { return r.s.age + (Date.now() - watch.at) / 1000; }
   function liveTime(r) { // { word, time, late }
@@ -1392,8 +1457,9 @@
     return { word: (done ? 'ส่งตอน' : '') + (left < 0 ? 'เกิน' : 'เหลือ'), time: clockText(left < 0 ? -left : Math.ceil(left)), late: left < 0 };
   }
   function ago(sec) { return sec < 3600 ? Math.max(1, Math.floor(sec / 60)) + ' นาทีก่อน' : 'เกิน 1 ชั่วโมงก่อน'; }
+  function outFor(sec) { return sec < 60 ? 'ออกไปไม่ถึง 1 นาที' : 'ออกไป ' + Math.floor(sec / 60) + ' นาทีแล้ว'; }
   function liveMore(r) { // บรรทัดเสริมใต้ตัวเลข
-    var t = []; if (r.state === 'lost') t.push('เห็นล่าสุด ' + ago(liveAge(r)));
+    var t = []; if (r.state === 'lost') t.push('เห็นล่าสุด ' + ago(liveAge(r))); if (r.state === 'away') t.push(outFor(liveAge(r)));
     if (r.s.extra) t.push('ขอเพิ่ม ' + r.s.extra + ' นาที');
     return t.join(' · ');
   }
@@ -1413,8 +1479,8 @@
     for (var i = 0; i < total; i++) (n.strip.children[i] || n.strip.appendChild(el('i'))).className = (by[i + 1] || '') + (r.state !== 'done' && r.s.cur === i + 1 ? ' at' : '');
     n.strip.classList.toggle('many', total > 60);
   }
-  function renderLive(rosterOn) {
-    var all = Object.keys(watch.rows).map(function (k) { return watch.rows[k]; }), focus = document.activeElement, mark = null, top = 0;
+  function renderLive() {
+    var all = Object.keys(watch.rows).map(function (k) { return watch.rows[k]; }).filter(function (r) { return !liveGone(r); }), focus = document.activeElement, mark = null, top = 0;
     var rank = function (g) { var i = GRADES.indexOf(g); return i < 0 ? 99 : i; };
     all.sort(function (a, b) { return rank(a.s.grade) - rank(b.s.grade) || String(a.s.nick).localeCompare(String(b.s.nick), 'th', { numeric: true }); });
     // การ์ดที่อยู่ในสายตาต้องอยู่ที่เดิมแม้การ์ดอื่นย้ายกลุ่ม
@@ -1423,6 +1489,7 @@
         : Array.prototype.filter.call(document.querySelectorAll('.live-card'), function (c) { return c.getBoundingClientRect().bottom > 0; })[0];
       if (mark) top = mark.getBoundingClientRect().top;
     }
+    Object.keys(watch.rows).forEach(function (k) { if (liveGone(watch.rows[k])) dropCard(watch.rows[k]); });
     LIVE_GROUPS.forEach(function (g) {
       var box = $('live-' + g[0]), ul = box.querySelector('ul'), rows = all.filter(function (r) { return r.state === g[0]; });
       box.hidden = !rows.length; put(box.querySelector('h3'), g[1] + ' ' + rows.length + ' คน');
@@ -1441,30 +1508,34 @@
     if (mark && mark.isConnected) window.scrollBy({ top: mark.getBoundingClientRect().top - top, behavior: 'instant' });
     $('live-key').hidden = !all.length;
     var busy = all.some(function (r) { return r.state !== 'done'; });
-    if (!rosterOn) liveSay('ยังไม่มีรายชื่อนักเรียน ใส่รายชื่อในแท็บ "รายชื่อ" ของ Google Sheet ก่อน จึงจะดูสดได้', true);
+    if (watch.sad) return; // ยังโหลดไม่สำเร็จ คงข้อความเดิมไว้
+    if (!watch.roster) liveSay('ยังไม่มีรายชื่อนักเรียน ใส่รายชื่อในแท็บ "รายชื่อ" ของ Google Sheet ก่อน จึงจะดูสดได้', true);
     else liveSay(busy ? '' : 'ตอนนี้ไม่มีใครกำลังสอบ เมื่อนักเรียนเริ่มทำข้อสอบ ชื่อจะขึ้นที่นี่เอง');
   }
   // เวลาเดินในเครื่องทุกวินาที ระหว่างรอข้อมูลรอบใหม่
   function liveTick() {
+    var gone = false;
     if (watch.at) put($('live-at'), 'อัปเดตล่าสุด ' + hms(watch.at));
     Object.keys(watch.rows).forEach(function (k) {
-      var r = watch.rows[k], n = r.node, t = liveTime(r);
+      var r = watch.rows[k], n = r.node, t = liveTime(r); if (!n) return;
+      if (n.li.isConnected && liveGone(r)) gone = true;
       put(n.word, t.word); put(n.time, t.time); n.clock.classList.toggle('late', !!t.late); put(n.more, liveMore(r));
     });
+    if (gone) renderLive();
     var o = watch.open, r = o && watch.rows[o.key];
     if (r && o.box.isConnected) { var x = liveTime(r); put(o.time, x.word + ' ' + x.time + (r.s.extra ? ' (ขอเพิ่ม ' + r.s.extra + ' นาที)' : '')); put(o.state, liveState(r)); }
   }
-  function liveState(r) { return r.state === 'on' ? 'กำลังสอบ อยู่ข้อ ' + r.s.cur : r.state === 'lost' ? 'ขาดการติดต่อ เห็นล่าสุด ' + ago(liveAge(r)) : 'ส่งแล้ว'; }
+  function liveState(r) { return r.state === 'on' ? 'กำลังสอบ อยู่ข้อ ' + r.s.cur : r.state === 'lost' ? 'ขาดการติดต่อ เห็นล่าสุด ' + ago(liveAge(r)) : r.state === 'away' ? 'ออกจากหน้าสอบ ' + outFor(liveAge(r)) : 'ส่งแล้ว'; }
   function openLive(key) {
     var r = watch.rows[key]; if (!r) return;
     var o = watch.open = { key: key, box: el('div', 'live-box') };
-    o.exam = o.box.appendChild(el('p', 'meta'));
-    var dl = o.box.appendChild(el('dl', 'del-facts'));
-    [['state', 'สถานะ'], ['time', 'เวลา'], ['done', 'ตอบแล้ว'], ['todo', 'ยังไม่ตอบ'], ['words', 'Writing']].forEach(function (x) { o[x[0] + 'T'] = dl.appendChild(el('dt', null, x[1])); o[x[0]] = dl.appendChild(el('dd')); });
+    var head = o.box.appendChild(el('p', 'live-now')); o.exam = head.appendChild(el('span', 'meta')); o.state = head.appendChild(el('b')); o.time = head.appendChild(el('b'));
+    var dl = o.facts = el('dl', 'del-facts');
+    [['done', 'ตอบแล้ว'], ['todo', 'ยังไม่ตอบ'], ['words', 'Writing']].forEach(function (x) { o[x[0] + 'T'] = dl.appendChild(el('dt', null, x[1])); o[x[0]] = dl.appendChild(el('dd')); });
     o.view = null; o.hold = o.box.appendChild(el('div')); o.none = o.hold.appendChild(el('p', 'meta', 'ยังไม่มีคำตอบให้ดู'));
     r.node.btn.focus({ preventScroll: true });
     openModal(r.s.nick + ' ' + r.s.grade, o.box, true);
-    paintOpen(); liveTick();
+    paintOpen(); liveTick(); livePull();
     if (o.view) o.view.start(); else $('modal-x').focus();
   }
   function ranges(nums) { // 3,4,5,9 → 3–5, 9
@@ -1475,43 +1546,46 @@
     var o = watch.open; if (!o) return;
     if ($('modal').hidden || !o.box.isConnected) { watch.open = null; return; }
     var r = watch.rows[o.key]; if (!r) { put(o.state, 'ข้อมูลสดหมดอายุแล้ว ดูผลได้ที่หน้าคะแนน'); return; }
-    var s = r.s, run = s.run + '|' + s.exam, has = {}, todo = [], pane = $('modal').firstElementChild, at = o.view && o.view.lastChild, top = at && at.getBoundingClientRect().top;
+    var s = r.s, run = s.run + '|' + s.exam, has = {}, todo = [], list = liveList(r), pane = $('modal').firstElementChild, at = o.view && o.view.body, top = at && at.getBoundingClientRect().top;
     r.list.forEach(function (a) { has[a.no] = true; }); for (var i = 1; i <= r.quiz; i++) if (!has[i]) todo.push(i);
     put(o.exam, s.exam); put(o.done, r.list.length + ' จาก ' + r.quiz + ' ข้อ ถูก ' + r.right + ' ผิด ' + (r.list.length - r.right));
     put(o.todo, todo.length ? todo.length + ' ข้อ: ' + ranges(todo) : 'ไม่มี');
+    put(o.todoT, r.state === 'done' ? 'ไม่ได้ตอบ' : 'ยังไม่ตอบ');
     o.words.hidden = o.wordsT.hidden = !r.essay; put(o.words, (s.words || 0) + ' คำ (ข้อ ' + s.total + ')');
-    if (o.view && o.run === run && r.list.length) {
-      o.view.update(r.list);
-      if (pane.scrollTop > 0) pane.scrollTop += at.getBoundingClientRect().top - top;
-    } else { // เปิดครั้งแรก ตอบข้อแรก หรือเด็กเริ่มสอบรอบใหม่
+    if (o.view && o.run === run && list.length) {
+      var y = pane.scrollTop; o.view.update(list, { cur: s.cur, words: s.words, state: r.state });
+      if (pane.scrollTop === y && y > 0) pane.scrollTop += at.getBoundingClientRect().top - top;
+    } else { // เปิดครั้งแรก หรือเด็กเริ่มสอบรอบใหม่
       var inside = o.view && o.view.contains(document.activeElement);
       if (o.view) o.view.remove();
-      o.view = r.list.length ? o.hold.appendChild(answerView(s, r.list, [])) : null; o.none.hidden = !!o.view;
+      o.view = list.length ? o.hold.appendChild(answerView(s, list, [], { cur: s.cur, words: s.words, state: r.state, facts: o.facts })) : null; o.none.hidden = !!o.view;
+      if (!o.view) o.hold.appendChild(o.facts);
       if (inside) { if (o.view) o.view.start(); else $('modal-x').focus(); }
     }
     o.run = run;
   }
-  // โหมดตัวอย่าง: เด็กสมมติ 5 คน โจทย์จริงจากคลัง ความคืบหน้าเดินตามเวลาที่เปิดหน้านี้
+  // โหมดตัวอย่าง: เด็กสมมติ 6 คน เปลี่ยนข้อเองทุก 8 วินาที โจทย์จริงจากคลัง ความคืบหน้าเดินตามเวลาที่เปิดหน้านี้
   function demoLive() {
-    var now = Date.now(), t = (now - (demoLive.from = demoLive.from || now)) / 1000, beat = Math.floor(t / 10) * 10;
+    var now = Date.now(), t = (now - (demoLive.from = demoLive.from || now)) / 1000, beat = Math.floor(t / 4) * 4, step = Math.floor(t / 8), half = Math.floor(t / 4) % 2; // ครึ่งแรกอ่านโจทย์ ครึ่งหลังตอบแล้ว
     function kid(nick, grade, level, part, x) {
       return fetchBank(level).then(function (bank) {
-        var ids = oldOrder(level, part, 1), n = Math.min(x.n, ids.length), out = [], name = part === 'full' ? FULL_NAME : PART_NAMES[part];
+        var ids = oldOrder(level, part, 1), n = Math.min(x.n + (x.moving ? half : 0), ids.length), here = Math.min(ids.length, x.n + 1), out = [], name = part === 'full' ? FULL_NAME : PART_NAMES[part];
         for (var i = 0; i < n; i++) {
           var q = bank.questions.filter(function (b) { return b.id === ids[i]; })[0]; if (!q || q.type === 'writing' || !q.choices) continue;
           var ok = i % 4 !== 2, pick = ok ? q.answer : (q.answer + 1) % q.choices.length;
           out.push((i + 1) + ':' + (q.part === 'paragraph-organization' ? pick + 1 : 'ABCDEFGH'[pick]) + ' #' + q.id + (ok ? ' ✓' : ' ✗'));
         }
         return { run: 'demo-' + nick, seq: 1, age: x.age == null ? t - beat : x.age, grade: grade, nick: nick, exam: bankOf(level)[1] + ' ' + name, part: name, total: ids.length,
-          cur: Math.min(ids.length, n + 1), secs: x.secs, limit: x.limit, extra: x.extra || 0, words: x.words == null ? null : x.words, answers: out.join(' | '), done: !!x.done };
+          cur: here, curId: ids[here - 1], away: !!x.away, secs: x.secs, limit: x.limit, extra: x.extra || 0, words: x.words == null ? null : x.words, answers: out.join(' | '), done: !!x.done };
       });
     }
     var sentAt = 80, sent = beat >= sentAt;
     return Promise.all([
-      kid('มิว', 'ป.6', 'p6', 'vocabulary', { n: 11 + Math.floor(beat / 10), secs: 640 + beat, limit: 1800 }),
-      kid('ต้นข้าว', 'ม.2', 'm2', 'cloze', { n: Math.min(30, 24 + Math.floor(beat / 10)), secs: 2085 + Math.min(beat, sentAt), limit: 2100, extra: 5, done: sent, age: sent ? t - sentAt : null }),
-      kid('บีม', 'ม.4', 'triam-m4', 'full', { n: 46 + Math.floor(beat / 20), secs: 2900 + beat, limit: 3600, words: 38 + Math.floor(beat / 3) }),
-      kid('ฟ้า', 'ม.6', 'm6', 'reading', { n: 9, secs: 720, limit: 2400, age: 200 + t }),
+      kid('มิว', 'ป.6', 'p6', 'vocabulary', { n: 11 + step, moving: true, secs: 640 + beat, limit: 1800 }),
+      kid('ต้นข้าว', 'ม.2', 'm2', 'cloze', { n: Math.min(30, 20 + step), moving: true, secs: 2085 + Math.min(beat, sentAt), limit: 2100, extra: 5, done: sent, age: sent ? t - sentAt : null }),
+      kid('บีม', 'ม.4', 'triam-m4', 'full', { n: 47 + step, moving: true, secs: 2900 + beat, limit: 3600, words: 38 + Math.floor(beat / 3) }),
+      kid('ฟ้า', 'ม.6', 'm6', 'reading', { n: 9, secs: 720, limit: 2400, age: 130 + t }),
+      kid('ไอซ์', 'ม.6', 'm6', 'reading', { n: 14, secs: 1105, limit: 2400, age: 65 + t, away: true }),
       kid('ข้าวหอม', 'ป.6', 'p6', 'grammar', { n: 30, secs: 1310, limit: 1800, age: 420 + t, done: true })
     ]).then(function (list) { return { ok: true, rosterOn: true, list: list }; });
   }

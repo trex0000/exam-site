@@ -891,8 +891,9 @@
     moveTools(true);
     window.addEventListener('beforeunload', guardLeave);
 
-    window.addEventListener('pagehide', saveDraft);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) saveDraft(); });
+    window.addEventListener('pagehide', function () { saveDraft(); liveAway(true); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) saveDraft(); liveAway(document.hidden); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) liveAway(document.hidden); });
 
     startAt = Date.now() - (draft ? posInt(draft.secs) * 1000 : 0);
     tick();
@@ -934,9 +935,11 @@
       if (f.q.type === 'writing') { words = (words || 0) + (answers[i] == null ? 0 : wordCount(answers[i])); return; }
       if (answers[i] != null) list.push((i + 1) + ':' + answerKey(f.q, answers[i]) + ' #' + f.q.id + (isCorrect(f.q, answers[i]) ? ' ✓' : ' ✗'));
     });
-    return { grade: student.grade, nick: student.nick, exam: exam.level + ' ' + exam.partName, part: exam.partName, total: flat.length, cur: cur + 1,
+    return { grade: student.grade, nick: student.nick, exam: exam.level + ' ' + exam.partName, part: exam.partName, total: flat.length, cur: cur + 1, curId: flat[cur] ? flat[cur].q.id : '',
       secs: elapsed(), limit: Math.round((exam.timeLimitMin || 0) * 60), extra: extraMin, words: words, answers: list.join(' | ') };
   }
+  // เด็กปัดทิ้ง ปิดหน้า หรือสลับไปแอปอื่น: บอกครูทันที กลับมาแล้วส่งต่อเอง
+  function liveAway(gone) { if (live) { try { live.away(gone); } catch (e) { live = null; } } }
   function tick() {
     var sec = elapsed(), max = exam.timeLimitMin, late = !!max && sec > max * 60;
     $('timer').textContent = fmtTime(sec);

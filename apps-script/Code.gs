@@ -47,6 +47,7 @@ function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d && d.action === 'office') return office_(d);
+  if (d && d.action === 'live') return json_(saveLive_(d));
   return saveScore_(d);
 }
 
@@ -108,6 +109,7 @@ function office_(d) {
   var cache = CacheService.getScriptCache(), fails = Number(cache.get('pinFails') || 0);
   if (fails >= 10) return json_({ ok: false, error: 'locked' });
   if (String(d.pin || '') !== pin) { cache.put('pinFails', String(fails + 1), 900); return json_({ ok: false, error: 'bad-pin' }); }
+  if (d.op === 'live') return json_(readLive_()); // ไม่แตะชีตคะแนน จึงไม่ต้องรอคิวกับการส่งคะแนน
 
   var lock = LockService.getScriptLock();
   try {
@@ -136,6 +138,49 @@ function office_(d) {
   } finally {
     unlock_(lock);
   }
+}
+
+/* ---------------- ดูสด: ความคืบหน้าระหว่างสอบ ----------------
+ * เก็บชั่วคราวใน CacheService คนละช่องต่อนักเรียน 1 คน ไม่เขียนลงชีต ไม่ใช้ lock จึงไม่กวนการส่งคะแนน
+ * ข้อมูลอาจหายก่อนเวลาได้ (ข้อจำกัดของ CacheService) คะแนนจริงมาจาก saveScore_ เท่านั้น */
+var LIVE_KEEP = 3600, LIVE_DONE_KEEP = 1800, LIVE_NAMES = 'live.names'; // วินาที
+function liveKey_(who) {
+  return 'live.' + Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, who, Utilities.Charset.UTF_8));
+}
+// รายชื่อที่ดูสดได้ จำไว้ 2 นาที ไม่ต้องเปิดชีตทุกครั้งที่เด็กส่งความคืบหน้า
+function liveNames_(cache) {
+  var saved = cache.get(LIVE_NAMES);
+  if (saved) return JSON.parse(saved);
+  var names = readRoster_().list.map(function (s) { return rosterKey_(s.grade, s.nick); });
+  cache.put(LIVE_NAMES, JSON.stringify(names), 120);
+  return names;
+}
+function liveNum_(v, max) { v = Math.floor(Number(v)); return v > 0 ? Math.min(v, max) : 0; }
+function saveLive_(d) {
+  try {
+    var cache = CacheService.getScriptCache(), who = rosterKey_(d.grade, d.nick);
+    if (liveNames_(cache).indexOf(who) < 0) return { ok: true, live: false }; // รับเฉพาะคนในรายชื่อ
+    var key = liveKey_(who), run = String(d.run || '').slice(0, 40), seq = liveNum_(d.seq, 1e9);
+    var old = JSON.parse(cache.get(key) || 'null');
+    if (old && old.run === run && old.seq >= seq) return { ok: true, live: true }; // มาถึงช้ากว่าอันใหม่ ไม่เขียนทับ
+    cache.put(key, JSON.stringify({
+      run: run, seq: seq, at: Date.now(), grade: rosterGrade_(d.grade), nick: rosterText_(d.nick).slice(0, 30),
+      exam: String(d.exam || '').slice(0, 200), part: String(d.part || '').slice(0, 100),
+      total: liveNum_(d.total, 1000), cur: liveNum_(d.cur, 1000), secs: liveNum_(d.secs, 1e6), limit: liveNum_(d.limit, 1e6), extra: liveNum_(d.extra, 1e4),
+      words: d.words == null ? null : liveNum_(d.words, 1e4), answers: String(d.answers || '').slice(0, 20000), done: d.done === true
+    }), d.done === true ? LIVE_DONE_KEEP : LIVE_KEEP);
+    return { ok: true, live: true };
+  } catch (err) { return { ok: false, error: String(err) }; }
+}
+function readLive_() {
+  try {
+    var cache = CacheService.getScriptCache(), names = liveNames_(cache), list = [];
+    var got = names.length ? cache.getAll(names.map(liveKey_)) : {}, now = Date.now();
+    Object.keys(got).forEach(function (k) {
+      try { var s = JSON.parse(got[k]); s.age = Math.max(0, Math.round((now - s.at) / 1000)); list.push(s); } catch (e) { /* ข้ามช่องที่เสีย */ }
+    });
+    return { ok: true, list: list, rosterOn: names.length > 0 };
+  } catch (err) { return { ok: false, error: String(err) }; }
 }
 
 function readScores_() {

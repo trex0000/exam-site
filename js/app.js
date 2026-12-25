@@ -901,6 +901,9 @@
     calmTaps('screen-exam');
     show('screen-exam');
     go(first);
+    // เริ่มส่งหลังเปิดข้อแรกแล้ว ครูจะได้เห็นเลขข้อถูกตั้งแต่ครั้งแรก
+    live = !src.drill && window.examApi && window.examApi.live ? window.examApi.live(liveState) : null;
+    $('live-note').hidden = !live || !window.examApi.hasBackend;
   }
 
   // ปุ่มขนาดตัวอักษรและโหมดมืด: ตอนทำข้อสอบย้ายลงแถบเครื่องมือ หัวเว็บจะได้มีที่ให้เวลา
@@ -923,11 +926,23 @@
   function guardLeave(e) { e.preventDefault(); e.returnValue = ''; }
 
   function elapsed() { return Math.floor((Date.now() - startAt) / 1000); }
+  // ข้อมูลที่ครูเห็นในหน้า "ดูสด" ของห้องพักครู รูปแบบคำตอบเดียวกับที่ลงชีต มีเฉพาะข้อที่ตอบแล้ว
+  var live = null;
+  function liveState() {
+    var list = [], words = null;
+    flat.forEach(function (f, i) {
+      if (f.q.type === 'writing') { words = (words || 0) + (answers[i] == null ? 0 : wordCount(answers[i])); return; }
+      if (answers[i] != null) list.push((i + 1) + ':' + answerKey(f.q, answers[i]) + ' #' + f.q.id + (isCorrect(f.q, answers[i]) ? ' ✓' : ' ✗'));
+    });
+    return { grade: student.grade, nick: student.nick, exam: exam.level + ' ' + exam.partName, part: exam.partName, total: flat.length, cur: cur + 1,
+      secs: elapsed(), limit: Math.round((exam.timeLimitMin || 0) * 60), extra: extraMin, words: words, answers: list.join(' | ') };
+  }
   function tick() {
     var sec = elapsed(), max = exam.timeLimitMin, late = !!max && sec > max * 60;
     $('timer').textContent = fmtTime(sec);
     $('timer-max').textContent = max ? (late ? ' เกิน ' : ' / ') + fmtTime(max * 60) : '';
     $('timer-box').classList.toggle('late', late);
+    if (live) { try { live.tick(); } catch (e) { live = null; } } // ดูสดพังต้องไม่กวนการสอบ
     if (sec % 10 === 0) saveDraft(); // เวลาที่ใช้ไป เผื่อเครื่องดับกะทันหัน
   }
 
@@ -1476,6 +1491,7 @@
     window.removeEventListener('beforeunload', guardLeave);
     moveTools(false);
     var secs = elapsed();
+    if (live) { try { live.done(); } catch (e) { /* ไม่กระทบการส่งคะแนน */ } }
 
     var groupScores = exam.parts.map(function (p) { return { name: p.name, score: 0, total: 0, wait: false }; });
     var detail = [], wrong = [], essays = [], score = 0, max = 0, oks = []; // max = คะแนนเต็มเฉพาะข้อที่เว็บตรวจได้

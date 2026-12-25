@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/teacher.css?v=8">
+  <link rel="stylesheet" href="css/teacher.css?v=9">
   <link rel="stylesheet" href="css/xmas.css?v=2"><!-- ธีมคริสต์มาส: ถอดได้ -->
   <script src="js/xmas.js?v=2"></script><!-- ธีมคริสต์มาส: ถอดได้ -->
 </head>
@@ -36,12 +36,13 @@
 
   <div id="app" class="office-app" hidden>
     <nav class="side" id="side" aria-label="เมนูห้องพักครู">
-      <button type="button" data-page="desk" class="on" aria-current="page"><i data-ic="desk"></i>โต๊ะทำงาน</button>
-      <button type="button" data-page="timetable"><i data-ic="calendar"></i>ตารางสอน</button>
+      <button type="button" data-page="desk" class="on" aria-current="page"><i data-ic="desk"></i><span>โต๊ะ<span class="long">ทำงาน</span></span></button>
+      <button type="button" data-page="live"><i data-ic="eye"></i>ดูสด</button>
+      <button type="button" data-page="timetable"><i data-ic="calendar"></i><span>ตาราง<span class="long">สอน</span></span></button>
       <button type="button" data-page="scores"><i data-ic="chart"></i>คะแนน</button>
       <button type="button" data-page="students"><i data-ic="users"></i>นักเรียน</button>
-      <button type="button" data-page="bank"><i data-ic="book"></i>คลังโจทย์</button>
-      <button type="button" data-page="board"><i data-ic="board"></i>ไวต์บอร์ด</button>
+      <button type="button" data-page="bank"><i data-ic="book"></i><span>คลัง<span class="long">โจทย์</span></span></button>
+      <button type="button" data-page="board"><i data-ic="board"></i><span><span class="long">ไวต์</span>บอร์ด</span></button>
       <button type="button" data-page="settings"><i data-ic="sliders"></i>ตั้งค่า</button>
     </nav>
 
@@ -98,6 +99,19 @@
           <div class="board" id="board"><p class="board-empty meta">กดสีด้านบนเพื่อแปะโน้ตใหม่ ลากหัวโน้ตเพื่อย้ายตำแหน่ง</p></div>
         </div>
 
+      </section>
+
+      <!-- ============ ดูสด ============ -->
+      <section class="page" id="page-live" hidden>
+        <div class="page-head">
+          <div><h2>ดูนักเรียนสอบสด</h2><p class="meta">ช้ากว่าที่เด็กทำจริงราว 10–25 วินาที</p></div>
+          <p class="meta live-at" id="live-at"></p>
+        </div>
+        <p id="live-msg" role="status" hidden></p>
+        <p class="live-key meta" id="live-key" aria-hidden="true" hidden><span><i class="ok"></i>ถูก</span><span><i class="bad"></i>ผิด</span><span><i></i>ยังไม่ตอบ</span><span><i class="at"></i>ข้อที่อยู่</span></p>
+        <section class="live-group" id="live-on" hidden><h3></h3><ul></ul></section>
+        <section class="live-group" id="live-lost" hidden><h3></h3><ul></ul></section>
+        <section class="live-group" id="live-done" hidden><h3></h3><ul></ul></section>
       </section>
 
       <!-- ============ ตารางสอน ============ -->
@@ -197,7 +211,7 @@
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="js/ui.js?v=5"></script>
-  <script src="js/api.js?v=3"></script>
-  <script src="js/teacher.js?v=10"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/teacher.js?v=11"></script>
 </body>
 </html>

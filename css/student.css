@@ -150,6 +150,8 @@ select option { background: var(--paper); color: var(--ink); } input::placeholde
 .opt-label { flex: none; white-space: nowrap; color: var(--ink-2); font-size: 16px; margin: 0 6px; } .swatch, .size-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r); }
 .swatch::before { content: ''; width: 26px; height: 26px; border-radius: 50%; background: var(--sw); border: 1px solid var(--line-2); } .swatch.on::before { outline: 2px solid var(--ink); outline-offset: 3px; }
 .size-btn.on { box-shadow: inset 0 -3px 0 var(--ink); } .size-dot { border-radius: 50%; } .size-bar { width: 22px; max-height: 18px; } .size-btn .size-bar { align-self: center; }
+/* อยู่ใต้แถบเครื่องมือ (ใน html อยู่ท้าย) เห็นตั้งแต่เริ่มโดยไม่ต้องเลื่อน */
+.live-note { flex: none; order: -1; margin: 0; padding-bottom: 8px; color: var(--ink-2); font-size: 15px; line-height: 1.5; } .tb { order: -2; }
 .drill-note { flex: none; padding-bottom: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
 /* เส้นหัวหน้ากระดาษเป็นแถบความคืบหน้าในตัว */
 .progress { height: 3px; background: var(--line); } .progress i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }

@@ -148,6 +148,20 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin:
 .essay-text { margin: 8px 0 20px; padding: 12px 16px; background: var(--band); font: 400 calc(18px * var(--fscale, 1))/1.7 var(--en); white-space: pre-wrap; overflow-wrap: anywhere; } .q-item .essay-text { max-width: 46em; margin: 4px 0 12px; } .q-q.long { font-weight: 400; font-size: calc(18px * var(--fscale, 1)); line-height: 1.65; } .q-sub { font-weight: 600; margin-top: 10px; } .q-rubric li { color: var(--ink-2); padding: 2px 0; }
 .wrong-list { max-height: 260px; overflow: auto; border-top: 1px solid var(--line-2); } .wrong-list li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 
+/* ---------- ดูสด ---------- */
+.live-at { font-variant-numeric: tabular-nums; } .live-empty { padding: 12px 0 20px; color: var(--ink-2); }
+.live-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 16px; } .live-key span { display: inline-flex; align-items: flex-end; gap: 8px; } .live-key i { width: 8px; margin-bottom: 5px; }
+.live-group { margin-bottom: 28px; overflow-anchor: none; } .live-group h3 { font-size: calc(21px * var(--fscale, 1)); border-bottom: 2px solid var(--ink); }
+.live-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 40px; } .live-group li { min-width: 0; border-bottom: 1px solid var(--line-2); }
+.live-card { width: 100%; height: 100%; padding: 12px 0 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 0 16px; text-align: left; overflow-wrap: anywhere; } .live-card > :not(.live-who, .live-time) { grid-column: 1 / -1; }
+.live-who b { margin-right: 10px; font: 700 calc(21px * var(--fscale, 1))/1.5 var(--head); } .live-time { align-self: baseline; white-space: nowrap; color: var(--ink-2); } .live-time b { margin-left: 6px; font: 700 calc(21px * var(--fscale, 1))/1.5 var(--en); font-variant-numeric: tabular-nums; color: var(--ink); } .live-time.late, .live-time.late b { color: var(--bad); }
+.live-exam { color: var(--ink-2); } .live-nums { display: flex; flex-wrap: wrap; gap: 0 16px; font-weight: 600; font-variant-numeric: tabular-nums; } .live-more { color: var(--warn); font-weight: 600; } .live-more:empty { display: none; }
+/* 1 ช่อง = 1 ข้อ ความสูงบอกถูกผิดด้วย ไม่ใช้สีอย่างเดียว */
+.live-strip { display: flex; align-items: flex-end; gap: 2px; height: 27px; margin: 6px 0; padding-bottom: 5px; } .live-strip.many { gap: 1px; } .live-strip i { flex: 1 1 0; min-width: 1px; max-width: 14px; }
+.live-strip i, .live-key i { position: relative; height: 3px; background: var(--line-2); } .live-strip .bad, .live-key .bad { height: 10px; background: var(--bad); } .live-strip .ok, .live-key .ok { height: 20px; background: var(--ok); } .live-key .ok { height: 16px; } .live-key .bad { height: 8px; }
+.live-strip .at::after, .live-key .at::after { content: ''; position: absolute; left: -1px; right: -1px; bottom: -5px; height: 3px; background: var(--ink); }
+.modal-box:has(.live-box) { overflow-anchor: none; } .live-box .del-facts { margin-bottom: 4px; } .live-box dd { font-variant-numeric: tabular-nums; }
+
 /* ---------- นักเรียน ---------- */
 .students-grid { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 32px 48px; align-items: start; }
 #roster-q { width: 100%; margin-bottom: 12px; } .roster-tip { margin: 0 0 16px; padding: 10px 14px; background: var(--warn-soft); color: var(--warn); } .student-ops { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; } .modal-head .x { flex: none; } .unlisted { display: block; font-size: 15px; color: var(--warn); }
@@ -183,6 +197,7 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin:
 @media (hover: hover) {
   .site .tool-btn:hover { background: var(--cover-2); } .side button:not(.on):hover { width: 156px; background: var(--line); color: var(--ink); }
   .btn.ghost:hover, .act:hover, .del:hover, .x:hover, .cal-nav button:hover, .cal-d:hover, .tool:not(.on):hover, .page-btn:hover, .roster-item:not(.on):hover, .chip:not(.on):hover, .seg button:not(.on):hover { background: var(--band); } .tt-class:hover { text-decoration: underline; text-underline-offset: 3px; } .note-x:hover { background: rgba(0, 0, 0, .1); }
+  .live-card:hover .live-who b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .tr-hover, .tbl tbody tr:hover td { background: var(--band); }
 }
 
@@ -193,6 +208,7 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin:
 }
 @media (pointer: coarse) { .note-bar, .note-x { height: 44px; } .note textarea { min-height: 104px; } }
 @media (max-width: 1099px) { .desk-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 900px) and (min-height: 480px) and (max-height: 579px) { .side { padding-top: 16px; gap: 4px; } }
 /* ---------- จอเล็ก: เมนูย้ายไปด้านล่าง ---------- */
 @media (max-width: 899px), (max-height: 479px) {
   .office-app { display: block; } .office-main { padding: 12px 24px calc(96px + env(safe-area-inset-bottom)); }
@@ -209,5 +225,6 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin:
   .pick-bar { gap: 4px 12px; padding: 8px 0; } .pick-bar b { flex: 1 0 100%; } .pick-bar .btn { flex: 1 1 0; } body:has(.page:not([hidden]) > .pick-bar:not([hidden])) .toast { bottom: calc(176px + env(safe-area-inset-bottom)); } .tbl tbody input, .act { scroll-margin-bottom: calc(172px + env(safe-area-inset-bottom)); }
   .modal-box { padding: 12px 16px 20px; } .row3 { grid-template-columns: 1fr 1fr; } .row3 > :first-child { grid-column: 1 / -1; } .row3 label { margin-top: 0 !important; } .row3 { margin-top: 14px; } .wb-tools .tool-sep { display: none; } .wb-tools .tool { padding: 0 10px; }
 }
-@media (max-width: 379px) { .tool-btn { padding: 0 2px; } .site { gap: 6px; padding-inline: 10px 8px; } }
+@media (max-width: 479px) { .side .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* 8 เมนูในแถวเดียว ใช้ชื่อสั้น */
+@media (max-width: 379px) { .side button, .side button.on { font-size: 12px; } .tool-btn { padding: 0 2px; } .site { gap: 6px; padding-inline: 10px 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .note.lift { transform: none; } }

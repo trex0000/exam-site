@@ -1610,6 +1610,10 @@
         b.appendChild(el('p', null, g.tip));
         b.appendChild(el('p', 'lt-ex', g.example)).lang = 'en';
         if (mine && !src.drill) b.appendChild(el('p', 'lt-gain', 'ถ้าเก็บหัวข้อนี้ได้ครบ คะแนนครั้งนี้จะเป็น ' + (score + g.gain) + '/' + max + ' เพิ่ม ' + g.gain + ' คะแนน'));
+        if (g.slides && /^https:\/\/www\.canva\.com\//.test(g.slides.url)) { // สไลด์สอนของหัวข้อนี้ เปิดแท็บใหม่ หน้าผลสอบจึงไม่หาย
+          var a = el('a', 'btn ghost', 'ดูสไลด์ ' + g.slides.title); a.href = g.slides.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.setAttribute('aria-label', 'ดูสไลด์ ' + g.slides.title + ' เปิดแท็บใหม่'); b.appendChild(a);
+        }
         if (n) b.appendChild(button('btn ghost', 'ฝึกหัวข้อนี้ ' + n + ' ข้อ', function () { goDrill(g.id); }));
         d.appendChild(s); d.appendChild(b); list.appendChild(d);
       });

@@ -17,6 +17,7 @@
    "th": "อดีตที่จบแล้ว",
    "tip": "เห็นคำบอกเวลาในอดีต เช่น yesterday, last week, ago ให้ใช้กริยาช่อง 2 ส่วนประโยคคำถามและปฏิเสธใช้ did + V1",
    "example": "We visited Chiang Mai last year. / Did you go?",
+   "slides": { "title": "Past tenses", "url": "https://www.canva.com/design/DAHet5i9P8M/73TInh6DBEWBUd5i8LQoUQ/view" },
    "topics": [
     "past-simple",
     "past-of-be",
@@ -42,6 +43,7 @@
    "th": "อดีตที่โยงถึงปัจจุบัน",
    "tip": "ใช้ have/has + V3 คู่กับ for (ช่วงเวลา), since (จุดเริ่ม), just, already, yet ถ้าเน้นว่าทำต่อเนื่องใช้ have been + V-ing และห้ามใช้กับเวลาที่จบแล้วอย่าง yesterday",
    "example": "I have lived here for five years.",
+   "slides": { "title": "Past tenses", "url": "https://www.canva.com/design/DAHet5i9P8M/73TInh6DBEWBUd5i8LQoUQ/view" },
    "topics": [
     "present-perfect",
     "present-perfect-for-since",
@@ -54,6 +56,7 @@
    "th": "อดีตที่เกิดก่อนอดีต",
    "tip": "มีสองเหตุการณ์ในอดีต เหตุการณ์ที่เกิดก่อนใช้ had + V3 เหตุการณ์ที่เกิดทีหลังใช้ V2",
    "example": "The train had left before we arrived.",
+   "slides": { "title": "Past tenses", "url": "https://www.canva.com/design/DAHet5i9P8M/73TInh6DBEWBUd5i8LQoUQ/view" },
    "topics": [
     "past-perfect",
     "past-perfect-continuous",
@@ -99,6 +102,7 @@
    "th": "ประโยคเงื่อนไข",
    "tip": "แบบที่ 1: If + V1, will + V1 · แบบที่ 2: If + V2, would + V1 · แบบที่ 3: If + had V3, would have + V3 ดูก่อนว่าเรื่องเป็นไปได้จริง สมมติปัจจุบัน หรือสมมติอดีต",
    "example": "If I had studied, I would have passed.",
+   "slides": { "title": "If-clauses", "url": "https://www.canva.com/design/DAHeuOxmho0/FUG-SP-dL1qnc-Q7Kx669g/view" },
    "topics": [
     "first-conditional",
     "second-conditional",
@@ -126,6 +130,7 @@
    "th": "ประธานถูกกระทำ",
    "tip": "ถามว่าประธานทำเองหรือถูกทำ ถ้าถูกทำใช้ be + V3 โดยเปลี่ยน be ตาม tense",
    "example": "The bridge was built in 1990.",
+   "slides": { "title": "Passive voice", "url": "https://www.canva.com/design/DAHetx6d4U0/n-flUielPdloYHa0X8KMCg/view" },
    "topics": [
     "passive-voice",
     "passive",
@@ -191,6 +196,7 @@
    "th": "คำเชื่อม",
    "tip": "ดูว่าสองส่วนขัดกันหรือเป็นเหตุผลกัน although + ประโยค, despite + คำนาม, however ขึ้นประโยคใหม่, because บอกเหตุ และ so บอกผล",
    "example": "Although it rained, we went out.",
+   "slides": { "title": "Connectors", "url": "https://www.canva.com/design/DAHeuGFQrok/-S2leCiSlNKTWrHC1ULK9A/view" },
    "topics": [
     "contrast-connectors",
     "connectors",
@@ -205,6 +211,7 @@
    "th": "ประธานกับกริยาต้องตรงกัน",
    "tip": "หาประธานตัวจริงก่อน อย่าดูคำที่อยู่ติดกริยา each และ everyone เป็นเอกพจน์ และประธานหนึ่งตัวไม่ต้องมีสรรพนามซ้ำ",
    "example": "One of my friends lives here.",
+   "slides": { "title": "Subject-verb agreement", "url": "https://www.canva.com/design/DAHet-juYTI/mywVrGbAe1pKGxZk_7hs5w/view" },
    "topics": [
     "subject-verb-agreement",
     "double-subject",
@@ -246,6 +253,7 @@
    "th": "การเปรียบเทียบ",
    "tip": "เทียบสองสิ่งใช้ -er/more … than เทียบสามสิ่งขึ้นไปใช้ the -est/the most เท่ากันใช้ as … as และห้ามใช้ more กับ -er พร้อมกัน",
    "example": "He is taller than me.",
+   "slides": { "title": "Comparison", "url": "https://www.canva.com/design/DAHeuORlJlw/qPz0EtXUfbkRErEYTRPQmA/view" },
    "topics": [
     "comparison",
     "comparative",

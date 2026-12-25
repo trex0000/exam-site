@@ -22,7 +22,7 @@
     (results || []).forEach(function (r) {
       if (!r || typeof r.ok !== 'boolean') return;
       var g = groupOf(r, topics); if (!g) return;
-      if (!by[g.id]) { by[g.id] = { id: g.id, name: g.name, th: g.th, tip: g.tip, example: g.example, wrong: 0, total: 0 }; order.push(by[g.id]); }
+      if (!by[g.id]) { by[g.id] = { id: g.id, name: g.name, th: g.th, tip: g.tip, example: g.example, slides: g.slides, wrong: 0, total: 0 }; order.push(by[g.id]); }
       by[g.id].total++; if (!r.ok) by[g.id].wrong++;
     });
     order.forEach(function (x, i) { x.rate = x.wrong / x.total; x.gain = x.wrong; x.strong = x.wrong >= 2 || (x.wrong > 0 && x.wrong === x.total); x.at = i; });

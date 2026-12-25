@@ -221,8 +221,6 @@
   function renderDesk() {
     var now = new Date();
     $('today-label').textContent = thDate(now);
-    var h = now.getHours();
-    $('desk-greet').textContent = h < 12 ? 'อรุณสวัสดิ์ครับครู' : h < 17 ? 'สวัสดีตอนบ่ายครับครู' : 'สวัสดีตอนเย็นครับครู';
     renderKpis(); renderToday(); renderTodos(); renderCal(); renderRecent(); renderNotes();
   }
   function visibleScores() { return db.scores.filter(function (s) { return !s.hidden; }); }

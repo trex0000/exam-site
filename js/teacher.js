@@ -173,6 +173,11 @@
   function status(text, cls) { var b = $('demo-banner'); b.textContent = text; b.className = 'demo-banner live ' + (cls || ''); }
   window.addEventListener('beforeunload', function (e) { var c = $('demo-banner').classList; if (LIVE && saveTimer && (c.contains('busy') || c.contains('bad')) && unsaved()) { flush(); e.preventDefault(); e.returnValue = ''; } });
   function unsaved() { return SAVE_KEYS.some(function (k) { return snapshot(k) !== sent[k]; }); }
+  // ให้ office-app.js ถามก่อนโหลดหน้าใหม่ว่ายังมีอะไรไม่ได้บันทึกไหม และจำเมนูที่เปิดอยู่ไว้
+  window.__officeApp = {
+    busy: function () { return LIVE && !$('app').hidden && ($('demo-banner').classList.contains('busy') || unsaved()); },
+    keepPage: function () { try { if (!$('app').hidden) { sessionStorage.setItem('office.page', page); sessionStorage.setItem('office.todo', $('todo-text').value); } } catch (e) { /* ignore */ } }
+  };
   function loginError(msg) { var er = $('login-error'); er.textContent = msg; er.hidden = false; }
   var ERR = { 'bad-pin': 'รหัสไม่ถูกต้อง', 'no-pin': 'ยังไม่ได้ตั้งรหัสครู: เปิด Google Sheet > เมนู "ห้องพักครู" > "ตั้งรหัสครู"', 'locked': 'ใส่รหัสผิดหลายครั้ง ระบบล็อกไว้ 15 นาที',
     'dup-student': 'มีชื่อนี้ในชั้นนี้แล้ว เติมอักษรย่อต่อท้ายให้ต่างกัน เช่น มิว บ.', 'student-gone': 'ไม่พบชื่อนี้ในแท็บรายชื่อแล้ว รีเฟรชหน้านี้เพื่อดูรายชื่อล่าสุด',
@@ -1885,6 +1890,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
     document.addEventListener('visibilitychange', liveWake);
     renderNoteColors(); setupWB();
+    try { var back = sessionStorage.getItem('office.page'); sessionStorage.removeItem('office.page'); if (back && $('page-' + back)) page = back; $('todo-text').value = sessionStorage.getItem('office.todo') || ''; sessionStorage.removeItem('office.todo'); } catch (x) { /* ignore */ }
     var inside = false, savedPin = '';
     try { inside = sessionStorage.getItem('office.in') === '1'; savedPin = sessionStorage.getItem('office.pin') || ''; } catch (x) { /* ignore */ }
     if (LIVE) { inside = false; if (savedPin) liveLogin(savedPin); }

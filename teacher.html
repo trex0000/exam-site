@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#64142f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ห้องพักครู">
   <title>ห้องพักครู · ห้องเรียนเด็กRex</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2364142f%27/%3E%3Cpath d=%27M11 25V8h6a5 5 0 0 1 0 10h-6m6 0 5 7%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%273%27/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest-teacher.webmanifest">
+  <link rel="apple-touch-icon" href="icons/teacher-180.png">
   <script>try{var d=document.documentElement,m=localStorage.getItem('ui.mode')||'light';d.setAttribute('data-mode',m);d.style.setProperty('--fscale',localStorage.getItem('ui.fscale')||1)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/teacher.css?v=11">
+  <link rel="stylesheet" href="css/teacher.css?v=12">
   <link rel="stylesheet" href="css/xmas.css?v=2"><!-- ธีมคริสต์มาส: ถอดได้ -->
   <script src="js/xmas.js?v=2"></script><!-- ธีมคริสต์มาส: ถอดได้ -->
 </head>
 <body class="office">
+  <div class="app-update" id="app-update" role="status" hidden><span>ห้องพักครูมีรุ่นใหม่</span><button class="btn" type="button" id="app-update-go">อัปเดต</button></div>
   <header class="site">
     <a class="mk" href="index.html" aria-label="หน้าแรกห้องเรียนเด็กRex">R</a>
     <h1>ห้องพักครู</h1>
@@ -202,6 +208,7 @@
           <div class="set-row" id="gcal-row"><div><b>ส่งตารางสอนเข้า Google Calendar <span class="soon-tag">เร็วๆ นี้</span></b><div class="meta">คาบประจำจะขึ้นในปฏิทินของครู และมือถือแจ้งเตือนก่อนคาบ 15 นาที</div></div><label class="switch"><input type="checkbox" id="gcal" aria-label="ส่งตารางสอนเข้า Google Calendar"><i></i></label></div>
           <div class="set-row"><div><b>ข้อความประกาศหน้าแรกนักเรียน</b><div class="meta">เช่น "สัปดาห์นี้ทำ Cloze Test ให้เสร็จก่อนวันศุกร์"</div></div><input id="announce" aria-label="ข้อความประกาศหน้าแรกนักเรียน" placeholder="ไม่มีประกาศ" maxlength="140"></div>
           <div class="set-row"><div><b>ขอเพิ่มเวลา (+5 นาที)</b><div class="meta">จำนวนครั้งที่นักเรียนกดได้ต่อการสอบ 1 ครั้ง</div></div><select id="extra-limit" aria-label="ขอเพิ่มเวลา"><option>ไม่จำกัด</option><option>1 ครั้ง</option><option>2 ครั้ง</option><option>3 ครั้ง</option><option>ปิด</option></select></div>
+          <div class="set-row" id="app-row" hidden><div><b>ติดตั้งเป็นแอป</b><div class="meta" id="app-how"></div></div><button class="btn" type="button" id="app-install" hidden>ติดตั้ง</button></div>
           <div class="set-row"><div><b>สำรองข้อมูล</b><div class="meta">ดาวน์โหลดข้อมูลทั้งหมด (คะแนน นักเรียน โจทย์ ตารางสอน โน้ต)</div></div><button class="btn ghost" type="button" id="backup">ดาวน์โหลด</button></div>
           <div class="set-row"><div><b>ออกจากระบบ</b></div><button class="btn ghost" type="button" id="logout">ออกจากระบบ</button></div>
         </div>
@@ -221,6 +228,7 @@
   <script src="js/ui.js?v=5"></script>
   <script src="js/api.js?v=6"></script>
   <script src="js/recommend.js?v=2"></script>
-  <script src="js/teacher.js?v=14"></script>
+  <script src="js/teacher.js?v=16"></script>
+  <script src="js/office-app.js?v=1"></script>
 </body>
 </html>

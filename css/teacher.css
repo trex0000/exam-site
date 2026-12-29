@@ -26,7 +26,7 @@
 /* ---------- พื้นฐาน ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--cover); }
-body { margin: 0; background: var(--cover); color: var(--ink); font: 400 calc(17px * var(--fscale, 1))/1.55 var(--body); overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; padding-top: env(safe-area-inset-top); background: var(--cover); color: var(--ink); font: 400 calc(17px * var(--fscale, 1))/1.55 var(--body); overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; } a { color: inherit; }
 h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.5; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -44,6 +44,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; touch-action:
 .head-tools { margin-left: auto; display: flex; align-items: center; } .room-link { margin-right: 12px; }
 .tool-btn { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r); font-size: 17px; white-space: nowrap; text-decoration: none; }
 .site :focus-visible { outline-color: #ffd23f; }
+
+/* แถบแจ้งว่ามีรุ่นใหม่ (js/office-app.js) */
+.app-update { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: calc(-1 * env(safe-area-inset-top)); padding: calc(6px + env(safe-area-inset-top)) 16px 6px; background: var(--flag); color: var(--on-flag); font-weight: 600; }
+.app-update .btn { background: var(--on-flag); color: #fff; border-color: var(--on-flag); } @media print { .app-update { display: none; } }
 
 /* ---------- แผ่นกระดาษ ---------- */
 .office-app, .login-wrap .form { background: var(--paper); box-shadow: 3px 0 0 var(--edge), 4px 0 0 var(--edge-2), 7px 0 0 var(--edge), 8px 0 0 var(--edge-2), 11px 0 0 var(--edge); }

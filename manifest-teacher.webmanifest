@@ -1,0 +1,18 @@
+{
+  "id": "teacher.html",
+  "name": "ห้องพักครู เด็กRex",
+  "short_name": "ห้องพักครู",
+  "description": "คะแนน นักเรียน ตารางสอน และคลังโจทย์ของห้องเรียนเด็กRex",
+  "lang": "th",
+  "start_url": "teacher.html",
+  "scope": "teacher.html",
+  "display": "standalone",
+  "background_color": "#64142f",
+  "theme_color": "#64142f",
+  "icons": [
+    { "src": "icons/teacher-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/teacher-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/teacher-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/teacher-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

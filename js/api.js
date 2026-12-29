@@ -9,11 +9,15 @@
 
   var QUEUE_KEY = 'exam.pendingScores';
 
+  // เครื่องที่เก็บข้อมูลไม่ได้ (พื้นที่เต็ม หรือเบราว์เซอร์ปิดไว้): ถือคิวไว้ในหน้านี้แทน กดส่งซ้ำได้จนกว่าจะปิดหน้า
+  var held = null;
   function readQueue() {
-    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+    if (held) return held.slice();
+    try { var q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); return Array.isArray(q) ? q : []; } catch (e) { return []; }
   }
+  // คืน true ถ้าเก็บลงเครื่องได้จริง
   function writeQueue(q) {
-    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); held = null; return true; } catch (e) { held = q; return false; }
   }
 
   function dropFromQueue(id) {
@@ -57,8 +61,8 @@
       console.log('[saveScore] โหมดทดลอง ข้อมูลที่จะส่ง:', record);
       return Promise.resolve({ ok: true, demo: true });
     }
-    var q = readQueue(); q.push(record); writeQueue(q);
-    return postScore(record).then(function (res) { dropFromQueue(record.id); return res; });
+    var q = readQueue(); q.push(record); var kept = writeQueue(q);
+    return postScore(record).then(function (res) { dropFromQueue(record.id); return res; }, function (e) { e.kept = kept; throw e; });
   }
 
   // ลองส่งคะแนนที่ค้างอยู่ในเครื่องอีกครั้ง คืนค่าจำนวนที่ยังค้าง

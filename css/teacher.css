@@ -240,3 +240,25 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin:
 @media (max-width: 479px) { .side .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* 8 เมนูในแถวเดียว ใช้ชื่อสั้น */
 @media (max-width: 379px) { .side button, .side button.on { font-size: 12px; } .tool-btn { padding: 0 2px; } .site { gap: 6px; padding-inline: 10px 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .note.lift { transform: none; } }
+
+/* ---------- เพิ่ม 30 ธ.ค. 2026: ใครหายไป จุดอ่อนรายหัวข้อ คาบย้อนหลัง ทำซ้ำ พิมพ์ชุดสอบ ---------- */
+.gone-h { margin-top: 28px; } .gone li { border-bottom: 1px solid var(--line); } .gone-b { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; } .gone-b:hover .r-nick { text-decoration: underline; }
+.team { margin-bottom: 32px; } .team .panel-head { flex-wrap: wrap; } #team-pick { width: auto; max-width: 100%; } .hbar.topic .meta { font-weight: 400; }
+.hbar.topic { grid-template-columns: 260px minmax(0, 1fr) 52px 150px; padding: 4px 0; } .hbar.topic .hbar-l { white-space: normal; overflow: visible; } .hbar.topic .hbar-l b, .hbar.topic .hbar-l span { display: block; } .hbar-who { margin: 0 0 8px; }
+.more-topics summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.att-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; } .att-old { max-width: 720px; margin-bottom: 16px; padding: 10px 14px; background: var(--band); white-space: pre-line; }
+.again { display: inline-block; margin-left: 8px; padding: 0 8px; background: var(--warn-soft); color: var(--warn); font-size: .9em; white-space: nowrap; }
+@media (max-width: 767px) { .hbar.topic { grid-template-columns: minmax(0, 1fr) 52px; } .hbar.topic .hbar-l, .hbar.topic .hbar-n { grid-column: 1 / -1; } .hbar.topic .hbar-t { grid-column: 1; } }
+.check-inline { margin-right: 24px; }
+#print { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  html:has(body.printing), body.printing { background: #fff; color: #000; } body.printing > *:not(#print) { display: none !important; }
+  #print { display: block; font: 400 11.5pt/1.5 var(--body); color: #000; } .pp + .pp { break-before: page; }
+  .pp-h { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 4px; border-bottom: 1.5pt solid #000; font-size: 13pt; } .pp-name { margin: 10pt 0; } #print h2 { margin: 14pt 0 6pt; font: 700 13pt/1.4 var(--en); break-after: avoid; }
+  .pp-pass { break-inside: avoid; margin: 10pt 0; padding: 8pt 10pt; border: .75pt solid #000; } .pp-pass p { margin-top: 4pt; } .pp-pass table { width: 100%; margin-top: 6pt; border-collapse: collapse; } .pp-pass td { padding: 2pt 6pt; border: .75pt solid #000; } #print .gap { background: none; color: #000; border: 0; border-bottom: .75pt solid #000; padding: 0 14pt 0 0; }
+  .pp-q { margin-bottom: 9pt; break-inside: avoid; } .pp-t { white-space: pre-line; } .pp-q ul { padding-left: 16pt; } .pp-q ul.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12pt; } .pp-line { height: 22pt; border-bottom: .5pt solid #777; }
+  .pp-omr { columns: 4; } .pp-omr div { display: flex; align-items: center; gap: 5pt; padding: 3pt 0; break-inside: avoid; } .pp-omr b { width: 20pt; text-align: right; } .pp-omr i { width: 15pt; height: 15pt; display: grid; place-items: center; border: .75pt solid #000; border-radius: 50%; font: 400 8pt/1 var(--en); }
+  .pp-key p { padding-top: 5pt; break-inside: avoid; }
+}
+.seg button.on.a { background: var(--bad); color: var(--on-state); } .seg button.on.x { background: var(--key); color: var(--on-key); }

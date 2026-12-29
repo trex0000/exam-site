@@ -105,7 +105,7 @@
   // รวมโจทย์ที่ครูแก้/ซ่อน/เพิ่มในห้องพักครู เข้ากับคลังจากไฟล์ JSON
   function withEdits(bank, level) {
     var api = window.examApi;
-    if (!api || !api.hasBackend) return Promise.resolve(bank);
+    if (!api || !api.hasBackend) return Promise.resolve(applyEdits(bank, level, {}));
     return api.getPublic().then(function (pub) { return applyEdits(bank, level, (pub && pub.edits) || {}); });
   }
   function applyEdits(bank, level, edits) {
@@ -113,7 +113,7 @@
     bank.questions.forEach(function (q) {
       seen[q.id] = true;
       var e = edits[q.id];
-      if (e && e.hidden) return;
+      if (e && 'hidden' in e ? e.hidden : q.hidden) return; // hidden ในไฟล์ = ข้อแบบเก่าที่เลิกใช้ เก็บไว้ให้ครูเปิดดูคะแนนเก่า ครูกดเลิกซ่อนได้
       qs.push(e ? Object.assign({}, q, e) : q);
     });
     Object.keys(edits).forEach(function (id) {
@@ -826,7 +826,9 @@
 
   // เริ่มทำข้อสอบ ถ้ามีที่ทำค้างไว้ให้เลือกก่อนว่าจะทำต่อหรือเริ่มใหม่
   function begin() {
-    var d = getDraft(student, exam.levelCode, exam.slot), dlg = $('dlg-resume'), left = d ? chosen(d).length : 0;
+    var d = getDraft(student, exam.levelCode, exam.slot), dlg = $('dlg-resume'), left;
+    if (d && !chosen(d).some(function (q) { return d.qs[q.id]; })) { dropDraft(); d = null; } // ข้อที่ค้างไว้เลิกใช้หมดแล้ว เริ่มใหม่เลย
+    left = d ? chosen(d).length : 0;
     // ลิงก์ในแถบที่อยู่ตรงกับแบบที่ทำ รีเฟรชแล้วจะได้กลับมาที่เดิม
     if (src.pick) history.replaceState(null, '', location.pathname + '?bank=' + src.b.level + '&part=' + src.set.part + (src.mode === 'all' ? '&n=all' : ''));
     if (!left && src.drill && src.drill.id === BOOK && !bookOf(student).length) { show('screen-info'); $('info-error').textContent = 'ชื่อนี้ไม่มีข้อที่เคยผิดให้ทบทวนในชุดนี้'; return; }

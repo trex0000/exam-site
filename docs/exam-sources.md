@@ -39,7 +39,7 @@ Vocabulary 10 (ความหมาย, word form, collocation, phrasal verb, i
 
 **สรุปแนวที่ใช้แต่งชุด `tgat1` และ `alevel`** (ระดับ B1–B2, 75 ข้อ):
 TGAT1: Question–Response 10 · บทสนทนา 2 บท × 5 · Text completion 2 บทความ × 5 · Reading 2 ชิ้น × 5 (อีเมลมหาลัย, บทความวิทยาศาสตร์)
-A-Level: บทสนทนา 1 บท × 5 · Text completion 1 บทความ × 5 · Paragraph organization 2 ชุด × 5 · Reading 3 ชิ้น × 5 (รีวิวสินค้า, ตารางข้อมูล, บทความยาว ~400 คำ)
+A-Level: บทสนทนา 1 บท × 5 · Text completion 1 บทความ × 5 · Paragraph organization 10 ย่อหน้า (เปลี่ยนเป็นแบบเรียงทั้งย่อหน้าตามข้อสอบปี 2569 เมื่อ 30 ธ.ค. 2569) · Reading 3 ชิ้น × 5 (รีวิวสินค้า, ตารางข้อมูล, บทความยาว ~400 คำ)
 
 **ชุด TGAT1 เสมือนจริง 1 และ 2** (`data/tgat1-mock1.json`, `data/tgat1-mock2.json` ชุดละ 60 ข้อ 60 นาที เพิ่ม 30 ธ.ค. 2569): Question-Response 10 · บทสนทนาสั้น 3 บท 10 ข้อ · บทสนทนายาว 2 บท 10 ข้อ · Text completion 2 บทความ 15 ข้อ · Reading 3 บท 15 ข้อ ตาม [myTCAS blueprint TGAT1](https://mytcas.com/blueprint/tgat1-91/) (เข้าถึง 30 ธ.ค. 2569) โจทย์แต่งใหม่ทั้งหมด องค์กรและบุคคลในโจทย์เป็นเรื่องสมมติ
 

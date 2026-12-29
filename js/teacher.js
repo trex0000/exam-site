@@ -1345,7 +1345,7 @@
     raw.questions.forEach(function (q) {
       seen[q.id] = true; var e = edits[q.id];
       if (limit && q.part === part && ++at > limit) return;
-      if (e && e.hidden) return;
+      if (e && e.hidden && !q.hidden) return; // ข้อที่ hidden ในไฟล์ต้องนับเสมอ เพราะผลสอบเก่าอ้างตามลำดับ
       qs.push(e ? Object.assign({}, q, e) : q);
     });
     Object.keys(edits).forEach(function (id) {

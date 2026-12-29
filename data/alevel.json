@@ -258,7 +258,8 @@
     "D"
    ],
    "answer": 1,
-   "explanation_th": "ประโยค B เป็นประโยคใจความหลัก บอกภาพรวมว่าการพัฒนาวัคซีนใช้เวลานาน"
+   "explanation_th": "ประโยค B เป็นประโยคใจความหลัก บอกภาพรวมว่าการพัฒนาวัคซีนใช้เวลานาน",
+   "hidden": true
   },
   {
    "id": "uni-po-0002",
@@ -277,7 +278,8 @@
     "E"
    ],
    "answer": 2,
-   "explanation_th": "ประโยค D ขึ้นต้นด้วย First บอกขั้นตอนแรก"
+   "explanation_th": "ประโยค D ขึ้นต้นด้วย First บอกขั้นตอนแรก",
+   "hidden": true
   },
   {
    "id": "uni-po-0003",
@@ -296,7 +298,8 @@
     "E"
    ],
    "answer": 0,
-   "explanation_th": "ประโยค A มีคำว่า these early results อ้างถึงผลทดลองในห้องแล็บของประโยคก่อนหน้า"
+   "explanation_th": "ประโยค A มีคำว่า these early results อ้างถึงผลทดลองในห้องแล็บของประโยคก่อนหน้า",
+   "hidden": true
   },
   {
    "id": "uni-po-0004",
@@ -315,7 +318,8 @@
     "E"
    ],
    "answer": 3,
-   "explanation_th": "ประโยค E มีคำว่า Later และ much larger trials จึงต่อจากการทดลองกลุ่มเล็ก"
+   "explanation_th": "ประโยค E มีคำว่า Later และ much larger trials จึงต่อจากการทดลองกลุ่มเล็ก",
+   "hidden": true
   },
   {
    "id": "uni-po-0005",
@@ -334,7 +338,8 @@
     "E"
    ],
    "answer": 1,
-   "explanation_th": "ประโยค C มีคำว่า all of these stages (ทุกขั้นตอนเหล่านี้) จึงต้องอยู่หลังขั้นตอนทั้งหมด"
+   "explanation_th": "ประโยค C มีคำว่า all of these stages (ทุกขั้นตอนเหล่านี้) จึงต้องอยู่หลังขั้นตอนทั้งหมด",
+   "hidden": true
   },
   {
    "id": "uni-po-0006",
@@ -353,7 +358,8 @@
     "E"
    ],
    "answer": 2,
-   "explanation_th": "ประโยค C แนะนำว่าชานมไข่มุกคืออะไรและเกิดที่ไหน"
+   "explanation_th": "ประโยค C แนะนำว่าชานมไข่มุกคืออะไรและเกิดที่ไหน",
+   "hidden": true
   },
   {
    "id": "uni-po-0007",
@@ -372,7 +378,8 @@
     "E"
    ],
    "answer": 0,
-   "explanation_th": "ประโยค A ขึ้นต้นด้วย From there หมายถึงจากไต้หวันในประโยคก่อน"
+   "explanation_th": "ประโยค A ขึ้นต้นด้วย From there หมายถึงจากไต้หวันในประโยคก่อน",
+   "hidden": true
   },
   {
    "id": "uni-po-0008",
@@ -391,7 +398,8 @@
     "E"
    ],
    "answer": 3,
-   "explanation_th": "ประโยค E ขึ้นต้นด้วย Later บอกว่าไปถึงอเมริกาเหนือและยุโรป ต่อจากเอเชีย"
+   "explanation_th": "ประโยค E ขึ้นต้นด้วย Later บอกว่าไปถึงอเมริกาเหนือและยุโรป ต่อจากเอเชีย",
+   "hidden": true
   },
   {
    "id": "uni-po-0009",
@@ -410,7 +418,8 @@
     "E"
    ],
    "answer": 1,
-   "explanation_th": "ประโยค B บอกสถานะปัจจุบัน (Today) ว่ามีร้านชานมไข่มุกทั่วโลก และต้องมาก่อนประโยค D เพราะ D อ้างถึง these shops"
+   "explanation_th": "ประโยค B บอกสถานะปัจจุบัน (Today) ว่ามีร้านชานมไข่มุกทั่วโลก และต้องมาก่อนประโยค D เพราะ D อ้างถึง these shops",
+   "hidden": true
   },
   {
    "id": "uni-po-0010",
@@ -429,7 +438,8 @@
     "D"
    ],
    "answer": 3,
-   "explanation_th": "ประโยค D มีคำว่า these shops ซึ่งหมายถึงร้านชานมไข่มุกในประโยค B จึงต้องตามหลัง B และ However เปลี่ยนไปพูดถึงข้อกังวลเรื่องน้ำตาล"
+   "explanation_th": "ประโยค D มีคำว่า these shops ซึ่งหมายถึงร้านชานมไข่มุกในประโยค B จึงต้องตามหลัง B และ However เปลี่ยนไปพูดถึงข้อกังวลเรื่องน้ำตาล",
+   "hidden": true
   },
   {
    "id": "uni-read-0011",
@@ -715,6 +725,196 @@
    ],
    "answer": 1,
    "explanation_th": "ย่อหน้าสุดท้ายบอกว่าไม่ใช่ทางวิเศษ ใช้ได้ดีกับคำศัพท์และต้องวางแผน แต่โดยรวมสนับสนุน"
+  },
+  {
+   "id": "uni-po-0011",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. Visitors to this café bring their broken items and sit beside a volunteer, who shows them what to do.\nB. Many people throw away a broken lamp or toaster because they do not know how to mend it.\nC. These lessons have given some visitors enough confidence to fix things at home by themselves.\nD. To help with this problem, a group of volunteers in one small town opened a \"repair café\".",
+   "choices": [
+    "B-D-C-A",
+    "D-B-A-C",
+    "B-D-A-C",
+    "B-A-D-C"
+   ],
+   "answer": 2,
+   "explanation_th": "this problem หมายถึงการซ่อมของไม่เป็น, this café ต้องมาหลังการเปิด repair café และ These lessons หมายถึงการที่อาสาสมัครสอนซ่อม ถ้าวาง These lessons ต่อจากการเปิดร้านทันที จะยังไม่มีการสอนให้อ้างถึง"
+  },
+  {
+   "id": "uni-po-0012",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. This plan often fails, however, since a tired brain finds it hard to remember new facts.\nB. Thanks to this sorting and storing, a student who goes to bed early may recall more than one who stays up.\nC. Sleep is what solves that difficulty: during it, the brain sorts and stores what was learned in the day.\nD. Some students study late into the night before an exam because they think extra hours will bring extra marks.",
+   "choices": [
+    "D-A-C-B",
+    "D-C-A-B",
+    "A-D-C-B",
+    "D-A-B-C"
+   ],
+   "answer": 0,
+   "explanation_th": "This plan หมายถึงการอ่านหนังสือดึก, that difficulty หมายถึงการจำไม่ได้เมื่อสมองล้า และ this sorting and storing ต้องมาหลังประโยคที่บอกว่าสมองจัดและเก็บข้อมูล ถ้าเอาประโยค Sleep มาต่อจากประโยคเปิด จะยังไม่มีความยากลำบากให้ that difficulty อ้างถึง"
+  },
+  {
+   "id": "uni-po-0013",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B1",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. The roofs of most city buildings are bare, and they become very hot under the summer sun.\nB. A garden of this kind shades the building and also gives birds and insects a place to live.\nC. This heat passes into the rooms below, so people there use their air conditioners more.\nD. One way to reduce such use is to cover the roof with soil and plants.",
+   "choices": [
+    "A-D-C-B",
+    "C-A-D-B",
+    "A-C-B-D",
+    "A-C-D-B"
+   ],
+   "answer": 3,
+   "explanation_th": "This heat หมายถึงความร้อนบนหลังคา, such use หมายถึงการใช้แอร์มากขึ้น และ A garden of this kind หมายถึงหลังคาที่ปลูกต้นไม้ ถ้าวางวิธีแก้ต่อจากประโยคหลังคาร้อนทันที such use จะยังไม่มีการใช้อะไรให้อ้างถึง"
+  },
+  {
+   "id": "uni-po-0014",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. Such rough methods became unnecessary only when cans were made thinner and a proper opener was invented.\nB. The same strong metal that protected the food, however, also made it difficult to reach.\nC. Sealing food in metal cans allowed it to be kept for months without going bad.\nD. To overcome this difficulty, early users had to attack the cans with a hammer and chisel.",
+   "choices": [
+    "C-D-B-A",
+    "C-B-D-A",
+    "B-D-C-A",
+    "C-B-A-D"
+   ],
+   "answer": 1,
+   "explanation_th": "however แย้งข้อดีของกระป๋องในประโยคเปิด, this difficulty หมายถึงการเปิดกินได้ยาก และ Such rough methods หมายถึงการใช้ค้อนกับสิ่ว ถ้าเอาประโยคค้อนกับสิ่วมาต่อจากข้อดีของกระป๋อง จะยังไม่มีความยากให้ this difficulty อ้างถึง"
+  },
+  {
+   "id": "uni-po-0015",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. When a main road is blocked, this means that hundreds of cars may be sent down the same quiet lane.\nB. Navigation apps are designed to guide each driver along the quickest route.\nC. In response to these complaints, an app maker might agree to stop sending drivers down small roads at night.\nD. Residents of such lanes say that their streets have become noisy and unsafe.",
+   "choices": [
+    "D-C-B-A",
+    "B-A-D-C",
+    "B-D-A-C",
+    "B-A-C-D"
+   ],
+   "answer": 1,
+   "explanation_th": "this means อ้างถึงการที่แอปพาทุกคนไปทางที่เร็วที่สุด, such lanes หมายถึงซอยเงียบที่รถถูกส่งเข้าไป และ these complaints หมายถึงเสียงบ่นของคนในซอย ถ้าวางประโยคของผู้ทำแอปก่อนคนในซอยพูด จะยังไม่มีคำบ่นให้อ้างถึง"
+  },
+  {
+   "id": "uni-po-0016",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. The other two must then be collected, checked and packed again, all at the shop's expense.\nB. To recover these costs, a number of shops have quietly raised their prices, so even careful buyers end up paying.\nC. Encouraged by this offer, some shoppers order the same shirt in three sizes and keep only one.\nD. Online clothes shops often let customers send back anything they do not like free of charge.",
+   "choices": [
+    "D-C-B-A",
+    "C-A-D-B",
+    "D-C-A-B",
+    "D-A-C-B"
+   ],
+   "answer": 2,
+   "explanation_th": "this offer หมายถึงการคืนของฟรี, The other two หมายถึงเสื้ออีกสองตัวจากสามขนาด และ these costs หมายถึงค่าเก็บ ตรวจ และแพ็กใหม่ที่ร้านต้องจ่าย ถ้าวาง The other two ต่อจากประโยคเปิด จะยังไม่มีเสื้อสามขนาดให้อ้างถึง"
+  },
+  {
+   "id": "uni-po-0017",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. In some cultures, a pause in conversation is taken as a sign that something has gone wrong.\nB. When speakers from these two backgrounds meet, one may hurry to fill the silence that the other values.\nC. As a result of this hurry, the quieter person may hardly speak and be wrongly thought to have no opinion.\nD. In others, the same pause shows that the listener is thinking carefully about what was said.",
+   "choices": [
+    "A-D-B-C",
+    "A-B-D-C",
+    "D-A-B-C",
+    "A-D-C-B"
+   ],
+   "answer": 0,
+   "explanation_th": "In others คู่กับ In some cultures, these two backgrounds ต้องมาหลังพูดถึงวัฒนธรรมครบทั้งสองแบบ และ this hurry หมายถึงการรีบพูดเติมความเงียบ ถ้าให้คนสองกลุ่มพบกันก่อนประโยค In others จะเพิ่งมีวัฒนธรรมแบบเดียว"
+  },
+  {
+   "id": "uni-po-0018",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. Water, however, is a rare exception to this rule: it expands when it turns to ice, and the ice therefore floats.\nB. Were it to behave like the others, lakes in cold regions could freeze from the bottom up, leaving fish nowhere to go.\nC. Most substances shrink as they freeze, so their solid form sinks in the liquid.\nD. That disaster is avoided because the floating layer acts as a lid, keeping the water beneath it liquid.",
+   "choices": [
+    "C-A-D-B",
+    "A-C-B-D",
+    "C-B-A-D",
+    "C-A-B-D"
+   ],
+   "answer": 3,
+   "explanation_th": "however และ this rule บังคับให้ประโยคน้ำตามหลังประโยค Most substances, it ใน Were it to behave หมายถึงน้ำ และ That disaster หมายถึงทะเลสาบแข็งจากก้นขึ้นมาจนปลาไม่มีที่อยู่ ถ้าวาง That disaster ต่อจากประโยคน้ำแข็งลอยทันที จะยังไม่มีหายนะให้อ้างถึง"
+  },
+  {
+   "id": "uni-po-0019",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. A classmate who mastered the topic only last week still remembers that need, and may therefore be the more helpful guide.\nB. Their very skill, however, can stand in the way, for they no longer notice the small steps they take.\nC. Beginners, by contrast, need to have each of these hidden steps pointed out to them.\nD. One might expect the greatest experts in a subject to be its best teachers.",
+   "choices": [
+    "D-C-B-A",
+    "D-B-A-C",
+    "D-B-C-A",
+    "B-D-C-A"
+   ],
+   "answer": 2,
+   "explanation_th": "Their หมายถึงผู้เชี่ยวชาญในประโยคเปิด, these hidden steps หมายถึงขั้นเล็ก ๆ ที่ผู้เชี่ยวชาญไม่ทันสังเกต และ that need หมายถึงการที่มือใหม่ต้องมีคนชี้ให้เห็นทีละขั้น ถ้าเอาประโยคเพื่อนร่วมชั้นมาก่อนประโยค Beginners จะยังไม่มีความต้องการให้ that need อ้างถึง"
+  },
+  {
+   "id": "uni-po-0020",
+   "level": "alevel",
+   "exam": "a-level-eng",
+   "part": "paragraph-organization",
+   "topic": "coherence",
+   "cefr": "B2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Rearrange the sentences into a logical paragraph.\nA. Such habits can eat up part of the expected saving without anyone noticing.\nB. Replacing old lamps with ones that use less electricity seems a certain way to save energy.\nC. Yet because the new lamps are so cheap to run, people often leave them on longer or install more of them.\nD. Only when this hidden loss is shown on their bills do many households begin switching lights off again.",
+   "choices": [
+    "B-C-A-D",
+    "C-B-A-D",
+    "B-C-D-A",
+    "B-A-C-D"
+   ],
+   "answer": 0,
+   "explanation_th": "Yet แย้งความคิดว่าประหยัดแน่นอน, Such habits หมายถึงการเปิดไฟนานขึ้นหรือติดเพิ่ม และ this hidden loss หมายถึงส่วนที่ควรประหยัดได้แต่หายไปโดยไม่มีใครสังเกต ถ้าวางประโยคบิลค่าไฟก่อน Such habits จะยังไม่มีการสูญเสียให้อ้างถึง"
   }
  ]
 }

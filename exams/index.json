@@ -15,6 +15,10 @@
     { "level": "entrance-m4", "label": "สอบเข้า ม.4", "group": "ข้อสอบเข้า ม.4", "file": "data/entrance-m4.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ A2–B1" },
     { "level": "triam-m4", "label": "เตรียมอุดม ม.4 (ทดลอง)", "group": "ข้อสอบเข้า ม.4", "file": "data/triam-m4.json", "full": true, "minutes": 60, "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · 60 นาที" },
     { "level": "tgat1", "label": "TGAT1", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/tgat1.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ B1–B2" },
-    { "level": "alevel", "label": "A-Level", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/alevel.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ B1–B2" }
+    { "level": "tgat1-mock1", "label": "TGAT1 เสมือนจริง 1", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/tgat1-mock1.json", "full": true, "minutes": 60, "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · 60 นาที" },
+    { "level": "tgat1-mock2", "label": "TGAT1 เสมือนจริง 2", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/tgat1-mock2.json", "full": true, "minutes": 60, "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · 60 นาที" },
+    { "level": "alevel", "label": "A-Level", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/alevel.json", "note": "โจทย์แต่งใหม่ตามแนวข้อสอบ · ระดับ B1–B2" },
+    { "level": "alevel-mock1", "label": "A-Level เสมือนจริง 1", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/alevel-mock1.json", "full": true, "minutes": 90, "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · 90 นาที" },
+    { "level": "alevel-mock2", "label": "A-Level เสมือนจริง 2", "group": "ข้อสอบเข้ามหาวิทยาลัย", "file": "data/alevel-mock2.json", "full": true, "minutes": 90, "note": "โจทย์แต่งใหม่ตามแนว ไม่ใช่ข้อสอบจริง · 90 นาที" }
   ]
 }

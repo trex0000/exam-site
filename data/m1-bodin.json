@@ -35,6 +35,12 @@
    "type": "reading",
    "title": "A Night in the Forest",
    "text": "Dear Grandpa,\n\nI am writing this at our school camp. We arrived yesterday afternoon and put up our tents next to a stream. In the evening, we cooked rice over a fire. My group burned ours, so we ate noodles from another group!\n\nAfter dinner, Ranger Chai took us for a walk. He asked us to turn off our torches and stand still. At first, I was scared because I could not see anything. Then my eyes got used to the dark, and I saw hundreds of tiny lights between the trees. They were fireflies! Nobody said a word. It was better than any film.\n\nTonight we are going to look at the stars, but the sky is full of grey clouds now, and I can hear thunder. I hope we can still go.\n\nLove,\nPlub"
+  },
+  {
+   "id": "bdn-read-P07",
+   "type": "reading",
+   "title": "Blue Bay Aquarium",
+   "text": "BLUE BAY AQUARIUM\nOpen 9.00 - 17.00 every day except Tuesday\n\nShow | Place | Start time | How long?\nFeeding the sharks | Big Tank | 10.00 | 20 minutes\nPenguin walk | Garden | 11.00 and 15.00 | 15 minutes\nMeet a diver | Small Hall | 13.30 | 30 minutes\nSea turtle talk | Turtle Pool | 14.15 | 25 minutes\n\nTicket prices\nAdult: 200 baht\nChild (5-12 years old): 100 baht\nChild under 5: Free\n\nPlease remember:\n- Do not knock on the glass. Loud sounds scare the fish.\n- You can take photos, but please turn off the flash.\n- Keep your ticket. You need it to come back in after lunch.\n- If it rains, there is no penguin walk. All the other shows are inside."
   }
  ],
  "questions": [
@@ -1747,6 +1753,196 @@
    ],
    "answer": 0,
    "explanation_th": "popular แปลว่าเป็นที่นิยม และ but บอกว่าต่างจากปีที่แล้วที่มีแค่ 5 คน ตอนนี้จึงมีคนชอบมาก ส่วน Few students แปลว่านักเรียนน้อยคน ซึ่งตรงกันข้าม"
+  },
+  {
+   "id": "bdn-conv-0022",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "time-arrangement",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Kim: What time does the film start?\nJoy: At two o'clock.\nKim: Let's meet at the bus stop at one, then.\nJoy: ___\nKim: OK. Half past one is fine.",
+   "choices": [
+    "Can we meet a little later?",
+    "Can we meet a little earlier?",
+    "Can we watch another film?",
+    "Can we go there by train?"
+   ],
+   "answer": 0,
+   "explanation_th": "Kim นัดบ่ายโมง แต่ตอนท้ายเปลี่ยนเป็นบ่ายโมงครึ่ง แสดงว่า Joy ขอนัดช้าลง (later) ส่วน earlier แปลว่าเร็วขึ้น ต้องเป็นเวลาก่อนบ่ายโมง"
+  },
+  {
+   "id": "bdn-conv-0023",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "finding-the-question",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Man: Two tickets to Hua Hin, please.\nClerk: ___\nMan: Tomorrow morning, please.\nClerk: There are trains at seven and nine.\nMan: We'll take the nine o'clock train.",
+   "choices": [
+    "How would you like to pay?",
+    "Where would you like to sit?",
+    "How long will you stay there?",
+    "When would you like to go?"
+   ],
+   "answer": 3,
+   "explanation_th": "ผู้ชายตอบว่า Tomorrow morning (พรุ่งนี้เช้า) คำถามจึงถามว่าจะไปเมื่อไร ใช้ When ส่วน How long ถามว่าอยู่นานเท่าไร ต้องตอบเป็นจำนวนวัน"
+  },
+  {
+   "id": "bdn-conv-0024",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Shop worker: Can I help you?\nFai: Yes. I like this shirt, but it's too small.\nShop worker: ___\nFai: Yes, please. Can I try it on?\nShop worker: Of course. You can change over there.",
+   "choices": [
+    "Would you like a smaller one?",
+    "Would you like a bag for it?",
+    "Would you like a bigger one?",
+    "Would you like to pay now?"
+   ],
+   "answer": 2,
+   "explanation_th": "Fai บอกว่าเสื้อเล็กเกินไป (too small) พนักงานจึงเสนอตัวที่ใหญ่กว่า ส่วน smaller แปลว่าเล็กกว่า ยิ่งใส่ไม่ได้"
+  },
+  {
+   "id": "bdn-conv-0025",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "rearranging-time",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Boat: Hello, Pete. It's Boat.\nPete: Hi, Boat! How are you?\nBoat: Fine, thanks. Can you help me with my English project tonight?\nPete: ___\nBoat: No problem. I can wait one more day. Thanks, Pete!",
+   "choices": [
+    "Sure, I can come to your house tonight.",
+    "Not tonight, but I'm free tomorrow.",
+    "Sorry, I'm busy every day this week.",
+    "I'm sorry. I don't have a project."
+   ],
+   "answer": 1,
+   "explanation_th": "Boat บอกว่ารอได้อีกหนึ่งวัน (wait one more day) แสดงว่า Pete ช่วยได้พรุ่งนี้ ถ้ามาคืนนี้ได้ Boat ก็ไม่ต้องรอ และถ้าไม่ว่างทั้งสัปดาห์ รอวันเดียวก็ไม่พอ"
+  },
+  {
+   "id": "bdn-conv-0026",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "giving-reasons",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Mum: You're all wet! Where's your umbrella?\nPloy: I gave it to a woman at the bus stop.\nMum: Why did you do that?\nPloy: ___\nMum: That was very kind. Now go and change your clothes.",
+   "choices": [
+    "It wasn't raining at that time.",
+    "It was old, and I didn't want it.",
+    "I wanted to get a new one.",
+    "She was holding a little baby."
+   ],
+   "answer": 3,
+   "explanation_th": "แม่ชมว่าใจดีมาก เหตุผลจึงต้องเป็นการช่วยคนอื่น คือผู้หญิงคนนั้นอุ้มเด็กอยู่ ส่วนข้อที่บอกว่าร่มเก่าหรืออยากได้อันใหม่เป็นการทำเพื่อตัวเอง"
+  },
+  {
+   "id": "bdn-read-0031",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "bdn-read-P07",
+   "question": "Which show is the longest?",
+   "choices": [
+    "Penguin walk",
+    "Sea turtle talk",
+    "Meet a diver",
+    "Feeding the sharks"
+   ],
+   "answer": 2,
+   "explanation_th": "ดูช่อง How long? จะเห็นว่า Meet a diver นาน 30 นาที ซึ่งนานที่สุด ส่วน Penguin walk มีวันละสองรอบ แต่รอบละแค่ 15 นาที"
+  },
+  {
+   "id": "bdn-read-0032",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "calculation",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P07",
+   "question": "Mr. Lek is going with his wife and their two children. The children are 4 and 9 years old. How much will the family pay?",
+   "choices": [
+    "400 baht",
+    "500 baht",
+    "600 baht",
+    "700 baht"
+   ],
+   "answer": 1,
+   "explanation_th": "ผู้ใหญ่ 2 คน 400 บาท เด็ก 9 ขวบ 100 บาท และเด็ก 4 ขวบเข้าฟรี รวม 500 บาท ถ้าตอบ 600 แปลว่าลืมว่าเด็กอายุน้อยกว่า 5 ขวบไม่ต้องจ่าย"
+  },
+  {
+   "id": "bdn-read-0033",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "cause-and-effect",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "bdn-read-P07",
+   "question": "The notice says, \"Do not knock on the glass.\" What reason does it give?",
+   "choices": [
+    "The fish will be afraid.",
+    "The glass may break.",
+    "The glass will get dirty.",
+    "The show will stop."
+   ],
+   "answer": 0,
+   "explanation_th": "ประโยคต่อมาบอกว่า Loud sounds scare the fish คือเสียงดังทำให้ปลากลัว ส่วนกระจกแตกก็อาจเกิดได้จริง แต่ประกาศไม่ได้บอกเหตุผลนี้"
+  },
+  {
+   "id": "bdn-read-0034",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P07",
+   "question": "Praew gets to the aquarium at 14.05 and must leave at 14.45. Which show can she watch from start to finish?",
+   "choices": [
+    "Meet a diver",
+    "Penguin walk",
+    "Feeding the sharks",
+    "Sea turtle talk"
+   ],
+   "answer": 3,
+   "explanation_th": "Sea turtle talk เริ่ม 14.15 นาน 25 นาที จบ 14.40 จึงดูทัน ส่วน Meet a diver จบไปตั้งแต่ 14.00 และ Penguin walk รอบบ่ายเริ่ม 15.00"
+  },
+  {
+   "id": "bdn-read-0035",
+   "level": "m1-bodin",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "bdn-read-P07",
+   "question": "It is Wednesday, and it is raining all day. What will happen at the aquarium?",
+   "choices": [
+    "It will be closed all day.",
+    "Visitors can see three shows.",
+    "The penguins will walk inside.",
+    "All the shows will start late."
+   ],
+   "answer": 1,
+   "explanation_th": "มีการแสดงสี่อย่าง ถ้าฝนตกจะไม่มี penguin walk จึงเหลือสามอย่าง ส่วนวันที่ปิดคือวันอังคาร ไม่ใช่วันพุธ"
   }
  ]
 }

@@ -13,7 +13,7 @@
 | หัวข้อที่ออกบ่อย (คอร์สติวสอบเข้า ม.4) | Parts of speech, Participles, Simple/Continuous/Perfect tenses, Passive voice + cloze, Conversation, Reading techniques | [TruePlookpanya 94932](https://www.trueplookpanya.com/knowledge/content/94932-edu-) |
 
 **สรุปแนวที่ใช้แต่งชุด `entrance-m4`** (ระดับ A2–B1, 60 ข้อ):
-Vocabulary 10 (ความหมาย, word form, collocation, phrasal verb, idiom) · Grammar 10 (Present Perfect, Passive, Conditional 1, Relative clause, Comparison, Gerund/Infinitive, Past Continuous, Modal, Reported speech, Quantifier) · Conversation 10 · Cloze 2 บทความ × 5 · Error Identification 10 · Reading 2 ชิ้น × 5 (ประกาศ + เรื่องเล่า)
+Vocabulary 10 (ความหมาย, word form, collocation, phrasal verb, idiom) · Grammar 10 (Present Perfect, Passive, Conditional 1, Relative clause, Comparison, Gerund/Infinitive, Past Continuous, Modal, Reported speech, Quantifier) · Conversation 10 · Cloze 2 บทความ × 5 · Error Identification 10 · Reading 2 ชิ้น × 5 (ประกาศ + เรื่องเล่า) · เพิ่ม 30 ธ.ค. 2569 อีก 36 ข้อ: Cloze 10, Error 6, Reading 20 (บทยาว ตาราง และโฆษณา) เว็บสุ่มให้ทำพาร์ตละ 10
 
 **แนวที่ใช้แต่งชุด `triam-m4` "เตรียมอุดม ม.4 (ทดลอง)"** (ค้นเมื่อ 23 ธ.ค. 2569):
 โรงเรียนไม่ได้เผยแพร่จำนวนข้อ เวลา หรือพาร์ตของวิชาอังกฤษ ข้อมูลด้านล่างมาจากคำบอกเล่าของผู้เข้าสอบ (แหล่งรอง) และไม่มีการนำโจทย์จริงมาใช้

@@ -35,6 +35,18 @@
    "type": "reading",
    "title": "The Green Bag",
    "text": "On Friday evening, Tar got on a crowded train with his science project. It was a paper volcano in a green bag. He put the bag on the floor and talked to his friend all the way home.\n\nAt home, Tar opened the bag. There was no volcano! He found some old running shoes, a towel and a library card with a woman's name on it. Tar's face turned white. The science fair was the next morning!\n\nHis mother called the library, and the librarian phoned the woman. Half an hour later, someone knocked on the door. It was a grey-haired woman with a green bag in her hand.\n\n\"I run in the park every evening,\" she said, laughing. \"Tonight I opened my bag and found a mountain!\"\n\nThe next day, there was a big label on Tar's bag. It said, \"TAR'S VOLCANO. NOT SHOES!\""
+  },
+  {
+   "id": "skn-read-P04",
+   "type": "reading",
+   "title": "News from Bang Nam School",
+   "text": "Two years ago, most students at Bang Nam School came to class by car. The road in front of the school was full every morning, and the air smelled bad. Many children were late because the cars could not move.\n\nThen Mr. Anan, a PE teacher, had an idea. He called it the \"walking bus\". It has no wheels and no engine. It is just a long line of children, and they all walk to school together. A teacher walks at the front, and a parent walks at the back. The \"bus\" leaves the market at seven o'clock and stops at four places on the way. Children can join the line at any stop.\n\nNow more than eighty students come to school this way. The road is quiet, and the children arrive on time. \"I talk with my friends all the way,\" says Namwan, who is eleven. \"In my mum's car, I only slept!\""
+  },
+  {
+   "id": "skn-read-P05",
+   "type": "reading",
+   "title": "Notice: Holiday Workshops",
+   "text": "HOLIDAY WORKSHOPS AT THE YOUTH CENTRE\n10-14 October, for students aged 10 to 15\n\nDay | Workshop | Time | Price\nMonday | Bread baking | 9:00 - 11:30 a.m. | 120 baht\nTuesday | Drawing cartoons | 1:00 - 3:00 p.m. | Free\nWednesday | Fixing bicycles | 9:00 - 11:00 a.m. | 50 baht\nThursday | Making short films | 1:00 - 4:00 p.m. | 80 baht\nFriday | Bread baking | 1:00 - 3:30 p.m. | 120 baht\n\n- There are only 15 places in each workshop. Please write your name on the list at the front desk before 5 October.\n- Bring your own bicycle on Wednesday. We have all the tools.\n- For the film workshop, you need a phone with a camera.\n- You can take your bread home with you.\n- Pay on the day. If you cannot come, please call us. Then we can give your place to another student."
   }
  ],
  "questions": [
@@ -1747,6 +1759,291 @@
    ],
    "answer": 3,
    "explanation_th": "remind + คน + to แปลว่า \"เตือนให้ทำ\" ส่วน remember แปลว่า \"จำได้\" เป็นสิ่งที่เราทำเอง ใช้เตือนคนอื่นไม่ได้"
+  },
+  {
+   "id": "skn-conv-0016",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Waiter: Are you ready to order?\nBoy: Yes. I'd like the chicken rice, please.\nWaiter: Would you like an egg with it?\nBoy: ___\nWaiter: OK. Just the chicken rice, then.",
+   "choices": [
+    "No, thank you.",
+    "Yes, please.",
+    "Yes, two eggs.",
+    "No, not the rice."
+   ],
+   "answer": 0,
+   "explanation_th": "พนักงานสรุปว่าเอาแค่ข้าวมันไก่ (Just the chicken rice) แสดงว่าเด็กไม่เอาไข่ จึงตอบ No, thank you ส่วน Yes, please คือรับไข่ด้วย"
+  },
+  {
+   "id": "skn-conv-0017",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Nan: Are you going to the shop, Dad?\nDad: Yes. Do you need anything?\nNan: ___\nDad: Sure. What colour do you want?\nNan: Blue, please. I need it for my art class.",
+   "choices": [
+    "Could you wait for me, please?",
+    "Could you get me some milk, please?",
+    "Could you buy me a pen, please?",
+    "Could you tell me the price, please?"
+   ],
+   "answer": 2,
+   "explanation_th": "พ่อถามสี และ Nan บอกว่าใช้ในวิชาศิลปะ ของที่ขอให้ซื้อจึงเป็นปากกา ส่วนนมก็ซื้อที่ร้านได้ แต่ไม่ต้องเลือกสี"
+  },
+  {
+   "id": "skn-conv-0018",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Woman: Oh dear, I bought too many things today!\nKrit: Can I carry one of your bags?\nWoman: ___\nKrit: No problem. It isn't heavy at all.\nWoman: You're so strong! My house is just over there.",
+   "choices": [
+    "No, thanks. I can do it.",
+    "Yes, I carried it here.",
+    "Sorry, I can't help you.",
+    "That's very kind of you."
+   ],
+   "answer": 3,
+   "explanation_th": "Krit บอกว่าถุงไม่หนักเลย แสดงว่าได้ช่วยถือแล้ว ผู้หญิงจึงรับความช่วยเหลือด้วยคำว่า That's very kind of you ส่วน No, thanks คือไม่ให้ช่วย"
+  },
+  {
+   "id": "skn-conv-0019",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Tan: Are you using your ruler right now?\nMew: Yes, I am. Why?\nTan: I need to draw a line. Can I borrow it?\nMew: ___\nTan: Thanks. I'll wait.",
+   "choices": [
+    "Sure, here you are. Take it now.",
+    "Sure, but let me finish first.",
+    "Sorry, I left it at home today.",
+    "No, I don't like drawing lines."
+   ],
+   "answer": 1,
+   "explanation_th": "Tan ขอบคุณและบอกว่าจะรอ แสดงว่า Mew ให้ยืมแต่ขอใช้ให้เสร็จก่อน ถ้าให้เอาไปเลย (Take it now) Tan ก็ไม่ต้องรอ"
+  },
+  {
+   "id": "skn-conv-0020",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Aunt: It's getting dark. Shall I drive you home?\nPam: ___\nAunt: Oh, good. What time is he coming?\nPam: In about ten minutes.\nAunt: Then let's wait for him inside.",
+   "choices": [
+    "Yes, please. My dad isn't at home.",
+    "Thanks, but I'd like to walk home.",
+    "Thanks, but my dad is on his way.",
+    "Yes, please. My dad knows the way."
+   ],
+   "answer": 2,
+   "explanation_th": "ป้าถามว่า What time is he coming? แสดงว่ามีผู้ชายกำลังมารับ คือพ่อ (on his way แปลว่ากำลังเดินทางมา) ถ้าตอบ Yes, please ป้าจะเป็นคนไปส่งและไม่ต้องรอใคร"
+  },
+  {
+   "id": "skn-read-0016",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P04",
+   "question": "What is the passage mainly about?",
+   "choices": [
+    "A PE teacher who drives a school bus",
+    "A group of children who walk to school",
+    "A market that opens early in the morning",
+    "A girl who likes to sleep in her mum's car"
+   ],
+   "answer": 1,
+   "explanation_th": "เรื่องส่วนใหญ่เล่าถึงแถวเด็กที่เดินไปโรงเรียนด้วยกัน ส่วน Mr. Anan เป็นครูพละก็จริง แต่ \"รถบัส\" ของเขาคือแถวคนเดิน เขาไม่ได้ขับรถ"
+  },
+  {
+   "id": "skn-read-0017",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "main-idea",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P04",
+   "question": "What is the first paragraph mainly about?",
+   "choices": [
+    "How to walk to the school",
+    "How the walking bus works",
+    "Why Mr. Anan became a teacher",
+    "Why cars were a problem there"
+   ],
+   "answer": 3,
+   "explanation_th": "ย่อหน้าแรกบอกว่ารถเต็มถนน อากาศเหม็น และเด็กมาสาย ทั้งหมดเป็นปัญหาจากรถ ส่วนวิธีการของ walking bus อยู่ในย่อหน้าที่สอง"
+  },
+  {
+   "id": "skn-read-0018",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P04",
+   "question": "How is the \"walking bus\" like a real bus?",
+   "choices": [
+    "It stops for children on the way.",
+    "It has wheels and an engine.",
+    "It makes the road busy and noisy.",
+    "It has a seat for every child."
+   ],
+   "answer": 0,
+   "explanation_th": "แถวนี้หยุดสี่จุดให้เด็กมาเข้าแถวได้ เหมือนรถบัสที่จอดรับคนตามป้าย ส่วนล้อกับเครื่องยนต์ เรื่องบอกชัดว่าไม่มี (no wheels and no engine)"
+  },
+  {
+   "id": "skn-read-0019",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "detail",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P04",
+   "question": "What is different at the school now?",
+   "choices": [
+    "The classes begin at seven o'clock.",
+    "More parents drive to the school.",
+    "The students come to class on time.",
+    "The market is in front of the school."
+   ],
+   "answer": 2,
+   "explanation_th": "เมื่อก่อนเด็กหลายคนมาสาย แต่ตอนนี้ the children arrive on time คือมาทันเวลา ส่วนเจ็ดโมงเป็นเวลาที่แถวออกจากตลาด ไม่ใช่เวลาเข้าเรียน"
+  },
+  {
+   "id": "skn-read-0020",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "best-title",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-read-P04",
+   "question": "What is the best title for this passage?",
+   "choices": [
+    "Too Many Cars on the Road",
+    "The Bus That Has No Wheels",
+    "Four Stops Near the Market",
+    "Namwan and Her Mum's Car"
+   ],
+   "answer": 1,
+   "explanation_th": "ชื่อเรื่องต้องคลุมทั้งเรื่อง ซึ่งเล่าถึง walking bus ที่ไม่มีล้อ ส่วนเรื่องรถเยอะมีแค่ในย่อหน้าแรก และ Namwan พูดถึงแค่ตอนท้าย"
+  },
+  {
+   "id": "skn-read-0021",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": "skn-read-P05",
+   "question": "Which workshop can students join without paying?",
+   "choices": [
+    "Drawing cartoons",
+    "Fixing bicycles",
+    "Making short films",
+    "Bread baking"
+   ],
+   "answer": 0,
+   "explanation_th": "ในช่อง Price ของ Drawing cartoons เขียนว่า Free คือไม่เสียเงิน ส่วน Fixing bicycles ถูกแต่ยังต้องจ่าย 50 บาท"
+  },
+  {
+   "id": "skn-read-0022",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "schedule",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P05",
+   "question": "Aom wants to bake bread, but she is busy every morning. Which day should she go?",
+   "choices": [
+    "Monday",
+    "Tuesday",
+    "Thursday",
+    "Friday"
+   ],
+   "answer": 3,
+   "explanation_th": "ทำขนมปังมีวันจันทร์กับวันศุกร์ แต่วันจันทร์เป็นตอนเช้าซึ่ง Aom ไม่ว่าง จึงต้องไปวันศุกร์ตอนบ่าย"
+  },
+  {
+   "id": "skn-read-0023",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "notice",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P05",
+   "question": "What must students bring to the Wednesday workshop?",
+   "choices": [
+    "A box of tools",
+    "A phone with a camera",
+    "A bicycle from home",
+    "A loaf of bread"
+   ],
+   "answer": 2,
+   "explanation_th": "ประกาศบอกว่า Bring your own bicycle on Wednesday ส่วนเครื่องมือที่ศูนย์มีให้แล้ว และโทรศัพท์ใช้ในกิจกรรมทำหนังวันพฤหัสบดี"
+  },
+  {
+   "id": "skn-read-0024",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "inference",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": "skn-read-P05",
+   "question": "Why should students call the centre if they cannot come?",
+   "choices": [
+    "To get their money back",
+    "So someone else can join",
+    "To choose another workshop",
+    "So the centre can close early"
+   ],
+   "answer": 1,
+   "explanation_th": "ประกาศบอกว่าจะให้ที่ของเรากับนักเรียนคนอื่น (give your place to another student) ส่วนเรื่องขอเงินคืนไม่มี เพราะจ่ายเงินในวันที่มาทำกิจกรรม"
+  },
+  {
+   "id": "skn-read-0025",
+   "level": "m1-suankularb",
+   "exam": "entrance-m1",
+   "part": "reading",
+   "topic": "applying-information",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": "skn-read-P05",
+   "question": "It is 1 October, and there are still places in every workshop. Who can do what he or she wants?",
+   "choices": [
+    "Bee is 9. She wants to draw cartoons.",
+    "Jib is 12. She wants to bake on Thursday.",
+    "Kan is 13. He wants to fix his old bicycle.",
+    "May is 16. She wants to make a short film."
+   ],
+   "answer": 2,
+   "explanation_th": "Kan อายุ 13 อยู่ในช่วง 10 ถึง 15 ปี และวันพุธมีกิจกรรมซ่อมจักรยาน ส่วน Bee อายุน้อยไป May อายุมากไป และวันพฤหัสบดีไม่มีทำขนมปัง"
   }
  ]
 }

@@ -1747,6 +1747,82 @@
    ],
    "answer": 0,
    "explanation_th": "เด็ก ๆ รู้สึกสนใจ จึงใช้ interested คู่กับ in ส่วน interesting แปลว่า \"น่าสนใจ\" ใช้บอกลักษณะของหุ่นยนต์ และ bored (เบื่อ) ไม่เข้ากับการถามคำถามมากมาย"
+  },
+  {
+   "id": "ssn-conv-0016",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 1,
+   "passageId": null,
+   "question": "Boy: Excuse me. Is this seat free?\nGirl: Yes, it is. Please sit down.\nBoy: Thanks. Would you like some of my popcorn?\nGirl: ___\nBoy: Here you are. Be careful. It's still hot.",
+   "choices": [
+    "No, thanks. I've just had lunch.",
+    "Yes, please. It smells great.",
+    "No, thanks. I don't like it.",
+    "Yes, please sit next to me."
+   ],
+   "answer": 1,
+   "explanation_th": "เด็กชายยื่นข้าวโพดคั่วให้ (Here you are) แสดงว่าเด็กหญิงรับ จึงตอบ Yes, please. It smells great. ส่วน Yes, please sit next to me พูดเรื่องที่นั่ง ซึ่งเขานั่งไปแล้ว"
+  },
+  {
+   "id": "ssn-conv-0017",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Mum: Are you busy, Nine?\nNine: I'm doing my maths homework. Why?\nMum: Could you feed the cat for me?\nNine: ___\nMum: That's fine, but don't forget. She's hungry.",
+   "choices": [
+    "Sorry, I gave her food an hour ago.",
+    "OK, I'm feeding her right now.",
+    "Sorry, I don't like our cat.",
+    "OK, I'll do it in ten minutes."
+   ],
+   "answer": 3,
+   "explanation_th": "แม่บอกว่า don't forget (อย่าลืม) แสดงว่า Nine รับปากแต่จะทำทีหลัง ถ้ากำลังให้อาหารอยู่ตอนนี้ (right now) แม่ก็ไม่ต้องเตือน"
+  },
+  {
+   "id": "ssn-conv-0018",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "offers",
+   "cefr": "A2",
+   "difficulty": 2,
+   "passageId": null,
+   "question": "Pang: I can't open this bottle.\nJo: Let me try. Oh, it's really hard!\nPang: Shall I ask Dad to help?\nJo: ___\nPang: Dad! Can you come here for a minute?",
+   "choices": [
+    "Good idea. He's in the garden.",
+    "No, he isn't at home today.",
+    "Too late. I've opened it now.",
+    "Good idea. Mum is very strong."
+   ],
+   "answer": 0,
+   "explanation_th": "Pang เรียกพ่อต่อทันที แสดงว่า Jo เห็นด้วยและพูดถึงพ่อ (He's in the garden) ส่วนข้อที่พูดถึง Mum ก็เห็นด้วยเหมือนกัน แต่ผิดคน ถ้าพ่อไม่อยู่บ้าน Pang ก็เรียกพ่อมาไม่ได้"
+  },
+  {
+   "id": "ssn-conv-0019",
+   "level": "m1-samsen",
+   "exam": "entrance-m1",
+   "part": "conversation",
+   "topic": "requests",
+   "cefr": "A2",
+   "difficulty": 3,
+   "passageId": null,
+   "question": "Ohm: Can you lend me your bike this afternoon?\nView: What do you need it for?\nOhm: I want to go to the post office.\nView: ___\nOhm: Great! I'll be back before then.",
+   "choices": [
+    "Sorry, but the bike is broken.",
+    "Sorry, but I need it all day.",
+    "OK, but I need it at five.",
+    "OK. You don't have to bring it back."
+   ],
+   "answer": 2,
+   "explanation_th": "before then แปลว่า \"ก่อนเวลานั้น\" View จึงต้องให้ยืมและบอกเวลาไว้ คือห้าโมง ถ้าบอกว่าไม่ต้องเอามาคืน Ohm ก็ไม่ต้องรีบกลับมา"
   }
  ]
 }

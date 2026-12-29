@@ -1438,7 +1438,8 @@
       ox.href = part ? 'exam.html?bank=' + encodeURIComponent(bankLevel) + '&part=' + encodeURIComponent(part) : 'index.html';
       ox.title = part ? 'เปิดชุดนี้แบบที่นักเรียนเห็น (รวมโจทย์ที่แก้แล้ว)' : 'เปิดหน้าห้องสอบ';
     }
-    var qs = d.questions.map(qData).filter(function (q) { return (!part || q.part === part) && (!term || (q.question + ' ' + (q.choices || []).join(' ')).toLowerCase().indexOf(term) >= 0); });
+    // ข้อที่เลิกใช้ (hidden ในไฟล์) อยู่ท้าย เพราะแสดงแค่ 60 ข้อแรก ข้อที่ครูกดซ่อนเองอยู่ที่เดิม
+    var qs = d.questions.filter(function (q) { return !q.hidden; }).concat(d.questions.filter(function (q) { return q.hidden; })).map(qData).filter(function (q) { return (!part || q.part === part) && (!term || (q.question + ' ' + (q.choices || []).join(' ')).toLowerCase().indexOf(term) >= 0); });
     $('bank-title').textContent = 'โจทย์ ' + bankOf(bankLevel)[1] + ' · ' + qs.length + ' ข้อ';
     var box = $('q-list'); box.textContent = '';
     var stats = bankStats(bankLevel);

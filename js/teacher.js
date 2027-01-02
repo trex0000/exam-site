@@ -224,6 +224,7 @@
     Array.prototype.forEach.call($('side').children, function (b) { var on = b.getAttribute('data-page') === p; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (p === 'board') fitWB();
     if (p === 'bank') loadBank();
+    if (p === 'students' && window.rexOffice) try { window.rexOffice.show(LIVE ? function (op) { return api.office(pin, op); } : null); } catch (e) { /* กล่อง Rex เสียก็ไม่กระทบหน้านี้ */ }
     window.scrollTo(0, 0);
     liveWake();
   }

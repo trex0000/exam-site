@@ -113,6 +113,19 @@
       .then(function (res) { if (!res || !res.ok) throw new Error((res && res.error) || 'server error'); return res; });
   }
 
+  /* กล่อง Rex: ทุกคำขอของระบบสะสมผ่านที่นี่ที่เดียว แยกจากการส่งคะแนนทั้งหมด (EXP คิดที่หลังบ้านจากคะแนนที่ส่งแล้ว) */
+  function rexCall(op, extra) {
+    var body = { action: 'rex', op: op }, stop = window.AbortController ? new AbortController() : null, t;
+    for (var k in extra || {}) body[k] = extra[k];
+    if (!SCRIPT_URL) return Promise.reject(new Error('no backend'));
+    if (stop) t = setTimeout(function () { stop.abort(); }, 25000);
+    return fetch(SCRIPT_URL, {
+      method: 'POST', keepalive: op === 'look', signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (res) { clearTimeout(t); if (!res || !res.ok) { var e = new Error((res && res.error) || 'server error'); e.state = res && res.state; throw e; } return res; },
+        function (e) { clearTimeout(t); throw e; });
+  }
+
   /* ดูสด: ส่งความคืบหน้าระหว่างสอบให้ห้องพักครู แยกจากการส่งคะแนนทั้งหมด
      ส่งไม่ได้ก็เงียบไว้ ไม่เก็บคิว ไม่เตือนเด็ก และไม่กระทบคำตอบหรือคะแนน
      build() คืนข้อมูลล่าสุด · เรียก tick() ทุกวินาที · เรียก done() ตอนส่งข้อสอบ */
@@ -157,7 +170,7 @@
     };
   }
 
-  window.examApi = { live: liveExam, hasBackend: !!SCRIPT_URL, getPublic: getPublic, peekPublic: peekPublic, office: officeCall };
+  window.examApi = { live: liveExam, hasBackend: !!SCRIPT_URL, getPublic: getPublic, peekPublic: peekPublic, office: officeCall, rex: rexCall };
   window.saveScore = saveScore;
   window.retryPendingScores = retryPendingScores;
 })();

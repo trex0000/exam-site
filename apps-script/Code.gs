@@ -48,6 +48,7 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d && d.action === 'office') return office_(d);
   if (d && d.action === 'live') return json_(saveLive_(d));
+  if (d && d.action === 'rex') return json_(rex_(d)); // กล่อง Rex อยู่ในไฟล์ RexBox
   return saveScore_(d);
 }
 
@@ -131,6 +132,7 @@ function office_(d) {
     if (d.op === 'score') return json_(updateScore_(d));
     if (d.op === 'student') return json_(editStudent_(d));
     if (d.op === 'deleteScores') return json_(deleteScores_(d.items));
+    if (d.op === 'rex') return json_(rexTeacher_());
     if (d.op === 'ping') return json_({ ok: true });
     return json_({ ok: false, error: 'unknown op' });
   } catch (err) {

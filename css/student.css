@@ -330,3 +330,14 @@ canvas.pen { position: absolute; left: 0; top: 0; pointer-events: none; z-index:
 @media (max-width: 1099px) { .me { margin-right: 24px; } }
 @media (max-width: 767px) { .me { margin: 20px 16px 0; } .me-r { grid-template-columns: minmax(0, 1fr) auto; } .me-s { grid-column: 1; grid-row: 2; } .me-r .btn { grid-column: 2; grid-row: 1 / span 2; } .me-a .btn { flex: 1 1 200px; } }
 .groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); } .groups div { gap: 12px; } .groups dt { min-width: 0; overflow-wrap: anywhere; } .groups dd { flex: none; }
+
+/* ---------- กล่อง Rex: ส่วนในหน้าแรกและหน้าผลคะแนน (ตรรกะอยู่ใน js/rexbox.js หน้าต่างมีสไตล์ของตัวเองใน css/rexbox.css) ---------- */
+.rx-h { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line-2); } .side .rx-h h2, .rx-h h2 { font: 700 20px/1.5 var(--head); margin-bottom: 8px; } .top-part .rx-h { margin: 20px 24px 0 0; padding-top: 16px; border-top: 2px solid var(--ink); }
+.rx-b { width: 100%; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; text-align: left; border-radius: var(--r); } .rx-b[aria-busy] { opacity: .6; } .rx-pic svg { display: block; width: 100%; height: auto; }
+.rx-t > * { display: block; } .rx-t b { font-size: 18px; line-height: 1.4; } .rx-t b.rx-n { width: fit-content; margin-left: -6px; padding: 1px 8px; background: var(--flag); color: var(--on-flag); } .rx-t > span:last-child { color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+.rx-bar { display: block; height: 12px; margin: 7px 0 5px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 2px; overflow: hidden; } .rx-bar i { display: block; height: 100%; background: var(--flag); transform-origin: left; }
+.rx-s { margin-top: 24px; padding-top: 12px; border-top: 2px solid var(--ink); } .rx-w, .rx-m { color: var(--ink-2); } .rx-x { display: flex; align-items: baseline; gap: 8px; } .rx-x b { font: 900 44px/1.2 var(--en); color: var(--key); font-variant-numeric: tabular-nums; } .rx-x span { font-weight: 600; } .rx-s .rx-bar { height: 16px; } .rx-s .btn { margin-top: 12px; }
+.rx-s summary { min-height: 44px; display: flex; align-items: center; width: fit-content; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; } .rx-s summary::-webkit-details-marker { display: none; }
+.rx-s li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 6px 0; border-top: 1px solid var(--line); } .rx-s li b { font-variant-numeric: tabular-nums; } .rx-s li small { grid-column: 1 / -1; color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+@media (hover: hover) { .rx-b:hover b:not(.rx-n) { color: var(--key); } }
+@media (max-width: 599px) { .top-part .rx-h { margin: 16px 16px 0; } }

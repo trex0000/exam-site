@@ -266,3 +266,8 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin:
   .pp-key p { padding-top: 5pt; break-inside: avoid; }
 }
 .seg button.on.a { background: var(--bad); color: var(--on-state); } .seg button.on.x { background: var(--key); color: var(--on-key); }
+
+/* ---------- กล่อง Rex ในหน้านักเรียน (js/rexbox-office.js) ---------- */
+.rx-o { margin-bottom: 32px; } .rx-o > summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; cursor: pointer; list-style: none; } .rx-o > summary::-webkit-details-marker { display: none; } .rx-o > summary b { font: 700 calc(21px * var(--fscale, 1))/1.5 var(--head); } .rx-o > summary span { flex: 1; color: var(--ink-2); } .rx-o > summary::after { content: 'เปิดดู'; color: var(--key); text-decoration: underline; text-underline-offset: 4px; } .rx-o[open] > summary::after { content: 'ปิด'; }
+.rx-o h4 { font: 700 19px/1.5 var(--head); margin: 22px 0 6px; } .rx-scroll { overflow-x: auto; } .rx-tbl { width: 100%; min-width: 720px; border-collapse: collapse; } .rx-tbl th { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line-2); white-space: nowrap; } .rx-tbl td:nth-child(-n+2) { white-space: nowrap; } .rx-tbl td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); } .rx-tbl .num { text-align: right; padding-right: 26px; font-variant-numeric: tabular-nums; }
+.rx-flags li { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 8px 0; border-bottom: 1px solid var(--line); list-style: none; } .rx-flags { padding: 0; } .rx-rules { padding-left: 22px; display: grid; gap: 4px; }

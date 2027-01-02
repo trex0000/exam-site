@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/teacher.css?v=12">
+  <link rel="stylesheet" href="css/teacher.css?v=13">
   <link rel="stylesheet" href="css/xmas.css?v=2"><!-- ธีมคริสต์มาส: ถอดได้ -->
   <script src="js/xmas.js?v=2"></script><!-- ธีมคริสต์มาส: ถอดได้ -->
 </head>
@@ -165,6 +165,7 @@
           <div class="panel-head"><h3>หัวข้อที่กลุ่มควรเสริม</h3><select id="team-pick" aria-label="เลือกกลุ่ม"></select></div>
           <div id="team-topics"></div>
         </div>
+        <details class="card panel rx-o" id="rx-office" hidden><summary><b>กล่อง Rex</b><span id="rx-sum"></span></summary><div id="rx-body"></div></details>
         <div class="students-grid">
           <div class="card panel"><input id="roster-q" type="search" aria-label="ค้นชื่อนักเรียน" placeholder="ค้นชื่อหรือชั้น" autocomplete="off"><div class="roster" id="roster"></div></div>
           <div class="card panel" id="student-detail"></div>
@@ -226,9 +227,11 @@
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="js/ui.js?v=5"></script>
-  <script src="js/api.js?v=6"></script>
+  <script src="js/api.js?v=7"></script>
   <script src="js/recommend.js?v=2"></script>
-  <script src="js/teacher.js?v=18"></script>
+  <script src="js/rexbox.js?v=1"></script><!-- กล่อง Rex: ปิดได้ที่ ON ในไฟล์นี้ -->
+  <script src="js/rexbox-office.js?v=1"></script>
+  <script src="js/teacher.js?v=19"></script>
   <script src="js/office-app.js?v=1"></script>
 </body>
 </html>

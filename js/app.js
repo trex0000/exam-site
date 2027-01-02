@@ -472,7 +472,8 @@
       mode = !getDraft(me, bankNow.level, s.part) && getDraft(me, bankNow.level, slotOf(s.part, 'all')) ? 'all' : 'pick';
       total(s);
     }
-    function paintWho() { paintMarks(); paintMe(); }
+    function paintWho() { paintMarks(); paintMe(); paintRex(); }
+    function paintRex() { try { if (who && window.rexBox) window.rexBox.home(who.peek()); } catch (e) { /* กล่อง Rex เสียก็ไม่กระทบหน้าแรก */ } }
     $('nick').addEventListener('input', paintWho);
     $('nick').addEventListener('change', paintWho);
     window.addEventListener('pageshow', function (e) { if (e.persisted) paintWho(); });
@@ -565,7 +566,7 @@
     getJSON('exams/index.json').then(function (idx) {
       var banks = idx.banks || [], saved = null, groups = {};
       banks.forEach(function (b) { labels[b.level] = b.label; });
-      who = setupWho(idx); paintMe();
+      who = setupWho(idx); paintMe(); paintRex();
       try { saved = localStorage.getItem(LEVEL_KEY); } catch (e) { /* ignore */ }
       var start = banks.filter(function (b) { return b.level === saved; })[0] || banks[0];
       // ดัชนีขอบซ้ายแบ่งกลุ่มตาม "group" ชุดที่ไม่มีอยู่ในกลุ่มฝึกตามชั้น
@@ -1623,7 +1624,7 @@
     calmTaps('screen-result'); // กดส่งซ้ำเร็วๆ ต้องไม่ไปโดนปุ่มในหน้าผล
     show('screen-result');
     celebrate(score, pct);
-    if (src.drill) { status('', 'book', DRILL_NOTE); dropDraft(); return; }
+    if (src.drill) { status('', 'book', DRILL_NOTE + (window.rexBox ? window.rexBox.drill(student) : '')); dropDraft(); return; }
 
     // 1 การส่ง = 1 แถวใน Sheet (ชุดหนึ่งคือพาร์ตเดียว)
     lastPayload = {
@@ -1822,12 +1823,15 @@
     st.appendChild(el('span', null, text));
   }
   var kept = true, NOT_KEPT = 'ยังส่งคะแนนไม่ได้ และเครื่องนี้เก็บคะแนนไว้ไม่ได้ อย่าเพิ่งปิดหน้านี้ เช็กอินเทอร์เน็ตแล้วกดลองส่งอีกครั้ง';
+  // กล่อง Rex (js/rexbox.js): บอก EXP ของชุดนี้ หลังส่งคะแนนสำเร็จเท่านั้น
+  function countExp() { try { if (window.rexBox) window.rexBox.result(student, lastPayload.exam); } catch (e) { /* ไม่กระทบหน้าผล */ } }
   function send() {
     var retry = $('retry');
     retry.hidden = true;
     status('', null, 'กำลังส่งคะแนนให้ครู...');
     window.saveScore(lastPayload).then(function (r) {
       status('ok', 'check', r && r.demo ? 'โหมดทดลอง (ยังไม่ได้ตั้งค่า Google Sheet)' : 'ส่งคะแนนให้ครูแล้ว');
+      countExp();
     }).catch(function (e) {
       kept = !e || e.kept !== false;
       status('bad', 'x', kept ? 'ส่งไม่สำเร็จ เก็บคะแนนไว้ในเครื่องแล้ว จะลองส่งใหม่อัตโนมัติเมื่อเปิดเว็บครั้งหน้า' : NOT_KEPT);
@@ -1855,7 +1859,7 @@
         status('', null, 'กำลังส่งคะแนนให้ครู...');
         window.retryPendingScores().then(function (left) {
           retry.disabled = false;
-          if (!left) { status('ok', 'check', 'ส่งคะแนนให้ครูแล้ว'); retry.hidden = true; window.removeEventListener('beforeunload', guardLeave); }
+          if (!left) { status('ok', 'check', 'ส่งคะแนนให้ครูแล้ว'); countExp(); retry.hidden = true; window.removeEventListener('beforeunload', guardLeave); }
           else status('bad', 'x', !kept ? NOT_KEPT : 'ยังส่งไม่สำเร็จ คะแนนยังเก็บไว้ในเครื่อง ลองใหม่เมื่อมีอินเทอร์เน็ต');
         });
       });
